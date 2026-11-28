@@ -15,6 +15,7 @@ import com.example.petstore.api.findPetsByStatus
 import com.example.petstore.api.updatePet
 import com.example.petstore.api.uploadPetDocument
 import com.example.petstore.models.ApiResponse
+import com.example.petstore.models.Error
 import com.example.petstore.models.FindPetsByStatusParamStatus
 import com.example.petstore.models.Pet
 import com.example.petstore.models.PetStatus
@@ -79,7 +80,8 @@ suspend fun readWithErrorHandling(id: Long) {
     try {
         Api.pets.getPetById(petId = id)
     } catch (e: APIError.ClientError) {
-        if (e.statusCode == 404) println("not found")
+        val payload = e.payload as? Error
+        if (e.statusCode == 404) println("not found: ${payload?.message}")
         else println("client ${e.statusCode}")
     } catch (e: APIError.Transport) {
         println("network: ${e.cause?.message}")

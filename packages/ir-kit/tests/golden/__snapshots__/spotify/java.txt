@@ -54,8 +54,20 @@ public interface ShowsApi {
 public interface TracksApi {
 # com/example/api/api/UsersApi.java
 public interface UsersApi {
+# com/example/api/model/AddToQueueError401.java
+public record AddToQueueError401(ErrorObject error) {}
+# com/example/api/model/AddToQueueError403.java
+public record AddToQueueError403(ErrorObject error) {}
+# com/example/api/model/AddToQueueError429.java
+public record AddToQueueError429(ErrorObject error) {}
 # com/example/api/model/AddTracksToPlaylistBody.java
 public record AddTracksToPlaylistBody(Integer position, List<String> uris) {}
+# com/example/api/model/AddTracksToPlaylistError401.java
+public record AddTracksToPlaylistError401(ErrorObject error) {}
+# com/example/api/model/AddTracksToPlaylistError403.java
+public record AddTracksToPlaylistError403(ErrorObject error) {}
+# com/example/api/model/AddTracksToPlaylistError429.java
+public record AddTracksToPlaylistError429(ErrorObject error) {}
 # com/example/api/model/AddTracksToPlaylistResponse.java
 public record AddTracksToPlaylistResponse(@JsonProperty("snapshot_id") String snapshotId) {}
 # com/example/api/model/AlbumBase.java
@@ -94,6 +106,12 @@ public record AuthorObject(String name) {}
 public record CategoryObject(String href, List<ImageObject> icons, String id, String name) {}
 # com/example/api/model/ChangePlaylistDetailsBody.java
 public record ChangePlaylistDetailsBody(
+# com/example/api/model/ChangePlaylistDetailsError401.java
+public record ChangePlaylistDetailsError401(ErrorObject error) {}
+# com/example/api/model/ChangePlaylistDetailsError403.java
+public record ChangePlaylistDetailsError403(ErrorObject error) {}
+# com/example/api/model/ChangePlaylistDetailsError429.java
+public record ChangePlaylistDetailsError429(ErrorObject error) {}
 # com/example/api/model/ChapterBase.java
 public record ChapterBase(
 # com/example/api/model/ChapterBaseReleaseDatePrecision.java
@@ -102,14 +120,62 @@ public enum ChapterBaseReleaseDatePrecision {
 public enum ChapterBaseType {
 # com/example/api/model/ChapterRestrictionObject.java
 public record ChapterRestrictionObject(String reason) {}
+# com/example/api/model/CheckCurrentUserFollowsError401.java
+public record CheckCurrentUserFollowsError401(ErrorObject error) {}
+# com/example/api/model/CheckCurrentUserFollowsError403.java
+public record CheckCurrentUserFollowsError403(ErrorObject error) {}
+# com/example/api/model/CheckCurrentUserFollowsError429.java
+public record CheckCurrentUserFollowsError429(ErrorObject error) {}
 # com/example/api/model/CheckCurrentUserFollowsParamType.java
 public enum CheckCurrentUserFollowsParamType {
+# com/example/api/model/CheckIfUserFollowsPlaylistError401.java
+public record CheckIfUserFollowsPlaylistError401(ErrorObject error) {}
+# com/example/api/model/CheckIfUserFollowsPlaylistError403.java
+public record CheckIfUserFollowsPlaylistError403(ErrorObject error) {}
+# com/example/api/model/CheckIfUserFollowsPlaylistError429.java
+public record CheckIfUserFollowsPlaylistError429(ErrorObject error) {}
+# com/example/api/model/CheckUsersSavedAlbumsError401.java
+public record CheckUsersSavedAlbumsError401(ErrorObject error) {}
+# com/example/api/model/CheckUsersSavedAlbumsError403.java
+public record CheckUsersSavedAlbumsError403(ErrorObject error) {}
+# com/example/api/model/CheckUsersSavedAlbumsError429.java
+public record CheckUsersSavedAlbumsError429(ErrorObject error) {}
+# com/example/api/model/CheckUsersSavedAudiobooksError401.java
+public record CheckUsersSavedAudiobooksError401(ErrorObject error) {}
+# com/example/api/model/CheckUsersSavedAudiobooksError403.java
+public record CheckUsersSavedAudiobooksError403(ErrorObject error) {}
+# com/example/api/model/CheckUsersSavedAudiobooksError429.java
+public record CheckUsersSavedAudiobooksError429(ErrorObject error) {}
+# com/example/api/model/CheckUsersSavedEpisodesError401.java
+public record CheckUsersSavedEpisodesError401(ErrorObject error) {}
+# com/example/api/model/CheckUsersSavedEpisodesError403.java
+public record CheckUsersSavedEpisodesError403(ErrorObject error) {}
+# com/example/api/model/CheckUsersSavedEpisodesError429.java
+public record CheckUsersSavedEpisodesError429(ErrorObject error) {}
+# com/example/api/model/CheckUsersSavedShowsError401.java
+public record CheckUsersSavedShowsError401(ErrorObject error) {}
+# com/example/api/model/CheckUsersSavedShowsError403.java
+public record CheckUsersSavedShowsError403(ErrorObject error) {}
+# com/example/api/model/CheckUsersSavedShowsError429.java
+public record CheckUsersSavedShowsError429(ErrorObject error) {}
+# com/example/api/model/CheckUsersSavedTracksError401.java
+public record CheckUsersSavedTracksError401(ErrorObject error) {}
+# com/example/api/model/CheckUsersSavedTracksError403.java
+public record CheckUsersSavedTracksError403(ErrorObject error) {}
+# com/example/api/model/CheckUsersSavedTracksError429.java
+public record CheckUsersSavedTracksError429(ErrorObject error) {}
 # com/example/api/model/ContextObject.java
 public record ContextObject(
 # com/example/api/model/CopyrightObject.java
 public record CopyrightObject(String text, String type) {}
 # com/example/api/model/CreatePlaylistBody.java
 public record CreatePlaylistBody(
+# com/example/api/model/CreatePlaylistError401.java
+public record CreatePlaylistError401(ErrorObject error) {}
+# com/example/api/model/CreatePlaylistError403.java
+public record CreatePlaylistError403(ErrorObject error) {}
+# com/example/api/model/CreatePlaylistError429.java
+public record CreatePlaylistError429(ErrorObject error) {}
 # com/example/api/model/CurrentlyPlayingContextObject.java
 public record CurrentlyPlayingContextObject(
 # com/example/api/model/CurrentlyPlayingContextObjectItem.java
@@ -146,52 +212,364 @@ public record ExternalIdObject(String ean, String isrc, String upc) {}
 public record ExternalUrlObject(String spotify) {}
 # com/example/api/model/FollowArtistsUsersBody.java
 public record FollowArtistsUsersBody(List<String> ids) {}
+# com/example/api/model/FollowArtistsUsersError401.java
+public record FollowArtistsUsersError401(ErrorObject error) {}
+# com/example/api/model/FollowArtistsUsersError403.java
+public record FollowArtistsUsersError403(ErrorObject error) {}
+# com/example/api/model/FollowArtistsUsersError429.java
+public record FollowArtistsUsersError429(ErrorObject error) {}
 # com/example/api/model/FollowArtistsUsersParamType.java
 public enum FollowArtistsUsersParamType {
 # com/example/api/model/FollowPlaylistBody.java
 public record FollowPlaylistBody(@JsonProperty("public") Boolean public_) {}
+# com/example/api/model/FollowPlaylistError401.java
+public record FollowPlaylistError401(ErrorObject error) {}
+# com/example/api/model/FollowPlaylistError403.java
+public record FollowPlaylistError403(ErrorObject error) {}
+# com/example/api/model/FollowPlaylistError429.java
+public record FollowPlaylistError429(ErrorObject error) {}
 # com/example/api/model/FollowersObject.java
 public record FollowersObject(String href, Integer total) {}
+# com/example/api/model/GetACategoriesPlaylistsError401.java
+public record GetACategoriesPlaylistsError401(ErrorObject error) {}
+# com/example/api/model/GetACategoriesPlaylistsError403.java
+public record GetACategoriesPlaylistsError403(ErrorObject error) {}
+# com/example/api/model/GetACategoriesPlaylistsError429.java
+public record GetACategoriesPlaylistsError429(ErrorObject error) {}
+# com/example/api/model/GetACategoryError401.java
+public record GetACategoryError401(ErrorObject error) {}
+# com/example/api/model/GetACategoryError403.java
+public record GetACategoryError403(ErrorObject error) {}
+# com/example/api/model/GetACategoryError429.java
+public record GetACategoryError429(ErrorObject error) {}
+# com/example/api/model/GetAChapterError401.java
+public record GetAChapterError401(ErrorObject error) {}
+# com/example/api/model/GetAChapterError403.java
+public record GetAChapterError403(ErrorObject error) {}
+# com/example/api/model/GetAChapterError429.java
+public record GetAChapterError429(ErrorObject error) {}
+# com/example/api/model/GetAListOfCurrentUsersPlaylistsError401.java
+public record GetAListOfCurrentUsersPlaylistsError401(ErrorObject error) {}
+# com/example/api/model/GetAListOfCurrentUsersPlaylistsError403.java
+public record GetAListOfCurrentUsersPlaylistsError403(ErrorObject error) {}
+# com/example/api/model/GetAListOfCurrentUsersPlaylistsError429.java
+public record GetAListOfCurrentUsersPlaylistsError429(ErrorObject error) {}
+# com/example/api/model/GetAShowError401.java
+public record GetAShowError401(ErrorObject error) {}
+# com/example/api/model/GetAShowError403.java
+public record GetAShowError403(ErrorObject error) {}
+# com/example/api/model/GetAShowError429.java
+public record GetAShowError429(ErrorObject error) {}
+# com/example/api/model/GetAShowsEpisodesError401.java
+public record GetAShowsEpisodesError401(ErrorObject error) {}
+# com/example/api/model/GetAShowsEpisodesError403.java
+public record GetAShowsEpisodesError403(ErrorObject error) {}
+# com/example/api/model/GetAShowsEpisodesError429.java
+public record GetAShowsEpisodesError429(ErrorObject error) {}
+# com/example/api/model/GetAUsersAvailableDevicesError401.java
+public record GetAUsersAvailableDevicesError401(ErrorObject error) {}
+# com/example/api/model/GetAUsersAvailableDevicesError403.java
+public record GetAUsersAvailableDevicesError403(ErrorObject error) {}
+# com/example/api/model/GetAUsersAvailableDevicesError429.java
+public record GetAUsersAvailableDevicesError429(ErrorObject error) {}
 # com/example/api/model/GetAUsersAvailableDevicesResponse.java
 public record GetAUsersAvailableDevicesResponse(List<DeviceObject> devices) {}
+# com/example/api/model/GetAnAlbumError401.java
+public record GetAnAlbumError401(ErrorObject error) {}
+# com/example/api/model/GetAnAlbumError403.java
+public record GetAnAlbumError403(ErrorObject error) {}
+# com/example/api/model/GetAnAlbumError429.java
+public record GetAnAlbumError429(ErrorObject error) {}
+# com/example/api/model/GetAnAlbumsTracksError401.java
+public record GetAnAlbumsTracksError401(ErrorObject error) {}
+# com/example/api/model/GetAnAlbumsTracksError403.java
+public record GetAnAlbumsTracksError403(ErrorObject error) {}
+# com/example/api/model/GetAnAlbumsTracksError429.java
+public record GetAnAlbumsTracksError429(ErrorObject error) {}
+# com/example/api/model/GetAnArtistError401.java
+public record GetAnArtistError401(ErrorObject error) {}
+# com/example/api/model/GetAnArtistError403.java
+public record GetAnArtistError403(ErrorObject error) {}
+# com/example/api/model/GetAnArtistError429.java
+public record GetAnArtistError429(ErrorObject error) {}
+# com/example/api/model/GetAnArtistsAlbumsError401.java
+public record GetAnArtistsAlbumsError401(ErrorObject error) {}
+# com/example/api/model/GetAnArtistsAlbumsError403.java
+public record GetAnArtistsAlbumsError403(ErrorObject error) {}
+# com/example/api/model/GetAnArtistsAlbumsError429.java
+public record GetAnArtistsAlbumsError429(ErrorObject error) {}
+# com/example/api/model/GetAnArtistsRelatedArtistsError401.java
+public record GetAnArtistsRelatedArtistsError401(ErrorObject error) {}
+# com/example/api/model/GetAnArtistsRelatedArtistsError403.java
+public record GetAnArtistsRelatedArtistsError403(ErrorObject error) {}
+# com/example/api/model/GetAnArtistsRelatedArtistsError429.java
+public record GetAnArtistsRelatedArtistsError429(ErrorObject error) {}
 # com/example/api/model/GetAnArtistsRelatedArtistsResponse.java
 public record GetAnArtistsRelatedArtistsResponse(List<ArtistObject> artists) {}
+# com/example/api/model/GetAnArtistsTopTracksError401.java
+public record GetAnArtistsTopTracksError401(ErrorObject error) {}
+# com/example/api/model/GetAnArtistsTopTracksError403.java
+public record GetAnArtistsTopTracksError403(ErrorObject error) {}
+# com/example/api/model/GetAnArtistsTopTracksError429.java
+public record GetAnArtistsTopTracksError429(ErrorObject error) {}
 # com/example/api/model/GetAnArtistsTopTracksResponse.java
 public record GetAnArtistsTopTracksResponse(List<TrackObject> tracks) {}
+# com/example/api/model/GetAnAudiobookError401.java
+public record GetAnAudiobookError401(ErrorObject error) {}
+# com/example/api/model/GetAnAudiobookError403.java
+public record GetAnAudiobookError403(ErrorObject error) {}
+# com/example/api/model/GetAnAudiobookError429.java
+public record GetAnAudiobookError429(ErrorObject error) {}
+# com/example/api/model/GetAnEpisodeError401.java
+public record GetAnEpisodeError401(ErrorObject error) {}
+# com/example/api/model/GetAnEpisodeError403.java
+public record GetAnEpisodeError403(ErrorObject error) {}
+# com/example/api/model/GetAnEpisodeError429.java
+public record GetAnEpisodeError429(ErrorObject error) {}
+# com/example/api/model/GetAudioAnalysisError401.java
+public record GetAudioAnalysisError401(ErrorObject error) {}
+# com/example/api/model/GetAudioAnalysisError403.java
+public record GetAudioAnalysisError403(ErrorObject error) {}
+# com/example/api/model/GetAudioAnalysisError429.java
+public record GetAudioAnalysisError429(ErrorObject error) {}
+# com/example/api/model/GetAudioFeaturesError401.java
+public record GetAudioFeaturesError401(ErrorObject error) {}
+# com/example/api/model/GetAudioFeaturesError403.java
+public record GetAudioFeaturesError403(ErrorObject error) {}
+# com/example/api/model/GetAudioFeaturesError429.java
+public record GetAudioFeaturesError429(ErrorObject error) {}
+# com/example/api/model/GetAudiobookChaptersError401.java
+public record GetAudiobookChaptersError401(ErrorObject error) {}
+# com/example/api/model/GetAudiobookChaptersError403.java
+public record GetAudiobookChaptersError403(ErrorObject error) {}
+# com/example/api/model/GetAudiobookChaptersError429.java
+public record GetAudiobookChaptersError429(ErrorObject error) {}
+# com/example/api/model/GetAvailableMarketsError401.java
+public record GetAvailableMarketsError401(ErrorObject error) {}
+# com/example/api/model/GetAvailableMarketsError403.java
+public record GetAvailableMarketsError403(ErrorObject error) {}
+# com/example/api/model/GetAvailableMarketsError429.java
+public record GetAvailableMarketsError429(ErrorObject error) {}
 # com/example/api/model/GetAvailableMarketsResponse.java
 public record GetAvailableMarketsResponse(List<String> markets) {}
+# com/example/api/model/GetCategoriesError401.java
+public record GetCategoriesError401(ErrorObject error) {}
+# com/example/api/model/GetCategoriesError403.java
+public record GetCategoriesError403(ErrorObject error) {}
+# com/example/api/model/GetCategoriesError429.java
+public record GetCategoriesError429(ErrorObject error) {}
 # com/example/api/model/GetCategoriesResponse.java
 public record GetCategoriesResponse(PagingObject categories) {}
+# com/example/api/model/GetCurrentUsersProfileError401.java
+public record GetCurrentUsersProfileError401(ErrorObject error) {}
+# com/example/api/model/GetCurrentUsersProfileError403.java
+public record GetCurrentUsersProfileError403(ErrorObject error) {}
+# com/example/api/model/GetCurrentUsersProfileError429.java
+public record GetCurrentUsersProfileError429(ErrorObject error) {}
+# com/example/api/model/GetFeaturedPlaylistsError401.java
+public record GetFeaturedPlaylistsError401(ErrorObject error) {}
+# com/example/api/model/GetFeaturedPlaylistsError403.java
+public record GetFeaturedPlaylistsError403(ErrorObject error) {}
+# com/example/api/model/GetFeaturedPlaylistsError429.java
+public record GetFeaturedPlaylistsError429(ErrorObject error) {}
+# com/example/api/model/GetFollowedError401.java
+public record GetFollowedError401(ErrorObject error) {}
+# com/example/api/model/GetFollowedError403.java
+public record GetFollowedError403(ErrorObject error) {}
+# com/example/api/model/GetFollowedError429.java
+public record GetFollowedError429(ErrorObject error) {}
 # com/example/api/model/GetFollowedParamType.java
 public enum GetFollowedParamType {
 # com/example/api/model/GetFollowedResponse.java
 public record GetFollowedResponse(Object artists) {}
+# com/example/api/model/GetInformationAboutTheUsersCurrentPlaybackError401.java
+public record GetInformationAboutTheUsersCurrentPlaybackError401(ErrorObject error) {}
+# com/example/api/model/GetInformationAboutTheUsersCurrentPlaybackError403.java
+public record GetInformationAboutTheUsersCurrentPlaybackError403(ErrorObject error) {}
+# com/example/api/model/GetInformationAboutTheUsersCurrentPlaybackError429.java
+public record GetInformationAboutTheUsersCurrentPlaybackError429(ErrorObject error) {}
 # com/example/api/model/GetInformationAboutTheUsersCurrentPlaybackResponse.java
 public sealed interface GetInformationAboutTheUsersCurrentPlaybackResponse
 # com/example/api/model/GetInformationAboutTheUsersCurrentPlaybackResponseStatus200.java
 public record GetInformationAboutTheUsersCurrentPlaybackResponseStatus200(
 # com/example/api/model/GetInformationAboutTheUsersCurrentPlaybackResponseStatus204.java
 public record GetInformationAboutTheUsersCurrentPlaybackResponseStatus204()
+# com/example/api/model/GetListUsersPlaylistsError401.java
+public record GetListUsersPlaylistsError401(ErrorObject error) {}
+# com/example/api/model/GetListUsersPlaylistsError403.java
+public record GetListUsersPlaylistsError403(ErrorObject error) {}
+# com/example/api/model/GetListUsersPlaylistsError429.java
+public record GetListUsersPlaylistsError429(ErrorObject error) {}
+# com/example/api/model/GetMultipleAlbumsError401.java
+public record GetMultipleAlbumsError401(ErrorObject error) {}
+# com/example/api/model/GetMultipleAlbumsError403.java
+public record GetMultipleAlbumsError403(ErrorObject error) {}
+# com/example/api/model/GetMultipleAlbumsError429.java
+public record GetMultipleAlbumsError429(ErrorObject error) {}
 # com/example/api/model/GetMultipleAlbumsResponse.java
 public record GetMultipleAlbumsResponse(List<Object> albums) {}
+# com/example/api/model/GetMultipleArtistsError401.java
+public record GetMultipleArtistsError401(ErrorObject error) {}
+# com/example/api/model/GetMultipleArtistsError403.java
+public record GetMultipleArtistsError403(ErrorObject error) {}
+# com/example/api/model/GetMultipleArtistsError429.java
+public record GetMultipleArtistsError429(ErrorObject error) {}
 # com/example/api/model/GetMultipleArtistsResponse.java
 public record GetMultipleArtistsResponse(List<ArtistObject> artists) {}
+# com/example/api/model/GetMultipleAudiobooksError401.java
+public record GetMultipleAudiobooksError401(ErrorObject error) {}
+# com/example/api/model/GetMultipleAudiobooksError403.java
+public record GetMultipleAudiobooksError403(ErrorObject error) {}
+# com/example/api/model/GetMultipleAudiobooksError429.java
+public record GetMultipleAudiobooksError429(ErrorObject error) {}
 # com/example/api/model/GetMultipleAudiobooksResponse.java
 public record GetMultipleAudiobooksResponse(List<Object> audiobooks) {}
+# com/example/api/model/GetMultipleEpisodesError401.java
+public record GetMultipleEpisodesError401(ErrorObject error) {}
+# com/example/api/model/GetMultipleEpisodesError403.java
+public record GetMultipleEpisodesError403(ErrorObject error) {}
+# com/example/api/model/GetMultipleEpisodesError429.java
+public record GetMultipleEpisodesError429(ErrorObject error) {}
 # com/example/api/model/GetMultipleEpisodesResponse.java
 public record GetMultipleEpisodesResponse(List<Object> episodes) {}
+# com/example/api/model/GetMultipleShowsError401.java
+public record GetMultipleShowsError401(ErrorObject error) {}
+# com/example/api/model/GetMultipleShowsError403.java
+public record GetMultipleShowsError403(ErrorObject error) {}
+# com/example/api/model/GetMultipleShowsError429.java
+public record GetMultipleShowsError429(ErrorObject error) {}
 # com/example/api/model/GetMultipleShowsResponse.java
 public record GetMultipleShowsResponse(List<Object> shows) {}
+# com/example/api/model/GetNewReleasesError401.java
+public record GetNewReleasesError401(ErrorObject error) {}
+# com/example/api/model/GetNewReleasesError403.java
+public record GetNewReleasesError403(ErrorObject error) {}
+# com/example/api/model/GetNewReleasesError429.java
+public record GetNewReleasesError429(ErrorObject error) {}
 # com/example/api/model/GetNewReleasesResponse.java
 public record GetNewReleasesResponse(Object albums) {}
+# com/example/api/model/GetPlaylistCoverError401.java
+public record GetPlaylistCoverError401(ErrorObject error) {}
+# com/example/api/model/GetPlaylistCoverError403.java
+public record GetPlaylistCoverError403(ErrorObject error) {}
+# com/example/api/model/GetPlaylistCoverError429.java
+public record GetPlaylistCoverError429(ErrorObject error) {}
+# com/example/api/model/GetPlaylistError401.java
+public record GetPlaylistError401(ErrorObject error) {}
+# com/example/api/model/GetPlaylistError403.java
+public record GetPlaylistError403(ErrorObject error) {}
+# com/example/api/model/GetPlaylistError429.java
+public record GetPlaylistError429(ErrorObject error) {}
+# com/example/api/model/GetPlaylistsTracksError401.java
+public record GetPlaylistsTracksError401(ErrorObject error) {}
+# com/example/api/model/GetPlaylistsTracksError403.java
+public record GetPlaylistsTracksError403(ErrorObject error) {}
+# com/example/api/model/GetPlaylistsTracksError429.java
+public record GetPlaylistsTracksError429(ErrorObject error) {}
+# com/example/api/model/GetQueueError401.java
+public record GetQueueError401(ErrorObject error) {}
+# com/example/api/model/GetQueueError403.java
+public record GetQueueError403(ErrorObject error) {}
+# com/example/api/model/GetQueueError429.java
+public record GetQueueError429(ErrorObject error) {}
+# com/example/api/model/GetRecentlyPlayedError401.java
+public record GetRecentlyPlayedError401(ErrorObject error) {}
+# com/example/api/model/GetRecentlyPlayedError403.java
+public record GetRecentlyPlayedError403(ErrorObject error) {}
+# com/example/api/model/GetRecentlyPlayedError429.java
+public record GetRecentlyPlayedError429(ErrorObject error) {}
+# com/example/api/model/GetRecommendationGenresError401.java
+public record GetRecommendationGenresError401(ErrorObject error) {}
+# com/example/api/model/GetRecommendationGenresError403.java
+public record GetRecommendationGenresError403(ErrorObject error) {}
+# com/example/api/model/GetRecommendationGenresError429.java
+public record GetRecommendationGenresError429(ErrorObject error) {}
 # com/example/api/model/GetRecommendationGenresResponse.java
 public record GetRecommendationGenresResponse(List<String> genres) {}
+# com/example/api/model/GetRecommendationsError401.java
+public record GetRecommendationsError401(ErrorObject error) {}
+# com/example/api/model/GetRecommendationsError403.java
+public record GetRecommendationsError403(ErrorObject error) {}
+# com/example/api/model/GetRecommendationsError429.java
+public record GetRecommendationsError429(ErrorObject error) {}
+# com/example/api/model/GetSeveralAudioFeaturesError401.java
+public record GetSeveralAudioFeaturesError401(ErrorObject error) {}
+# com/example/api/model/GetSeveralAudioFeaturesError403.java
+public record GetSeveralAudioFeaturesError403(ErrorObject error) {}
+# com/example/api/model/GetSeveralAudioFeaturesError429.java
+public record GetSeveralAudioFeaturesError429(ErrorObject error) {}
 # com/example/api/model/GetSeveralAudioFeaturesResponse.java
 public record GetSeveralAudioFeaturesResponse(
+# com/example/api/model/GetSeveralChaptersError401.java
+public record GetSeveralChaptersError401(ErrorObject error) {}
+# com/example/api/model/GetSeveralChaptersError403.java
+public record GetSeveralChaptersError403(ErrorObject error) {}
+# com/example/api/model/GetSeveralChaptersError429.java
+public record GetSeveralChaptersError429(ErrorObject error) {}
 # com/example/api/model/GetSeveralChaptersResponse.java
 public record GetSeveralChaptersResponse(List<Object> chapters) {}
+# com/example/api/model/GetSeveralTracksError401.java
+public record GetSeveralTracksError401(ErrorObject error) {}
+# com/example/api/model/GetSeveralTracksError403.java
+public record GetSeveralTracksError403(ErrorObject error) {}
+# com/example/api/model/GetSeveralTracksError429.java
+public record GetSeveralTracksError429(ErrorObject error) {}
 # com/example/api/model/GetSeveralTracksResponse.java
 public record GetSeveralTracksResponse(List<TrackObject> tracks) {}
+# com/example/api/model/GetTheUsersCurrentlyPlayingTrackError401.java
+public record GetTheUsersCurrentlyPlayingTrackError401(ErrorObject error) {}
+# com/example/api/model/GetTheUsersCurrentlyPlayingTrackError403.java
+public record GetTheUsersCurrentlyPlayingTrackError403(ErrorObject error) {}
+# com/example/api/model/GetTheUsersCurrentlyPlayingTrackError429.java
+public record GetTheUsersCurrentlyPlayingTrackError429(ErrorObject error) {}
+# com/example/api/model/GetTrackError401.java
+public record GetTrackError401(ErrorObject error) {}
+# com/example/api/model/GetTrackError403.java
+public record GetTrackError403(ErrorObject error) {}
+# com/example/api/model/GetTrackError429.java
+public record GetTrackError429(ErrorObject error) {}
+# com/example/api/model/GetUsersProfileError401.java
+public record GetUsersProfileError401(ErrorObject error) {}
+# com/example/api/model/GetUsersProfileError403.java
+public record GetUsersProfileError403(ErrorObject error) {}
+# com/example/api/model/GetUsersProfileError429.java
+public record GetUsersProfileError429(ErrorObject error) {}
+# com/example/api/model/GetUsersSavedAlbumsError401.java
+public record GetUsersSavedAlbumsError401(ErrorObject error) {}
+# com/example/api/model/GetUsersSavedAlbumsError403.java
+public record GetUsersSavedAlbumsError403(ErrorObject error) {}
+# com/example/api/model/GetUsersSavedAlbumsError429.java
+public record GetUsersSavedAlbumsError429(ErrorObject error) {}
+# com/example/api/model/GetUsersSavedAudiobooksError401.java
+public record GetUsersSavedAudiobooksError401(ErrorObject error) {}
+# com/example/api/model/GetUsersSavedAudiobooksError403.java
+public record GetUsersSavedAudiobooksError403(ErrorObject error) {}
+# com/example/api/model/GetUsersSavedAudiobooksError429.java
+public record GetUsersSavedAudiobooksError429(ErrorObject error) {}
+# com/example/api/model/GetUsersSavedEpisodesError401.java
+public record GetUsersSavedEpisodesError401(ErrorObject error) {}
+# com/example/api/model/GetUsersSavedEpisodesError403.java
+public record GetUsersSavedEpisodesError403(ErrorObject error) {}
+# com/example/api/model/GetUsersSavedEpisodesError429.java
+public record GetUsersSavedEpisodesError429(ErrorObject error) {}
+# com/example/api/model/GetUsersSavedShowsError401.java
+public record GetUsersSavedShowsError401(ErrorObject error) {}
+# com/example/api/model/GetUsersSavedShowsError403.java
+public record GetUsersSavedShowsError403(ErrorObject error) {}
+# com/example/api/model/GetUsersSavedShowsError429.java
+public record GetUsersSavedShowsError429(ErrorObject error) {}
+# com/example/api/model/GetUsersSavedTracksError401.java
+public record GetUsersSavedTracksError401(ErrorObject error) {}
+# com/example/api/model/GetUsersSavedTracksError403.java
+public record GetUsersSavedTracksError403(ErrorObject error) {}
+# com/example/api/model/GetUsersSavedTracksError429.java
+public record GetUsersSavedTracksError429(ErrorObject error) {}
+# com/example/api/model/GetUsersTopArtistsAndTracksError401.java
+public record GetUsersTopArtistsAndTracksError401(ErrorObject error) {}
+# com/example/api/model/GetUsersTopArtistsAndTracksError403.java
+public record GetUsersTopArtistsAndTracksError403(ErrorObject error) {}
+# com/example/api/model/GetUsersTopArtistsAndTracksError429.java
+public record GetUsersTopArtistsAndTracksError429(ErrorObject error) {}
 # com/example/api/model/GetUsersTopArtistsAndTracksParamType.java
 public enum GetUsersTopArtistsAndTracksParamType {
 # com/example/api/model/ImageObject.java
@@ -204,6 +582,12 @@ public record NarratorObject(String name) {}
 public record PagingFeaturedPlaylistObject(String message, Object playlists) {}
 # com/example/api/model/PagingObject.java
 public record PagingObject(
+# com/example/api/model/PauseAUsersPlaybackError401.java
+public record PauseAUsersPlaybackError401(ErrorObject error) {}
+# com/example/api/model/PauseAUsersPlaybackError403.java
+public record PauseAUsersPlaybackError403(ErrorObject error) {}
+# com/example/api/model/PauseAUsersPlaybackError429.java
+public record PauseAUsersPlaybackError429(ErrorObject error) {}
 # com/example/api/model/PlayHistoryObject.java
 public record PlayHistoryObject(
 # com/example/api/model/PlayerErrorObject.java
@@ -240,28 +624,100 @@ public record RecommendationSeedObject(
 public record RecommendationsObject(
 # com/example/api/model/RemoveAlbumsUserBody.java
 public record RemoveAlbumsUserBody(List<String> ids) {}
+# com/example/api/model/RemoveAlbumsUserError401.java
+public record RemoveAlbumsUserError401(ErrorObject error) {}
+# com/example/api/model/RemoveAlbumsUserError403.java
+public record RemoveAlbumsUserError403(ErrorObject error) {}
+# com/example/api/model/RemoveAlbumsUserError429.java
+public record RemoveAlbumsUserError429(ErrorObject error) {}
+# com/example/api/model/RemoveAudiobooksUserError401.java
+public record RemoveAudiobooksUserError401(ErrorObject error) {}
+# com/example/api/model/RemoveAudiobooksUserError403.java
+public record RemoveAudiobooksUserError403(ErrorObject error) {}
+# com/example/api/model/RemoveAudiobooksUserError429.java
+public record RemoveAudiobooksUserError429(ErrorObject error) {}
 # com/example/api/model/RemoveEpisodesUserBody.java
 public record RemoveEpisodesUserBody(List<String> ids) {}
+# com/example/api/model/RemoveEpisodesUserError401.java
+public record RemoveEpisodesUserError401(ErrorObject error) {}
+# com/example/api/model/RemoveEpisodesUserError403.java
+public record RemoveEpisodesUserError403(ErrorObject error) {}
+# com/example/api/model/RemoveEpisodesUserError429.java
+public record RemoveEpisodesUserError429(ErrorObject error) {}
+# com/example/api/model/RemoveShowsUserError401.java
+public record RemoveShowsUserError401(ErrorObject error) {}
+# com/example/api/model/RemoveShowsUserError403.java
+public record RemoveShowsUserError403(ErrorObject error) {}
+# com/example/api/model/RemoveShowsUserError429.java
+public record RemoveShowsUserError429(ErrorObject error) {}
 # com/example/api/model/RemoveTracksPlaylistBody.java
 public record RemoveTracksPlaylistBody(
 # com/example/api/model/RemoveTracksPlaylistBodyTracks.java
 public record RemoveTracksPlaylistBodyTracks(String uri) {}
+# com/example/api/model/RemoveTracksPlaylistError401.java
+public record RemoveTracksPlaylistError401(ErrorObject error) {}
+# com/example/api/model/RemoveTracksPlaylistError403.java
+public record RemoveTracksPlaylistError403(ErrorObject error) {}
+# com/example/api/model/RemoveTracksPlaylistError429.java
+public record RemoveTracksPlaylistError429(ErrorObject error) {}
 # com/example/api/model/RemoveTracksPlaylistResponse.java
 public record RemoveTracksPlaylistResponse(@JsonProperty("snapshot_id") String snapshotId) {}
 # com/example/api/model/RemoveTracksUserBody.java
 public record RemoveTracksUserBody(List<String> ids) {}
+# com/example/api/model/RemoveTracksUserError401.java
+public record RemoveTracksUserError401(ErrorObject error) {}
+# com/example/api/model/RemoveTracksUserError403.java
+public record RemoveTracksUserError403(ErrorObject error) {}
+# com/example/api/model/RemoveTracksUserError429.java
+public record RemoveTracksUserError429(ErrorObject error) {}
 # com/example/api/model/ReorderOrReplacePlaylistsTracksBody.java
 public record ReorderOrReplacePlaylistsTracksBody(
+# com/example/api/model/ReorderOrReplacePlaylistsTracksError401.java
+public record ReorderOrReplacePlaylistsTracksError401(ErrorObject error) {}
+# com/example/api/model/ReorderOrReplacePlaylistsTracksError403.java
+public record ReorderOrReplacePlaylistsTracksError403(ErrorObject error) {}
+# com/example/api/model/ReorderOrReplacePlaylistsTracksError429.java
+public record ReorderOrReplacePlaylistsTracksError429(ErrorObject error) {}
 # com/example/api/model/ReorderOrReplacePlaylistsTracksResponse.java
 public record ReorderOrReplacePlaylistsTracksResponse(
 # com/example/api/model/ResumePointObject.java
 public record ResumePointObject(
 # com/example/api/model/SaveAlbumsUserBody.java
 public record SaveAlbumsUserBody(List<String> ids) {}
+# com/example/api/model/SaveAlbumsUserError401.java
+public record SaveAlbumsUserError401(ErrorObject error) {}
+# com/example/api/model/SaveAlbumsUserError403.java
+public record SaveAlbumsUserError403(ErrorObject error) {}
+# com/example/api/model/SaveAlbumsUserError429.java
+public record SaveAlbumsUserError429(ErrorObject error) {}
+# com/example/api/model/SaveAudiobooksUserError401.java
+public record SaveAudiobooksUserError401(ErrorObject error) {}
+# com/example/api/model/SaveAudiobooksUserError403.java
+public record SaveAudiobooksUserError403(ErrorObject error) {}
+# com/example/api/model/SaveAudiobooksUserError429.java
+public record SaveAudiobooksUserError429(ErrorObject error) {}
 # com/example/api/model/SaveEpisodesUserBody.java
 public record SaveEpisodesUserBody(List<String> ids) {}
+# com/example/api/model/SaveEpisodesUserError401.java
+public record SaveEpisodesUserError401(ErrorObject error) {}
+# com/example/api/model/SaveEpisodesUserError403.java
+public record SaveEpisodesUserError403(ErrorObject error) {}
+# com/example/api/model/SaveEpisodesUserError429.java
+public record SaveEpisodesUserError429(ErrorObject error) {}
+# com/example/api/model/SaveShowsUserError401.java
+public record SaveShowsUserError401(ErrorObject error) {}
+# com/example/api/model/SaveShowsUserError403.java
+public record SaveShowsUserError403(ErrorObject error) {}
+# com/example/api/model/SaveShowsUserError429.java
+public record SaveShowsUserError429(ErrorObject error) {}
 # com/example/api/model/SaveTracksUserBody.java
 public record SaveTracksUserBody(List<String> ids) {}
+# com/example/api/model/SaveTracksUserError401.java
+public record SaveTracksUserError401(ErrorObject error) {}
+# com/example/api/model/SaveTracksUserError403.java
+public record SaveTracksUserError403(ErrorObject error) {}
+# com/example/api/model/SaveTracksUserError429.java
+public record SaveTracksUserError429(ErrorObject error) {}
 # com/example/api/model/SavedAlbumObject.java
 public record SavedAlbumObject(@JsonProperty("added_at") OffsetDateTime addedAt, Object album) {}
 # com/example/api/model/SavedEpisodeObject.java
@@ -270,6 +726,12 @@ public record SavedEpisodeObject(
 public record SavedShowObject(@JsonProperty("added_at") OffsetDateTime addedAt, Object show) {}
 # com/example/api/model/SavedTrackObject.java
 public record SavedTrackObject(
+# com/example/api/model/SearchError401.java
+public record SearchError401(ErrorObject error) {}
+# com/example/api/model/SearchError403.java
+public record SearchError403(ErrorObject error) {}
+# com/example/api/model/SearchError429.java
+public record SearchError429(ErrorObject error) {}
 # com/example/api/model/SearchParamIncludeExternal.java
 public enum SearchParamIncludeExternal {
 # com/example/api/model/SearchParamType.java
@@ -280,8 +742,26 @@ public record SearchResponse(
 public record SectionObject(
 # com/example/api/model/SectionObjectMode.java
 public enum SectionObjectMode {
+# com/example/api/model/SeekToPositionInCurrentlyPlayingTrackError401.java
+public record SeekToPositionInCurrentlyPlayingTrackError401(ErrorObject error) {}
+# com/example/api/model/SeekToPositionInCurrentlyPlayingTrackError403.java
+public record SeekToPositionInCurrentlyPlayingTrackError403(ErrorObject error) {}
+# com/example/api/model/SeekToPositionInCurrentlyPlayingTrackError429.java
+public record SeekToPositionInCurrentlyPlayingTrackError429(ErrorObject error) {}
 # com/example/api/model/SegmentObject.java
 public record SegmentObject(
+# com/example/api/model/SetRepeatModeOnUsersPlaybackError401.java
+public record SetRepeatModeOnUsersPlaybackError401(ErrorObject error) {}
+# com/example/api/model/SetRepeatModeOnUsersPlaybackError403.java
+public record SetRepeatModeOnUsersPlaybackError403(ErrorObject error) {}
+# com/example/api/model/SetRepeatModeOnUsersPlaybackError429.java
+public record SetRepeatModeOnUsersPlaybackError429(ErrorObject error) {}
+# com/example/api/model/SetVolumeForUsersPlaybackError401.java
+public record SetVolumeForUsersPlaybackError401(ErrorObject error) {}
+# com/example/api/model/SetVolumeForUsersPlaybackError403.java
+public record SetVolumeForUsersPlaybackError403(ErrorObject error) {}
+# com/example/api/model/SetVolumeForUsersPlaybackError429.java
+public record SetVolumeForUsersPlaybackError429(ErrorObject error) {}
 # com/example/api/model/ShowBase.java
 public record ShowBase(
 # com/example/api/model/ShowBaseType.java
@@ -294,10 +774,34 @@ public enum SimplifiedArtistObjectType {
 public record SimplifiedPlaylistObject(
 # com/example/api/model/SimplifiedTrackObject.java
 public record SimplifiedTrackObject(
+# com/example/api/model/SkipUsersPlaybackToNextTrackError401.java
+public record SkipUsersPlaybackToNextTrackError401(ErrorObject error) {}
+# com/example/api/model/SkipUsersPlaybackToNextTrackError403.java
+public record SkipUsersPlaybackToNextTrackError403(ErrorObject error) {}
+# com/example/api/model/SkipUsersPlaybackToNextTrackError429.java
+public record SkipUsersPlaybackToNextTrackError429(ErrorObject error) {}
+# com/example/api/model/SkipUsersPlaybackToPreviousTrackError401.java
+public record SkipUsersPlaybackToPreviousTrackError401(ErrorObject error) {}
+# com/example/api/model/SkipUsersPlaybackToPreviousTrackError403.java
+public record SkipUsersPlaybackToPreviousTrackError403(ErrorObject error) {}
+# com/example/api/model/SkipUsersPlaybackToPreviousTrackError429.java
+public record SkipUsersPlaybackToPreviousTrackError429(ErrorObject error) {}
 # com/example/api/model/StartAUsersPlaybackBody.java
 public record StartAUsersPlaybackBody(
+# com/example/api/model/StartAUsersPlaybackError401.java
+public record StartAUsersPlaybackError401(ErrorObject error) {}
+# com/example/api/model/StartAUsersPlaybackError403.java
+public record StartAUsersPlaybackError403(ErrorObject error) {}
+# com/example/api/model/StartAUsersPlaybackError429.java
+public record StartAUsersPlaybackError429(ErrorObject error) {}
 # com/example/api/model/TimeIntervalObject.java
 public record TimeIntervalObject(Double confidence, Double duration, Double start) {}
+# com/example/api/model/ToggleShuffleForUsersPlaybackError401.java
+public record ToggleShuffleForUsersPlaybackError401(ErrorObject error) {}
+# com/example/api/model/ToggleShuffleForUsersPlaybackError403.java
+public record ToggleShuffleForUsersPlaybackError403(ErrorObject error) {}
+# com/example/api/model/ToggleShuffleForUsersPlaybackError429.java
+public record ToggleShuffleForUsersPlaybackError429(ErrorObject error) {}
 # com/example/api/model/TrackObject.java
 public record TrackObject(
 # com/example/api/model/TrackObjectType.java
@@ -306,12 +810,36 @@ public enum TrackObjectType {
 public record TrackRestrictionObject(String reason) {}
 # com/example/api/model/TransferAUsersPlaybackBody.java
 public record TransferAUsersPlaybackBody(
+# com/example/api/model/TransferAUsersPlaybackError401.java
+public record TransferAUsersPlaybackError401(ErrorObject error) {}
+# com/example/api/model/TransferAUsersPlaybackError403.java
+public record TransferAUsersPlaybackError403(ErrorObject error) {}
+# com/example/api/model/TransferAUsersPlaybackError429.java
+public record TransferAUsersPlaybackError429(ErrorObject error) {}
 # com/example/api/model/TuneableTrackObject.java
 public record TuneableTrackObject(
 # com/example/api/model/UnfollowArtistsUsersBody.java
 public record UnfollowArtistsUsersBody(List<String> ids) {}
+# com/example/api/model/UnfollowArtistsUsersError401.java
+public record UnfollowArtistsUsersError401(ErrorObject error) {}
+# com/example/api/model/UnfollowArtistsUsersError403.java
+public record UnfollowArtistsUsersError403(ErrorObject error) {}
+# com/example/api/model/UnfollowArtistsUsersError429.java
+public record UnfollowArtistsUsersError429(ErrorObject error) {}
 # com/example/api/model/UnfollowArtistsUsersParamType.java
 public enum UnfollowArtistsUsersParamType {
+# com/example/api/model/UnfollowPlaylistError401.java
+public record UnfollowPlaylistError401(ErrorObject error) {}
+# com/example/api/model/UnfollowPlaylistError403.java
+public record UnfollowPlaylistError403(ErrorObject error) {}
+# com/example/api/model/UnfollowPlaylistError429.java
+public record UnfollowPlaylistError429(ErrorObject error) {}
+# com/example/api/model/UploadCustomPlaylistCoverError401.java
+public record UploadCustomPlaylistCoverError401(ErrorObject error) {}
+# com/example/api/model/UploadCustomPlaylistCoverError403.java
+public record UploadCustomPlaylistCoverError403(ErrorObject error) {}
+# com/example/api/model/UploadCustomPlaylistCoverError429.java
+public record UploadCustomPlaylistCoverError429(ErrorObject error) {}
 # com/example/api/runtime/ApiClient.java
 public final class ApiClient {
 # com/example/api/runtime/ApiException.java

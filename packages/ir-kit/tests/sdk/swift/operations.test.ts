@@ -459,7 +459,7 @@ describe("operations (IR-driven)", () => {
     );
     assert.match(
       flat(out),
-      /throw APIError\.clientError\(statusCode: httpResponse\.statusCode, body: data\)/,
+      /throw APIError\.clientError\(statusCode: httpResponse\.statusCode, body: data, payload: errorPayload\(errorTypes, httpResponse\.statusCode, data\)\)/,
     );
     assert.match(flat(out), /throw APIError\.decodingFailed\(error\)/);
     assert.match(flat(out), /public enum APIError: Error \{/);

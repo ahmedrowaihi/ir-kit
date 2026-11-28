@@ -49,9 +49,9 @@ func uploadDocument(petId: Int64, file: Data) async throws -> ApiResponse {
 func readWithErrorHandling(id: Int64) async {
     do {
         _ = try await API.pets.getPetById(petId: id)
-    } catch APIError.clientError(let status, _) where status == 404 {
-        print("not found")
-    } catch APIError.clientError(let status, _) {
+    } catch APIError.clientError(let status, _, let payload) where status == 404 {
+        print("not found:", (payload as? Error2)?.message ?? "")
+    } catch APIError.clientError(let status, _, _) {
         print("client \(status)")
     } catch APIError.transport(let underlying) {
         print("network:", underlying.localizedDescription)

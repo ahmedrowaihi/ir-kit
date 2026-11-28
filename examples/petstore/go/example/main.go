@@ -79,6 +79,10 @@ func readNotFound(ctx context.Context, pets petstore.PetAPI, id int64) {
 	if errors.As(err, &apiErr) {
 		fmt.Printf("readNotFound: caught APIError kind=%s status=%d\n",
 			apiErr.Kind, apiErr.StatusCode)
+		if payload, ok := apiErr.Payload.(*petstore.Error); ok {
+			fmt.Printf("readNotFound: error payload code=%d message=%s\n",
+				payload.Code, payload.Message)
+		}
 	} else {
 		fmt.Printf("readNotFound: unexpected err type %T: %v\n", err, err)
 	}
