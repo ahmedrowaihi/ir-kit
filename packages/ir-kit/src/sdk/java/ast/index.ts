@@ -14,7 +14,20 @@ export interface JDecl {
   /** API surface (client interface), placed beside its implementation. */
   api?: boolean;
   runtime?: boolean;
+  /** Set on oneOf types until `finalizeOneOfs` builds their node. */
+  oneOf?: JOneOf;
   node: JStmt;
+}
+
+export interface JOneOf {
+  discriminator?: string;
+  variants: ReadonlyArray<{
+    name: string;
+    tag?: string;
+    type: JType;
+    /** Set by `finalizeOneOfs`: the branch is a record implementing the type. */
+    record?: boolean;
+  }>;
 }
 
 /** Java has no type aliases: aliases are substituted away before printing. */
@@ -176,6 +189,9 @@ export function jInterface(opts: {
   api?: boolean;
   /** Makes the interface `sealed`, permitting exactly these subtypes. */
   permits?: ReadonlyArray<string>;
+  annotations?: ReadonlyArray<JExpr>;
+  /** Nested type declarations, after the methods. */
+  types?: ReadonlyArray<JDecl>;
 }): JDecl {
   const permits = opts.permits?.length
     ? opts.permits.map((p) => named(p))
@@ -186,9 +202,12 @@ export function jInterface(opts: {
     api: opts.api,
     node: f.createInterfaceDeclaration(
       opts.name,
-      opts.methods,
+      [
+        ...opts.methods,
+        ...((opts.types ?? []).map((t) => t.node) as ReadonlyArray<JMethod>),
+      ],
       permits ? ["public", "sealed"] : ["public"],
-      undefined,
+      opts.annotations,
       undefined,
       undefined,
       undefined,

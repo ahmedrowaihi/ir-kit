@@ -11,6 +11,7 @@ import {
   jAnnotation,
   jIdent,
   jInteger,
+  jInterface,
   jList,
   jLit,
   jMap,
@@ -34,6 +35,13 @@ export const javaOps: SchemaToTypeOps<JType, JEmitted> = {
   nullableAnyType: () => jObject,
   wrapForUnionSingle: (inner) => inner,
   unionFallback: () => jObject,
+  // Placeholder; `finalizeOneOfs` builds the sealed interface once every
+  // declaration (and so every variant record) is known.
+  emitUnion: ({ name, discriminator, variants }, ctx) =>
+    ctx.emit({
+      ...jInterface({ name, methods: [] }),
+      oneOf: { discriminator, variants },
+    }),
   primitiveType: typeForPrimitive,
   synthName: (owner, path) => pascal(synthName(owner, path)),
   buildStructDecl: (name, properties, ctx, dispatch) =>

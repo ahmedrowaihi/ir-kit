@@ -12,6 +12,10 @@ const PLATFORM: ReadonlyMap<string, string> = new Map(
     TypeReference: "com.fasterxml.jackson.core.type.TypeReference",
     JsonProperty: "com.fasterxml.jackson.annotation.JsonProperty",
     JsonValue: "com.fasterxml.jackson.annotation.JsonValue",
+    JsonCreator: "com.fasterxml.jackson.annotation.JsonCreator",
+    JsonSubTypes: "com.fasterxml.jackson.annotation.JsonSubTypes",
+    JsonTypeInfo: "com.fasterxml.jackson.annotation.JsonTypeInfo",
+    JsonNode: "com.fasterxml.jackson.databind.JsonNode",
   }),
 );
 
@@ -20,6 +24,7 @@ export const RUNTIME_TYPES: ReadonlySet<string> = new Set([
   "ApiException",
   "ApiResult",
   "MultipartFormBody",
+  "OneOf",
   "QueryStyle",
   "RequestOptions",
   "UrlEncoding",

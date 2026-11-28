@@ -23,12 +23,14 @@ const FILES = [
 ];
 
 export function buildRuntimeFiles(
-  opts: { hasMultipart: boolean },
+  opts: { hasMultipart: boolean; hasOneOf?: boolean },
   pkg: string,
 ): RuntimeFile[] {
-  const names = opts.hasMultipart
-    ? [...FILES, "MultipartFormBody.java"]
-    : FILES;
+  const names = [
+    ...FILES,
+    ...(opts.hasMultipart ? ["MultipartFormBody.java"] : []),
+    ...(opts.hasOneOf ? ["OneOf.java"] : []),
+  ];
   return names.map((name) => ({
     name,
     content: readFileSync(`${RUNTIME_DIR}${name}`, "utf8").replace(
