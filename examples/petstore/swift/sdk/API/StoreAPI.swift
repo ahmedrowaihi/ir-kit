@@ -40,11 +40,14 @@ public protocol StoreAPI {
   ) async throws -> HTTPURLResponse
 
   /// POST /shapes
-  func createShape(body: Data, options: RequestOptions) async throws -> CreateShapeResponse
+  func createShape(
+    body: CreateShapeBody,
+    options: RequestOptions
+  ) async throws -> CreateShapeResponse
 
   /// POST /shapes
   func createShapeWithResponse(
-    body: Data,
+    body: CreateShapeBody,
     options: RequestOptions
   ) async throws -> (CreateShapeResponse, HTTPURLResponse)
 

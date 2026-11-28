@@ -1,5 +1,6 @@
 package com.example.petstore.api
 
+import com.example.petstore.models.CreateShapeBody
 import com.example.petstore.models.CreateShapeResponse
 import com.example.petstore.models.Order
 import com.example.petstore.models.SubmitMeasurementBody
@@ -36,10 +37,11 @@ public suspend fun StoreApi.deleteOrderWithResponse(orderId: Long): Response =
     this.deleteOrderWithResponse(orderId = orderId, options = RequestOptions())
 
 /** POST /shapes */
-public suspend fun StoreApi.createShape(body: ByteArray): CreateShapeResponse = this.createShape(body = body, options = RequestOptions())
+public suspend fun StoreApi.createShape(body: CreateShapeBody): CreateShapeResponse =
+    this.createShape(body = body, options = RequestOptions())
 
 /** POST /shapes */
-public suspend fun StoreApi.createShapeWithResponse(body: ByteArray): Pair<CreateShapeResponse, Response> =
+public suspend fun StoreApi.createShapeWithResponse(body: CreateShapeBody): Pair<CreateShapeResponse, Response> =
     this.createShapeWithResponse(body = body, options = RequestOptions())
 
 /** POST /measurements */

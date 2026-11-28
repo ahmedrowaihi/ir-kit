@@ -6,4 +6,4 @@ import kotlinx.serialization.Serializable
 public data class Circle(
     public val kind: CircleKind,
     public val radius: Double,
-)
+) : CreateShapeBody

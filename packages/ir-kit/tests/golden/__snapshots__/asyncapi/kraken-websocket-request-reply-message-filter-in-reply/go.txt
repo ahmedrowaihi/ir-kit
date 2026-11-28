@@ -39,7 +39,9 @@ type SubscribeSubscription struct {
 type Subscribe struct {
 type UnsubscribeSubscription struct {
 type Unsubscribe struct {
-type SubscriptionStatus any
+type SubscriptionStatus struct {
+func (u SubscriptionStatus) MarshalJSON() ([]byte, error) {
+func (u *SubscriptionStatus) UnmarshalJSON(data []byte) error {
 type SubscriptionStatusError any
 type SubscriptionStatusSuccess any
 type SubscriptionStatusCommonSubscription struct {
@@ -64,6 +66,11 @@ type SubscriptionStatusMessage = SubscriptionStatus
 type SubscribeMessage = Subscribe
 type UnsubscribeMessage = Unsubscribe
 type DummyCurrencyInfoMessage struct {
+# one_of.go
+type oneOfVariant struct {
+func marshalOneOf(branches ...any) ([]byte, error) {
+func unmarshalOneOf(data []byte, discriminator string, variants []oneOfVariant) error {
+func decodeOneOfBranch(data []byte, target any, strict bool) error {
 # query_style.go
 type QueryStyle int
 const (

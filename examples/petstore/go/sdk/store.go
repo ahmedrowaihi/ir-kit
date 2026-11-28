@@ -30,9 +30,9 @@ type StoreAPI interface {
 	// DELETE /store/order/{orderId}
 	DeleteOrderWithResponse(ctx context.Context, orderId int64, opts RequestOptions) (*http.Response, error)
 	// POST /shapes
-	CreateShape(ctx context.Context, body []byte, opts RequestOptions) (*CreateShapeResponse, error)
+	CreateShape(ctx context.Context, body *CreateShapeBody, opts RequestOptions) (*CreateShapeResponse, error)
 	// POST /shapes
-	CreateShapeWithResponse(ctx context.Context, body []byte, opts RequestOptions) (*CreateShapeResponse, *http.Response, error)
+	CreateShapeWithResponse(ctx context.Context, body *CreateShapeBody, opts RequestOptions) (*CreateShapeResponse, *http.Response, error)
 	// POST /measurements
 	SubmitMeasurement(ctx context.Context, body *SubmitMeasurementBody, opts RequestOptions) error
 	// POST /measurements
@@ -326,7 +326,7 @@ func (a *NetHTTPStoreAPI) DeleteOrderWithResponse(ctx context.Context, orderId i
 }
 
 // POST /shapes
-func (a *NetHTTPStoreAPI) CreateShape(ctx context.Context, body []byte, opts RequestOptions) (result *CreateShapeResponse, err error) {
+func (a *NetHTTPStoreAPI) CreateShape(ctx context.Context, body *CreateShapeBody, opts RequestOptions) (result *CreateShapeResponse, err error) {
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -350,8 +350,13 @@ func (a *NetHTTPStoreAPI) CreateShape(ctx context.Context, body []byte, opts Req
 		err = Wrap(APIErrorKindTransport, err)
 		return
 	}
-	req.Body = io.NopCloser(bytes.NewReader(body))
-	req.ContentLength = int64(len(body))
+	payload, err := json.Marshal(body)
+	if err != nil {
+		err = Wrap(APIErrorKindEncoding, err)
+		return
+	}
+	req.Body = io.NopCloser(bytes.NewReader(payload))
+	req.ContentLength = int64(len(payload))
 	req.Header.Set("Content-Type", "application/json")
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
@@ -360,7 +365,7 @@ func (a *NetHTTPStoreAPI) CreateShape(ctx context.Context, body []byte, opts Req
 }
 
 // POST /shapes
-func (a *NetHTTPStoreAPI) CreateShapeWithResponse(ctx context.Context, body []byte, opts RequestOptions) (result *CreateShapeResponse, resp *http.Response, err error) {
+func (a *NetHTTPStoreAPI) CreateShapeWithResponse(ctx context.Context, body *CreateShapeBody, opts RequestOptions) (result *CreateShapeResponse, resp *http.Response, err error) {
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -384,8 +389,13 @@ func (a *NetHTTPStoreAPI) CreateShapeWithResponse(ctx context.Context, body []by
 		err = Wrap(APIErrorKindTransport, err)
 		return
 	}
-	req.Body = io.NopCloser(bytes.NewReader(body))
-	req.ContentLength = int64(len(body))
+	payload, err := json.Marshal(body)
+	if err != nil {
+		err = Wrap(APIErrorKindEncoding, err)
+		return
+	}
+	req.Body = io.NopCloser(bytes.NewReader(payload))
+	req.ContentLength = int64(len(payload))
 	req.Header.Set("Content-Type", "application/json")
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)

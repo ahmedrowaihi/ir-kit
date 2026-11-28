@@ -160,7 +160,13 @@ type ChapterObject any
 type ChapterRestrictionObject struct {
 type ContextObject struct {
 type CopyrightObject struct {
+type CurrentlyPlayingContextObjectItem struct {
+func (u CurrentlyPlayingContextObjectItem) MarshalJSON() ([]byte, error) {
+func (u *CurrentlyPlayingContextObjectItem) UnmarshalJSON(data []byte) error {
 type CurrentlyPlayingContextObject struct {
+type CurrentlyPlayingObjectItem struct {
+func (u CurrentlyPlayingObjectItem) MarshalJSON() ([]byte, error) {
+func (u *CurrentlyPlayingObjectItem) UnmarshalJSON(data []byte) error {
 type CurrentlyPlayingObject struct {
 type CursorObject struct {
 type CursorPagingObject struct {
@@ -210,6 +216,9 @@ type PlayerErrorReasons string
 const (
 type PlaylistObject struct {
 type PlaylistOwnerObject any
+type PlaylistTrackObjectTrack struct {
+func (u PlaylistTrackObjectTrack) MarshalJSON() ([]byte, error) {
+func (u *PlaylistTrackObjectTrack) UnmarshalJSON(data []byte) error {
 type PlaylistTrackObject struct {
 type PlaylistTracksRefObject struct {
 type PlaylistUserObjectType string
@@ -219,6 +228,12 @@ type PrivateUserObject struct {
 type PublicUserObjectType string
 const PublicUserObjectTypeUser PublicUserObjectType = "user"
 type PublicUserObject struct {
+type QueueObjectCurrentlyPlaying struct {
+func (u QueueObjectCurrentlyPlaying) MarshalJSON() ([]byte, error) {
+func (u *QueueObjectCurrentlyPlaying) UnmarshalJSON(data []byte) error {
+type QueueObjectQueue struct {
+func (u QueueObjectQueue) MarshalJSON() ([]byte, error) {
+func (u *QueueObjectQueue) UnmarshalJSON(data []byte) error {
 type QueueObject struct {
 type RecommendationSeedObject struct {
 type RecommendationsObject struct {
@@ -309,6 +324,11 @@ type SearchResponse struct {
 type GetMultipleShowsResponse struct {
 type GetSeveralTracksResponse struct {
 type CreatePlaylistBody struct {
+# one_of.go
+type oneOfVariant struct {
+func marshalOneOf(branches ...any) ([]byte, error) {
+func unmarshalOneOf(data []byte, discriminator string, variants []oneOfVariant) error {
+func decodeOneOfBranch(data []byte, target any, strict bool) error {
 # player.go
 type PlayerAPI interface {
 type NetHTTPPlayerAPI struct {

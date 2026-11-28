@@ -107,6 +107,20 @@ type UpdateProfileResponse struct {
 	Ok *bool `json:"ok,omitempty"`
 }
 
+// CreateShapeBody holds exactly one of: Circle, Rect. Set one field.
+type CreateShapeBody struct {
+	Circle *Circle
+	Rect   *Rect
+}
+
+func (u CreateShapeBody) MarshalJSON() ([]byte, error) {
+	return marshalOneOf(u.Circle, u.Rect)
+}
+
+func (u *CreateShapeBody) UnmarshalJSON(data []byte) error {
+	return unmarshalOneOf(data, "kind", []oneOfVariant{{Tag: "circle", Target: &u.Circle}, {Tag: "rect", Target: &u.Rect}})
+}
+
 type CreateShapeResponse struct {
 	Id *string `json:"id,omitempty"`
 }

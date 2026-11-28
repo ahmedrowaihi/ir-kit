@@ -1,5 +1,6 @@
 package com.example.petstore.api
 
+import com.example.petstore.models.CreateShapeBody
 import com.example.petstore.models.CreateShapeResponse
 import com.example.petstore.models.Order
 import com.example.petstore.models.SubmitMeasurementBody
@@ -50,13 +51,13 @@ public interface StoreApi {
 
     /** POST /shapes */
     suspend fun createShape(
-        body: ByteArray,
+        body: CreateShapeBody,
         options: RequestOptions,
     ): CreateShapeResponse
 
     /** POST /shapes */
     suspend fun createShapeWithResponse(
-        body: ByteArray,
+        body: CreateShapeBody,
         options: RequestOptions,
     ): Pair<CreateShapeResponse, Response>
 

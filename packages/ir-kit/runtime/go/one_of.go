@@ -25,7 +25,8 @@ func marshalOneOf(branches ...any) ([]byte, error) {
 }
 
 // unmarshalOneOf decodes data into the branch its discriminator names,
-// or else into the first branch that decodes without unknown fields.
+// or else into the first branch that decodes without unknown fields,
+// or failing that the first branch that decodes at all.
 func unmarshalOneOf(data []byte, discriminator string, variants []oneOfVariant) error {
 	if discriminator != "" {
 		var probe map[string]json.RawMessage
@@ -42,6 +43,11 @@ func unmarshalOneOf(data []byte, discriminator string, variants []oneOfVariant) 
 	}
 	for _, v := range variants {
 		if decodeOneOfBranch(data, v.Target, true) == nil {
+			return nil
+		}
+	}
+	for _, v := range variants {
+		if decodeOneOfBranch(data, v.Target, false) == nil {
 			return nil
 		}
 	}

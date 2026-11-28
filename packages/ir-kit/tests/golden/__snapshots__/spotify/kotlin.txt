@@ -124,6 +124,11 @@ public class OkHttpShowsApi(
 public class OkHttpTracksApi(
 # com/example/api/api/OkHttpUsersApi.kt
 public class OkHttpUsersApi(
+# com/example/api/api/OneOf.kt
+public class OneOfVariant<T : Any>(
+public inline fun <T : Any, reified S : T> oneOfVariant(
+public inline fun <T : Any, reified S : T, V> oneOfVariant(
+public open class OneOfSerializer<T : Any>(
 # com/example/api/api/PlayerApi.kt
 public interface PlayerApi {
 # com/example/api/api/PlayerApiExtensions.kt
@@ -324,8 +329,12 @@ public data class CopyrightObject(
 public data class CreatePlaylistBody(
 # com/example/api/models/CurrentlyPlayingContextObject.kt
 public data class CurrentlyPlayingContextObject(
+# com/example/api/models/CurrentlyPlayingContextObjectItem.kt
+public sealed interface CurrentlyPlayingContextObjectItem {
 # com/example/api/models/CurrentlyPlayingObject.kt
 public data class CurrentlyPlayingObject(
+# com/example/api/models/CurrentlyPlayingObjectItem.kt
+public sealed interface CurrentlyPlayingObjectItem {
 # com/example/api/models/CursorObject.kt
 public data class CursorObject(
 # com/example/api/models/CursorPagingObject.kt
@@ -462,6 +471,8 @@ public data class PlaylistObject(
 public typealias PlaylistOwnerObject = JsonElement
 # com/example/api/models/PlaylistTrackObject.kt
 public data class PlaylistTrackObject(
+# com/example/api/models/PlaylistTrackObjectTrack.kt
+public sealed interface PlaylistTrackObjectTrack {
 # com/example/api/models/PlaylistTracksRefObject.kt
 public data class PlaylistTracksRefObject(
 # com/example/api/models/PlaylistUserObject.kt
@@ -476,6 +487,10 @@ public data class PublicUserObject(
 public enum class PublicUserObjectType(
 # com/example/api/models/QueueObject.kt
 public data class QueueObject(
+# com/example/api/models/QueueObjectCurrentlyPlaying.kt
+public sealed interface QueueObjectCurrentlyPlaying {
+# com/example/api/models/QueueObjectQueue.kt
+public sealed interface QueueObjectQueue {
 # com/example/api/models/RecommendationSeedObject.kt
 public data class RecommendationSeedObject(
 # com/example/api/models/RecommendationsObject.kt

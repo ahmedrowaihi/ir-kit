@@ -1,5 +1,6 @@
 package com.example.petstore.api;
 
+import com.example.petstore.model.CreateShapeBody;
 import com.example.petstore.model.CreateShapeResponse;
 import com.example.petstore.model.Order;
 import com.example.petstore.model.SubmitMeasurementBody;
@@ -147,13 +148,13 @@ public class HttpStoreApi implements StoreApi {
   }
 
   @Override
-  public CreateShapeResponse createShape(byte[] body, RequestOptions options) {
+  public CreateShapeResponse createShape(CreateShapeBody body, RequestOptions options) {
     var client = options.client() != null ? options.client() : this.client;
     var baseUri = options.baseUri() != null ? options.baseUri() : client.baseUri;
     var url = UrlEncoding.path(baseUri, "shapes");
     var builder = HttpRequest.newBuilder();
     builder.header("Content-Type", "application/json");
-    builder.method("POST", HttpRequest.BodyPublishers.ofByteArray(body));
+    builder.method("POST", HttpRequest.BodyPublishers.ofByteArray(client.encode(body)));
     builder.uri(url);
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
@@ -163,13 +164,13 @@ public class HttpStoreApi implements StoreApi {
 
   @Override
   public ApiResult<CreateShapeResponse> createShapeWithResponse(
-      byte[] body, RequestOptions options) {
+      CreateShapeBody body, RequestOptions options) {
     var client = options.client() != null ? options.client() : this.client;
     var baseUri = options.baseUri() != null ? options.baseUri() : client.baseUri;
     var url = UrlEncoding.path(baseUri, "shapes");
     var builder = HttpRequest.newBuilder();
     builder.header("Content-Type", "application/json");
-    builder.method("POST", HttpRequest.BodyPublishers.ofByteArray(body));
+    builder.method("POST", HttpRequest.BodyPublishers.ofByteArray(client.encode(body)));
     builder.uri(url);
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());

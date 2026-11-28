@@ -40,6 +40,9 @@ type ErrorStep string
 type ErrorMessage string
 type ErrorCode string
 type CostingRequestMessageUnit struct {
+type CostingRequestMessageBusInputsContainerType struct {
+func (u CostingRequestMessageBusInputsContainerType) MarshalJSON() ([]byte, error) {
+func (u *CostingRequestMessageBusInputsContainerType) UnmarshalJSON(data []byte) error {
 type CostingRequestMessageBusInputs struct {
 type CostingRequestMessage struct {
 type CostingResponseMessageCostingResultCalculationCurrency string
@@ -50,6 +53,11 @@ type CostingResponseMessageCostingErrorsType string
 const (
 type CostingResponseMessageCostingErrors struct {
 type CostingResponseMessage struct {
+# one_of.go
+type oneOfVariant struct {
+func marshalOneOf(branches ...any) ([]byte, error) {
+func unmarshalOneOf(data []byte, discriminator string, variants []oneOfVariant) error {
+func decodeOneOfBranch(data []byte, target any, strict bool) error {
 # query_style.go
 type QueryStyle int
 const (

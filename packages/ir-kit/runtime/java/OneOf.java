@@ -18,7 +18,8 @@ public final class OneOf {
   @SuppressWarnings("unchecked")
   public static <T, V> Variant<T> variant(
       String tag, TypeReference<V> type, Function<V, ? extends T> wrap) {
-    return new Variant<>(tag, type, (Function<Object, ? extends T>) (Function<?, ? extends T>) wrap);
+    return new Variant<>(
+        tag, type, (Function<Object, ? extends T>) (Function<?, ? extends T>) wrap);
   }
 
   /** The branch the discriminator names, or else the first branch that decodes. */

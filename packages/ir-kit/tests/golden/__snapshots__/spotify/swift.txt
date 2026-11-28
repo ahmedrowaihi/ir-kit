@@ -254,8 +254,12 @@ public struct CopyrightObject: Codable {
 public struct CreatePlaylistBody: Codable {
 # Models/CurrentlyPlayingContextObject.swift
 public struct CurrentlyPlayingContextObject: Codable {
+# Models/CurrentlyPlayingContextObjectItem.swift
+public enum CurrentlyPlayingContextObjectItem: Codable {
 # Models/CurrentlyPlayingObject.swift
 public struct CurrentlyPlayingObject: Codable {
+# Models/CurrentlyPlayingObjectItem.swift
+public enum CurrentlyPlayingObjectItem: Codable {
 # Models/CursorObject.swift
 public struct CursorObject: Codable {
 # Models/CursorPagingObject.swift
@@ -394,6 +398,8 @@ public struct PlaylistObject: Codable {
 public typealias PlaylistOwnerObject = JSONValue
 # Models/PlaylistTrackObject.swift
 public struct PlaylistTrackObject: Codable {
+# Models/PlaylistTrackObjectTrack.swift
+public enum PlaylistTrackObjectTrack: Codable {
 # Models/PlaylistTracksRefObject.swift
 public struct PlaylistTracksRefObject: Codable {
 # Models/PlaylistUserObject.swift
@@ -408,6 +414,10 @@ public struct PublicUserObject: Codable {
 public enum PublicUserObjectType: String, Codable {
 # Models/QueueObject.swift
 public struct QueueObject: Codable {
+# Models/QueueObjectCurrentlyPlaying.swift
+public enum QueueObjectCurrentlyPlaying: Codable {
+# Models/QueueObjectQueue.swift
+public enum QueueObjectQueue: Codable {
 # Models/RecommendationSeedObject.swift
 public struct RecommendationSeedObject: Codable {
 # Models/RecommendationsObject.swift

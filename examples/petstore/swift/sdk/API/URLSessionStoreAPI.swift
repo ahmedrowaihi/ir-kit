@@ -203,7 +203,7 @@ public final class URLSessionStoreAPI: StoreAPI {
 
   /// POST /shapes
   public func createShape(
-    body: Data,
+    body: CreateShapeBody,
     options: RequestOptions = RequestOptions()
   ) async throws -> CreateShapeResponse {
     let client = options.client ?? self.client
@@ -215,7 +215,7 @@ public final class URLSessionStoreAPI: StoreAPI {
       request.timeoutInterval = timeout
     }
     request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-    request.httpBody = body
+    request.httpBody = try client.encoder.encode(body)
     for header in options.headers {
       request.setValue(header.value, forHTTPHeaderField: header.key)
     }
@@ -228,7 +228,7 @@ public final class URLSessionStoreAPI: StoreAPI {
 
   /// POST /shapes
   public func createShapeWithResponse(
-    body: Data,
+    body: CreateShapeBody,
     options: RequestOptions = RequestOptions()
   ) async throws -> (CreateShapeResponse, HTTPURLResponse) {
     let client = options.client ?? self.client
@@ -240,7 +240,7 @@ public final class URLSessionStoreAPI: StoreAPI {
       request.timeoutInterval = timeout
     }
     request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-    request.httpBody = body
+    request.httpBody = try client.encoder.encode(body)
     for header in options.headers {
       request.setValue(header.value, forHTTPHeaderField: header.key)
     }

@@ -1,3 +1,3 @@
 package com.example.petstore.model;
 
-public record Circle(CircleKind kind, Double radius) {}
+public record Circle(CircleKind kind, Double radius) implements CreateShapeBody {}

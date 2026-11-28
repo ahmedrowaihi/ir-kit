@@ -1,5 +1,6 @@
 package com.example.petstore.api;
 
+import com.example.petstore.model.CreateShapeBody;
 import com.example.petstore.model.CreateShapeResponse;
 import com.example.petstore.model.Order;
 import com.example.petstore.model.SubmitMeasurementBody;
@@ -65,16 +66,17 @@ public interface StoreApi {
   }
 
   // POST /shapes
-  CreateShapeResponse createShape(byte[] body, RequestOptions options);
+  CreateShapeResponse createShape(CreateShapeBody body, RequestOptions options);
 
-  default CreateShapeResponse createShape(byte[] body) {
+  default CreateShapeResponse createShape(CreateShapeBody body) {
     return this.createShape(body, RequestOptions.defaults());
   }
 
   // POST /shapes
-  ApiResult<CreateShapeResponse> createShapeWithResponse(byte[] body, RequestOptions options);
+  ApiResult<CreateShapeResponse> createShapeWithResponse(
+      CreateShapeBody body, RequestOptions options);
 
-  default ApiResult<CreateShapeResponse> createShapeWithResponse(byte[] body) {
+  default ApiResult<CreateShapeResponse> createShapeWithResponse(CreateShapeBody body) {
     return this.createShapeWithResponse(body, RequestOptions.defaults());
   }
 

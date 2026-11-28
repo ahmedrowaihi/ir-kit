@@ -29,7 +29,9 @@ func (a APIKeyAuth) Apply(req *http.Request, u *url.URL) *url.URL {
 type BasicAuth struct{ Username, Password string }
 func (a BasicAuth) Apply(req *http.Request, u *url.URL) *url.URL {
 # models.go
-type Market any
+type Market struct {
+func (u Market) MarshalJSON() ([]byte, error) {
+func (u *Market) UnmarshalJSON(data []byte) error {
 type Heartbeat any
 type Update any
 type Default struct {
@@ -42,6 +44,11 @@ const (
 type Events2 struct {
 type Events []Events2
 type MarketDataMessage = Market
+# one_of.go
+type oneOfVariant struct {
+func marshalOneOf(branches ...any) ([]byte, error) {
+func unmarshalOneOf(data []byte, discriminator string, variants []oneOfVariant) error {
+func decodeOneOfBranch(data []byte, target any, strict bool) error {
 # query_style.go
 type QueryStyle int
 const (

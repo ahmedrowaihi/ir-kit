@@ -45,13 +45,13 @@ extension StoreAPI {
   }
 
   /// POST /shapes
-  public func createShape(body: Data) async throws -> CreateShapeResponse {
+  public func createShape(body: CreateShapeBody) async throws -> CreateShapeResponse {
     return try await self.createShape(body: body, options: RequestOptions())
   }
 
   /// POST /shapes
   public func createShapeWithResponse(
-    body: Data
+    body: CreateShapeBody
   ) async throws -> (CreateShapeResponse, HTTPURLResponse) {
     return try await self.createShapeWithResponse(body: body, options: RequestOptions())
   }

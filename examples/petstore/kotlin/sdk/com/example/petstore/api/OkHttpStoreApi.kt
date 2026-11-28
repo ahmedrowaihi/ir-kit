@@ -1,5 +1,6 @@
 package com.example.petstore.api
 
+import com.example.petstore.models.CreateShapeBody
 import com.example.petstore.models.CreateShapeResponse
 import com.example.petstore.models.Order
 import com.example.petstore.models.SubmitMeasurementBody
@@ -223,7 +224,7 @@ public class OkHttpStoreApi(
 
     /** POST /shapes */
     public override suspend fun createShape(
-        body: ByteArray,
+        body: CreateShapeBody,
         options: RequestOptions,
     ): CreateShapeResponse {
         val client = options.client ?: this.client
@@ -232,7 +233,8 @@ public class OkHttpStoreApi(
         urlBuilder.addPathSegment("shapes")
         val url = urlBuilder.build()
         val builder = Request.Builder().url(url)
-        builder.method("POST", body.toRequestBody("application/json".toMediaType()))
+        val payload = client.json.encodeToString(CreateShapeBody.serializer(), body)
+        builder.method("POST", payload.toRequestBody("application/json".toMediaType()))
         for (header in options.headers) {
             builder.header(header.key, header.value)
         }
@@ -248,7 +250,7 @@ public class OkHttpStoreApi(
 
     /** POST /shapes */
     public override suspend fun createShapeWithResponse(
-        body: ByteArray,
+        body: CreateShapeBody,
         options: RequestOptions,
     ): Pair<CreateShapeResponse, Response> {
         val client = options.client ?: this.client
@@ -257,7 +259,8 @@ public class OkHttpStoreApi(
         urlBuilder.addPathSegment("shapes")
         val url = urlBuilder.build()
         val builder = Request.Builder().url(url)
-        builder.method("POST", body.toRequestBody("application/json".toMediaType()))
+        val payload = client.json.encodeToString(CreateShapeBody.serializer(), body)
+        builder.method("POST", payload.toRequestBody("application/json".toMediaType()))
         for (header in options.headers) {
             builder.header(header.key, header.value)
         }
