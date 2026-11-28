@@ -6,6 +6,20 @@ public enum CreateShapeBody: Codable {
 
   public init(from decoder: Decoder) throws {
     let container = try decoder.singleValueContainer()
+    if let keyed = try? decoder.container(keyedBy: CodingKeys.self) {
+      if let tag = try? keyed.decode(String.self, forKey: .tag) {
+        switch tag {
+        case "circle":
+          self = .circle(try container.decode(Circle.self))
+          return
+        case "rect":
+          self = .rect(try container.decode(Rect.self))
+          return
+        default:
+          break
+        }
+      }
+    }
     if let value = try? container.decode(Circle.self) {
       self = .circle(value)
       return
@@ -26,5 +40,9 @@ public enum CreateShapeBody: Codable {
     case .rect(let value):
       try container.encode(value)
     }
+  }
+
+  enum CodingKeys: String, CodingKey {
+    case tag = "kind"
   }
 }

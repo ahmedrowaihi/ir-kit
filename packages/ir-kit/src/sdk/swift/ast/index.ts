@@ -471,19 +471,14 @@ const inheritance = (
   return types.length ? types : undefined;
 };
 
-export function swStruct(opts: {
-  name: string;
-  properties: ReadonlyArray<SwProp>;
-  conforms?: ReadonlyArray<string>;
-  access?: SwAccess;
-  inits?: ReadonlyArray<SwInit>;
-  codingKeys?: ReadonlyArray<SwCodingKeysEntry>;
-}): SwStruct {
-  const codingKeys = opts.codingKeys?.length
+const codingKeysDecl = (
+  entries: ReadonlyArray<SwCodingKeysEntry> | undefined,
+) =>
+  entries?.length
     ? [
         f.createEnumDeclaration(
           "CodingKeys",
-          opts.codingKeys.map((e) =>
+          entries.map((e) =>
             f.createEnumCaseDeclaration([
               {
                 name: e.swiftName,
@@ -499,6 +494,16 @@ export function swStruct(opts: {
         ),
       ]
     : [];
+
+export function swStruct(opts: {
+  name: string;
+  properties: ReadonlyArray<SwProp>;
+  conforms?: ReadonlyArray<string>;
+  access?: SwAccess;
+  inits?: ReadonlyArray<SwInit>;
+  codingKeys?: ReadonlyArray<SwCodingKeysEntry>;
+}): SwStruct {
+  const codingKeys = codingKeysDecl(opts.codingKeys);
   return {
     kind: "struct",
     name: opts.name,
@@ -519,6 +524,7 @@ export function swEnum(opts: {
   access?: SwAccess;
   inits?: ReadonlyArray<SwInit>;
   funs?: ReadonlyArray<SwFun>;
+  codingKeys?: ReadonlyArray<SwCodingKeysEntry>;
   runtime?: boolean;
 }): SwEnum {
   return {
@@ -527,7 +533,12 @@ export function swEnum(opts: {
     runtime: opts.runtime,
     node: f.createEnumDeclaration(
       opts.name,
-      [...opts.cases, ...(opts.inits ?? []), ...(opts.funs ?? [])],
+      [
+        ...opts.cases,
+        ...(opts.inits ?? []),
+        ...(opts.funs ?? []),
+        ...codingKeysDecl(opts.codingKeys),
+      ],
       access(opts.access),
       inheritance(opts.conforms, opts.rawType),
     ),

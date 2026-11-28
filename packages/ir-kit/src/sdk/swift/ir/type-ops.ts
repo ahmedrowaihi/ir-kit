@@ -63,13 +63,67 @@ const container = swIdent("container");
 
 /**
  * `oneOf` / `anyOf` as a `Codable` enum with one associated-value case
- * per branch. Decoding takes the first branch that decodes.
+ * per branch. Decoding takes the branch the discriminator names, or else
+ * the first branch that decodes.
  */
-function unionEnum({ name, variants }: UnionDecl<SwType>): SwDecl {
+function unionEnum({
+  name,
+  discriminator,
+  variants,
+}: UnionDecl<SwType>): SwDecl {
   const cases = variants.map((v) => ({ ...v, case: caseName(v.name) }));
+  const tagged = discriminator ? cases.filter((v) => v.tag !== undefined) : [];
+  const decodeBranch = (type: SwType) =>
+    swTry(swCall(swMember(container, "decode"), [swArg(swTypeRef(type))]));
+  const byTag = tagged.length
+    ? [
+        swIfLet(
+          "keyed",
+          swTryOpt(
+            swCall(swMember(swIdent("decoder"), "container"), [
+              swArg(swTypeRef(swRef("CodingKeys")), "keyedBy"),
+            ]),
+          ),
+          [
+            swIfLet(
+              "tag",
+              swTryOpt(
+                swCall(swMember(swIdent("keyed"), "decode"), [
+                  swArg(swTypeRef(swRef("String"))),
+                  swArg(swDotCase("tag"), "forKey"),
+                ]),
+              ),
+              [
+                swSwitch(
+                  swIdent("tag"),
+                  tagged.map((v) =>
+                    swCase(
+                      [swStr(v.tag!)],
+                      [
+                        swAssign(
+                          swIdent("self"),
+                          swCall(swDotCase(v.case), [
+                            swArg(decodeBranch(v.type)),
+                          ]),
+                        ),
+                        swReturn(),
+                      ],
+                    ),
+                  ),
+                  [],
+                ),
+              ],
+            ),
+          ],
+        ),
+      ]
+    : [];
   return swEnum({
     name,
     conforms: ["Codable"],
+    codingKeys: tagged.length
+      ? [{ swiftName: "tag", jsonKey: discriminator! }]
+      : undefined,
     cases: cases.map((v) => swEnumCase(v.case, undefined, [swAssoc(v.type)])),
     inits: [
       swInit({
@@ -81,6 +135,7 @@ function unionEnum({ name, variants }: UnionDecl<SwType>): SwDecl {
             "container",
             swTry(swCall(swMember(swIdent("decoder"), "singleValueContainer"))),
           ),
+          ...byTag,
           ...cases.map((v) =>
             swIfLet(
               "value",
