@@ -152,17 +152,21 @@ function emitUnionDecl<T, D>(
   for (const [tag, ref] of Object.entries(mapping)) {
     if (!tags.has(ref)) tags.set(ref, tag);
   }
+  // A schema name is only its implicit tag when no mapping claims that value.
+  const implicitTag = (ref: string) => {
+    const tag = refName(ref);
+    return Object.hasOwn(mapping, tag) ? undefined : tag;
+  };
   const taken = new Set<string>();
   const variants = branches.map((branch) => {
     const base = variantBaseName(branch, ctx.names);
     let variantName = base;
     for (let n = 2; taken.has(variantName); n++) variantName = `${base}${n}`;
     taken.add(variantName);
-    const tag = schema.discriminator
-      ? branch.$ref
-        ? (tags.get(branch.$ref) ?? refName(branch.$ref))
-        : undefined
-      : undefined;
+    const tag =
+      schema.discriminator && branch.$ref
+        ? (tags.get(branch.$ref) ?? implicitTag(branch.$ref))
+        : undefined;
     const type = dispatch(branch, {
       ...ctx,
       ownerName: name,
