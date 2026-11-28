@@ -254,22 +254,24 @@ export function goStruct(opts: {
 export interface GoFuncParam {
   name: string;
   type: GoType;
+  variadic?: boolean;
 }
 export interface GoFuncResult {
   name?: string;
   type: GoType;
 }
-export const goFuncParam = (name: string, type: GoType): GoFuncParam => ({
-  name,
-  type,
-});
+export const goFuncParam = (
+  name: string,
+  type: GoType,
+  variadic?: boolean,
+): GoFuncParam => ({ name, type, variadic });
 export const goFuncResult = (type: GoType, name?: string): GoFuncResult => ({
   name,
   type,
 });
 
 const params = (ps: ReadonlyArray<GoFuncParam>) =>
-  ps.map((p) => f.createFunctionParameter([p.name], p.type));
+  ps.map((p) => f.createFunctionParameter([p.name], p.type, p.variadic));
 const results = (rs: ReadonlyArray<GoFuncResult>) =>
   rs.map((r) => f.createFunctionReturn(r.type, r.name));
 

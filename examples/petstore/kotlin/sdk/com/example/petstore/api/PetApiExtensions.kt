@@ -46,21 +46,21 @@ public suspend fun PetApi.getPetByIdWithResponse(petId: Long): Pair<Pet, Respons
 /** POST /pet/{petId} */
 public suspend fun PetApi.updatePetWithForm(
     petId: Long,
-    name: String?,
-    status: String?,
+    name: String? = null,
+    status: String? = null,
 ): Pet = this.updatePetWithForm(petId = petId, name = name, status = status, options = RequestOptions())
 
 /** POST /pet/{petId} */
 public suspend fun PetApi.updatePetWithFormWithResponse(
     petId: Long,
-    name: String?,
-    status: String?,
+    name: String? = null,
+    status: String? = null,
 ): Pair<Pet, Response> = this.updatePetWithFormWithResponse(petId = petId, name = name, status = status, options = RequestOptions())
 
 /** DELETE /pet/{petId} */
 public suspend fun PetApi.deletePet(
     petId: Long,
-    apiKey: String?,
+    apiKey: String? = null,
 ) {
     this.deletePet(petId = petId, apiKey = apiKey, options = RequestOptions())
 }
@@ -68,20 +68,20 @@ public suspend fun PetApi.deletePet(
 /** DELETE /pet/{petId} */
 public suspend fun PetApi.deletePetWithResponse(
     petId: Long,
-    apiKey: String?,
+    apiKey: String? = null,
 ): Response = this.deletePetWithResponse(petId = petId, apiKey = apiKey, options = RequestOptions())
 
 /** POST /pet/{petId}/uploadImage */
 public suspend fun PetApi.uploadFile(
     petId: Long,
-    additionalMetadata: String?,
+    additionalMetadata: String? = null,
     body: ByteArray,
 ): ApiResponse = this.uploadFile(petId = petId, additionalMetadata = additionalMetadata, body = body, options = RequestOptions())
 
 /** POST /pet/{petId}/uploadImage */
 public suspend fun PetApi.uploadFileWithResponse(
     petId: Long,
-    additionalMetadata: String?,
+    additionalMetadata: String? = null,
     body: ByteArray,
 ): Pair<ApiResponse, Response> =
     this.uploadFileWithResponse(petId = petId, additionalMetadata = additionalMetadata, body = body, options = RequestOptions())
@@ -90,16 +90,16 @@ public suspend fun PetApi.uploadFileWithResponse(
 public suspend fun PetApi.uploadPetDocument(
     petId: Long,
     file: ByteArray,
-    title: String?,
-    description: String?,
+    title: String? = null,
+    description: String? = null,
 ): ApiResponse = this.uploadPetDocument(petId = petId, file = file, title = title, description = description, options = RequestOptions())
 
 /** POST /pet/{petId}/uploadDocument */
 public suspend fun PetApi.uploadPetDocumentWithResponse(
     petId: Long,
     file: ByteArray,
-    title: String?,
-    description: String?,
+    title: String? = null,
+    description: String? = null,
 ): Pair<ApiResponse, Response> =
     this.uploadPetDocumentWithResponse(petId = petId, file = file, title = title, description = description, options = RequestOptions())
 

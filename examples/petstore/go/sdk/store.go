@@ -14,29 +14,29 @@ import (
 
 type StoreAPI interface {
 	// GET /store/inventory
-	GetInventory(ctx context.Context, opts RequestOptions) (map[string]int32, error)
+	GetInventory(ctx context.Context, options ...RequestOptions) (map[string]int32, error)
 	// GET /store/inventory
-	GetInventoryWithResponse(ctx context.Context, opts RequestOptions) (map[string]int32, *http.Response, error)
+	GetInventoryWithResponse(ctx context.Context, options ...RequestOptions) (map[string]int32, *http.Response, error)
 	// POST /store/order
-	PlaceOrder(ctx context.Context, body *Order, opts RequestOptions) (*Order, error)
+	PlaceOrder(ctx context.Context, body *Order, options ...RequestOptions) (*Order, error)
 	// POST /store/order
-	PlaceOrderWithResponse(ctx context.Context, body *Order, opts RequestOptions) (*Order, *http.Response, error)
+	PlaceOrderWithResponse(ctx context.Context, body *Order, options ...RequestOptions) (*Order, *http.Response, error)
 	// GET /store/order/{orderId}
-	GetOrderById(ctx context.Context, orderId int64, opts RequestOptions) (*Order, error)
+	GetOrderById(ctx context.Context, orderId int64, options ...RequestOptions) (*Order, error)
 	// GET /store/order/{orderId}
-	GetOrderByIdWithResponse(ctx context.Context, orderId int64, opts RequestOptions) (*Order, *http.Response, error)
+	GetOrderByIdWithResponse(ctx context.Context, orderId int64, options ...RequestOptions) (*Order, *http.Response, error)
 	// DELETE /store/order/{orderId}
-	DeleteOrder(ctx context.Context, orderId int64, opts RequestOptions) error
+	DeleteOrder(ctx context.Context, orderId int64, options ...RequestOptions) error
 	// DELETE /store/order/{orderId}
-	DeleteOrderWithResponse(ctx context.Context, orderId int64, opts RequestOptions) (*http.Response, error)
+	DeleteOrderWithResponse(ctx context.Context, orderId int64, options ...RequestOptions) (*http.Response, error)
 	// POST /shapes
-	CreateShape(ctx context.Context, body *CreateShapeBody, opts RequestOptions) (*CreateShapeResponse, error)
+	CreateShape(ctx context.Context, body *CreateShapeBody, options ...RequestOptions) (*CreateShapeResponse, error)
 	// POST /shapes
-	CreateShapeWithResponse(ctx context.Context, body *CreateShapeBody, opts RequestOptions) (*CreateShapeResponse, *http.Response, error)
+	CreateShapeWithResponse(ctx context.Context, body *CreateShapeBody, options ...RequestOptions) (*CreateShapeResponse, *http.Response, error)
 	// POST /measurements
-	SubmitMeasurement(ctx context.Context, body *SubmitMeasurementBody, opts RequestOptions) error
+	SubmitMeasurement(ctx context.Context, body *SubmitMeasurementBody, options ...RequestOptions) error
 	// POST /measurements
-	SubmitMeasurementWithResponse(ctx context.Context, body *SubmitMeasurementBody, opts RequestOptions) (*http.Response, error)
+	SubmitMeasurementWithResponse(ctx context.Context, body *SubmitMeasurementBody, options ...RequestOptions) (*http.Response, error)
 }
 
 type NetHTTPStoreAPI struct {
@@ -48,7 +48,8 @@ func NewNetHTTPStoreAPI(client *APIClient) *NetHTTPStoreAPI {
 }
 
 // GET /store/inventory
-func (a *NetHTTPStoreAPI) GetInventory(ctx context.Context, opts RequestOptions) (result map[string]int32, err error) {
+func (a *NetHTTPStoreAPI) GetInventory(ctx context.Context, options ...RequestOptions) (result map[string]int32, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -87,7 +88,8 @@ func (a *NetHTTPStoreAPI) GetInventory(ctx context.Context, opts RequestOptions)
 }
 
 // GET /store/inventory
-func (a *NetHTTPStoreAPI) GetInventoryWithResponse(ctx context.Context, opts RequestOptions) (result map[string]int32, resp *http.Response, err error) {
+func (a *NetHTTPStoreAPI) GetInventoryWithResponse(ctx context.Context, options ...RequestOptions) (result map[string]int32, resp *http.Response, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -126,7 +128,8 @@ func (a *NetHTTPStoreAPI) GetInventoryWithResponse(ctx context.Context, opts Req
 }
 
 // POST /store/order
-func (a *NetHTTPStoreAPI) PlaceOrder(ctx context.Context, body *Order, opts RequestOptions) (result *Order, err error) {
+func (a *NetHTTPStoreAPI) PlaceOrder(ctx context.Context, body *Order, options ...RequestOptions) (result *Order, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -166,7 +169,8 @@ func (a *NetHTTPStoreAPI) PlaceOrder(ctx context.Context, body *Order, opts Requ
 }
 
 // POST /store/order
-func (a *NetHTTPStoreAPI) PlaceOrderWithResponse(ctx context.Context, body *Order, opts RequestOptions) (result *Order, resp *http.Response, err error) {
+func (a *NetHTTPStoreAPI) PlaceOrderWithResponse(ctx context.Context, body *Order, options ...RequestOptions) (result *Order, resp *http.Response, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -206,7 +210,8 @@ func (a *NetHTTPStoreAPI) PlaceOrderWithResponse(ctx context.Context, body *Orde
 }
 
 // GET /store/order/{orderId}
-func (a *NetHTTPStoreAPI) GetOrderById(ctx context.Context, orderId int64, opts RequestOptions) (result *Order, err error) {
+func (a *NetHTTPStoreAPI) GetOrderById(ctx context.Context, orderId int64, options ...RequestOptions) (result *Order, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -238,7 +243,8 @@ func (a *NetHTTPStoreAPI) GetOrderById(ctx context.Context, orderId int64, opts 
 }
 
 // GET /store/order/{orderId}
-func (a *NetHTTPStoreAPI) GetOrderByIdWithResponse(ctx context.Context, orderId int64, opts RequestOptions) (result *Order, resp *http.Response, err error) {
+func (a *NetHTTPStoreAPI) GetOrderByIdWithResponse(ctx context.Context, orderId int64, options ...RequestOptions) (result *Order, resp *http.Response, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -270,7 +276,8 @@ func (a *NetHTTPStoreAPI) GetOrderByIdWithResponse(ctx context.Context, orderId 
 }
 
 // DELETE /store/order/{orderId}
-func (a *NetHTTPStoreAPI) DeleteOrder(ctx context.Context, orderId int64, opts RequestOptions) (err error) {
+func (a *NetHTTPStoreAPI) DeleteOrder(ctx context.Context, orderId int64, options ...RequestOptions) (err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -302,7 +309,8 @@ func (a *NetHTTPStoreAPI) DeleteOrder(ctx context.Context, orderId int64, opts R
 }
 
 // DELETE /store/order/{orderId}
-func (a *NetHTTPStoreAPI) DeleteOrderWithResponse(ctx context.Context, orderId int64, opts RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPStoreAPI) DeleteOrderWithResponse(ctx context.Context, orderId int64, options ...RequestOptions) (resp *http.Response, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -334,7 +342,8 @@ func (a *NetHTTPStoreAPI) DeleteOrderWithResponse(ctx context.Context, orderId i
 }
 
 // POST /shapes
-func (a *NetHTTPStoreAPI) CreateShape(ctx context.Context, body *CreateShapeBody, opts RequestOptions) (result *CreateShapeResponse, err error) {
+func (a *NetHTTPStoreAPI) CreateShape(ctx context.Context, body *CreateShapeBody, options ...RequestOptions) (result *CreateShapeResponse, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -373,7 +382,8 @@ func (a *NetHTTPStoreAPI) CreateShape(ctx context.Context, body *CreateShapeBody
 }
 
 // POST /shapes
-func (a *NetHTTPStoreAPI) CreateShapeWithResponse(ctx context.Context, body *CreateShapeBody, opts RequestOptions) (result *CreateShapeResponse, resp *http.Response, err error) {
+func (a *NetHTTPStoreAPI) CreateShapeWithResponse(ctx context.Context, body *CreateShapeBody, options ...RequestOptions) (result *CreateShapeResponse, resp *http.Response, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -412,7 +422,8 @@ func (a *NetHTTPStoreAPI) CreateShapeWithResponse(ctx context.Context, body *Cre
 }
 
 // POST /measurements
-func (a *NetHTTPStoreAPI) SubmitMeasurement(ctx context.Context, body *SubmitMeasurementBody, opts RequestOptions) (err error) {
+func (a *NetHTTPStoreAPI) SubmitMeasurement(ctx context.Context, body *SubmitMeasurementBody, options ...RequestOptions) (err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -451,7 +462,8 @@ func (a *NetHTTPStoreAPI) SubmitMeasurement(ctx context.Context, body *SubmitMea
 }
 
 // POST /measurements
-func (a *NetHTTPStoreAPI) SubmitMeasurementWithResponse(ctx context.Context, body *SubmitMeasurementBody, opts RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPStoreAPI) SubmitMeasurementWithResponse(ctx context.Context, body *SubmitMeasurementBody, options ...RequestOptions) (resp *http.Response, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client

@@ -14,45 +14,45 @@ import (
 
 type PetAPI interface {
 	// POST /pet
-	AddPet(ctx context.Context, body *Pet, opts RequestOptions) (*Pet, error)
+	AddPet(ctx context.Context, body *Pet, options ...RequestOptions) (*Pet, error)
 	// POST /pet
-	AddPetWithResponse(ctx context.Context, body *Pet, opts RequestOptions) (*Pet, *http.Response, error)
+	AddPetWithResponse(ctx context.Context, body *Pet, options ...RequestOptions) (*Pet, *http.Response, error)
 	// PUT /pet
-	UpdatePet(ctx context.Context, body *Pet, opts RequestOptions) (*Pet, error)
+	UpdatePet(ctx context.Context, body *Pet, options ...RequestOptions) (*Pet, error)
 	// PUT /pet
-	UpdatePetWithResponse(ctx context.Context, body *Pet, opts RequestOptions) (*Pet, *http.Response, error)
+	UpdatePetWithResponse(ctx context.Context, body *Pet, options ...RequestOptions) (*Pet, *http.Response, error)
 	// GET /pet/findByStatus
-	FindPetsByStatus(ctx context.Context, status FindPetsByStatusParamStatus, opts RequestOptions) ([]Pet, error)
+	FindPetsByStatus(ctx context.Context, status FindPetsByStatusParamStatus, options ...RequestOptions) ([]Pet, error)
 	// GET /pet/findByStatus
-	FindPetsByStatusWithResponse(ctx context.Context, status FindPetsByStatusParamStatus, opts RequestOptions) ([]Pet, *http.Response, error)
+	FindPetsByStatusWithResponse(ctx context.Context, status FindPetsByStatusParamStatus, options ...RequestOptions) ([]Pet, *http.Response, error)
 	// GET /pet/findByTags
-	FindPetsByTags(ctx context.Context, tags []string, opts RequestOptions) ([]Pet, error)
+	FindPetsByTags(ctx context.Context, tags []string, options ...RequestOptions) ([]Pet, error)
 	// GET /pet/findByTags
-	FindPetsByTagsWithResponse(ctx context.Context, tags []string, opts RequestOptions) ([]Pet, *http.Response, error)
+	FindPetsByTagsWithResponse(ctx context.Context, tags []string, options ...RequestOptions) ([]Pet, *http.Response, error)
 	// GET /pet/{petId}
-	GetPetById(ctx context.Context, petId int64, opts RequestOptions) (*Pet, error)
+	GetPetById(ctx context.Context, petId int64, options ...RequestOptions) (*Pet, error)
 	// GET /pet/{petId}
-	GetPetByIdWithResponse(ctx context.Context, petId int64, opts RequestOptions) (*Pet, *http.Response, error)
+	GetPetByIdWithResponse(ctx context.Context, petId int64, options ...RequestOptions) (*Pet, *http.Response, error)
 	// POST /pet/{petId}
-	UpdatePetWithForm(ctx context.Context, petId int64, name *string, status *string, opts RequestOptions) (*Pet, error)
+	UpdatePetWithForm(ctx context.Context, petId int64, name *string, status *string, options ...RequestOptions) (*Pet, error)
 	// POST /pet/{petId}
-	UpdatePetWithFormWithResponse(ctx context.Context, petId int64, name *string, status *string, opts RequestOptions) (*Pet, *http.Response, error)
+	UpdatePetWithFormWithResponse(ctx context.Context, petId int64, name *string, status *string, options ...RequestOptions) (*Pet, *http.Response, error)
 	// DELETE /pet/{petId}
-	DeletePet(ctx context.Context, petId int64, apiKey *string, opts RequestOptions) error
+	DeletePet(ctx context.Context, petId int64, apiKey *string, options ...RequestOptions) error
 	// DELETE /pet/{petId}
-	DeletePetWithResponse(ctx context.Context, petId int64, apiKey *string, opts RequestOptions) (*http.Response, error)
+	DeletePetWithResponse(ctx context.Context, petId int64, apiKey *string, options ...RequestOptions) (*http.Response, error)
 	// POST /pet/{petId}/uploadImage
-	UploadFile(ctx context.Context, petId int64, additionalMetadata *string, body []byte, opts RequestOptions) (*ApiResponse, error)
+	UploadFile(ctx context.Context, petId int64, additionalMetadata *string, body []byte, options ...RequestOptions) (*ApiResponse, error)
 	// POST /pet/{petId}/uploadImage
-	UploadFileWithResponse(ctx context.Context, petId int64, additionalMetadata *string, body []byte, opts RequestOptions) (*ApiResponse, *http.Response, error)
+	UploadFileWithResponse(ctx context.Context, petId int64, additionalMetadata *string, body []byte, options ...RequestOptions) (*ApiResponse, *http.Response, error)
 	// POST /pet/{petId}/uploadDocument
-	UploadPetDocument(ctx context.Context, petId int64, file []byte, title *string, description *string, opts RequestOptions) (*ApiResponse, error)
+	UploadPetDocument(ctx context.Context, petId int64, file []byte, title *string, description *string, options ...RequestOptions) (*ApiResponse, error)
 	// POST /pet/{petId}/uploadDocument
-	UploadPetDocumentWithResponse(ctx context.Context, petId int64, file []byte, title *string, description *string, opts RequestOptions) (*ApiResponse, *http.Response, error)
+	UploadPetDocumentWithResponse(ctx context.Context, petId int64, file []byte, title *string, description *string, options ...RequestOptions) (*ApiResponse, *http.Response, error)
 	// POST /tags
-	SubmitTags(ctx context.Context, body *SubmitTagsBody, opts RequestOptions) (*SubmitTagsResponse, error)
+	SubmitTags(ctx context.Context, body *SubmitTagsBody, options ...RequestOptions) (*SubmitTagsResponse, error)
 	// POST /tags
-	SubmitTagsWithResponse(ctx context.Context, body *SubmitTagsBody, opts RequestOptions) (*SubmitTagsResponse, *http.Response, error)
+	SubmitTagsWithResponse(ctx context.Context, body *SubmitTagsBody, options ...RequestOptions) (*SubmitTagsResponse, *http.Response, error)
 }
 
 type NetHTTPPetAPI struct {
@@ -64,7 +64,8 @@ func NewNetHTTPPetAPI(client *APIClient) *NetHTTPPetAPI {
 }
 
 // POST /pet
-func (a *NetHTTPPetAPI) AddPet(ctx context.Context, body *Pet, opts RequestOptions) (result *Pet, err error) {
+func (a *NetHTTPPetAPI) AddPet(ctx context.Context, body *Pet, options ...RequestOptions) (result *Pet, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -111,7 +112,8 @@ func (a *NetHTTPPetAPI) AddPet(ctx context.Context, body *Pet, opts RequestOptio
 }
 
 // POST /pet
-func (a *NetHTTPPetAPI) AddPetWithResponse(ctx context.Context, body *Pet, opts RequestOptions) (result *Pet, resp *http.Response, err error) {
+func (a *NetHTTPPetAPI) AddPetWithResponse(ctx context.Context, body *Pet, options ...RequestOptions) (result *Pet, resp *http.Response, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -158,7 +160,8 @@ func (a *NetHTTPPetAPI) AddPetWithResponse(ctx context.Context, body *Pet, opts 
 }
 
 // PUT /pet
-func (a *NetHTTPPetAPI) UpdatePet(ctx context.Context, body *Pet, opts RequestOptions) (result *Pet, err error) {
+func (a *NetHTTPPetAPI) UpdatePet(ctx context.Context, body *Pet, options ...RequestOptions) (result *Pet, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -205,7 +208,8 @@ func (a *NetHTTPPetAPI) UpdatePet(ctx context.Context, body *Pet, opts RequestOp
 }
 
 // PUT /pet
-func (a *NetHTTPPetAPI) UpdatePetWithResponse(ctx context.Context, body *Pet, opts RequestOptions) (result *Pet, resp *http.Response, err error) {
+func (a *NetHTTPPetAPI) UpdatePetWithResponse(ctx context.Context, body *Pet, options ...RequestOptions) (result *Pet, resp *http.Response, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -252,7 +256,8 @@ func (a *NetHTTPPetAPI) UpdatePetWithResponse(ctx context.Context, body *Pet, op
 }
 
 // GET /pet/findByStatus
-func (a *NetHTTPPetAPI) FindPetsByStatus(ctx context.Context, status FindPetsByStatusParamStatus, opts RequestOptions) (result []Pet, err error) {
+func (a *NetHTTPPetAPI) FindPetsByStatus(ctx context.Context, status FindPetsByStatusParamStatus, options ...RequestOptions) (result []Pet, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -294,7 +299,8 @@ func (a *NetHTTPPetAPI) FindPetsByStatus(ctx context.Context, status FindPetsByS
 }
 
 // GET /pet/findByStatus
-func (a *NetHTTPPetAPI) FindPetsByStatusWithResponse(ctx context.Context, status FindPetsByStatusParamStatus, opts RequestOptions) (result []Pet, resp *http.Response, err error) {
+func (a *NetHTTPPetAPI) FindPetsByStatusWithResponse(ctx context.Context, status FindPetsByStatusParamStatus, options ...RequestOptions) (result []Pet, resp *http.Response, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -336,7 +342,8 @@ func (a *NetHTTPPetAPI) FindPetsByStatusWithResponse(ctx context.Context, status
 }
 
 // GET /pet/findByTags
-func (a *NetHTTPPetAPI) FindPetsByTags(ctx context.Context, tags []string, opts RequestOptions) (result []Pet, err error) {
+func (a *NetHTTPPetAPI) FindPetsByTags(ctx context.Context, tags []string, options ...RequestOptions) (result []Pet, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -378,7 +385,8 @@ func (a *NetHTTPPetAPI) FindPetsByTags(ctx context.Context, tags []string, opts 
 }
 
 // GET /pet/findByTags
-func (a *NetHTTPPetAPI) FindPetsByTagsWithResponse(ctx context.Context, tags []string, opts RequestOptions) (result []Pet, resp *http.Response, err error) {
+func (a *NetHTTPPetAPI) FindPetsByTagsWithResponse(ctx context.Context, tags []string, options ...RequestOptions) (result []Pet, resp *http.Response, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -420,7 +428,8 @@ func (a *NetHTTPPetAPI) FindPetsByTagsWithResponse(ctx context.Context, tags []s
 }
 
 // GET /pet/{petId}
-func (a *NetHTTPPetAPI) GetPetById(ctx context.Context, petId int64, opts RequestOptions) (result *Pet, err error) {
+func (a *NetHTTPPetAPI) GetPetById(ctx context.Context, petId int64, options ...RequestOptions) (result *Pet, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -459,7 +468,8 @@ func (a *NetHTTPPetAPI) GetPetById(ctx context.Context, petId int64, opts Reques
 }
 
 // GET /pet/{petId}
-func (a *NetHTTPPetAPI) GetPetByIdWithResponse(ctx context.Context, petId int64, opts RequestOptions) (result *Pet, resp *http.Response, err error) {
+func (a *NetHTTPPetAPI) GetPetByIdWithResponse(ctx context.Context, petId int64, options ...RequestOptions) (result *Pet, resp *http.Response, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -498,7 +508,8 @@ func (a *NetHTTPPetAPI) GetPetByIdWithResponse(ctx context.Context, petId int64,
 }
 
 // POST /pet/{petId}
-func (a *NetHTTPPetAPI) UpdatePetWithForm(ctx context.Context, petId int64, name *string, status *string, opts RequestOptions) (result *Pet, err error) {
+func (a *NetHTTPPetAPI) UpdatePetWithForm(ctx context.Context, petId int64, name *string, status *string, options ...RequestOptions) (result *Pet, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -541,7 +552,8 @@ func (a *NetHTTPPetAPI) UpdatePetWithForm(ctx context.Context, petId int64, name
 }
 
 // POST /pet/{petId}
-func (a *NetHTTPPetAPI) UpdatePetWithFormWithResponse(ctx context.Context, petId int64, name *string, status *string, opts RequestOptions) (result *Pet, resp *http.Response, err error) {
+func (a *NetHTTPPetAPI) UpdatePetWithFormWithResponse(ctx context.Context, petId int64, name *string, status *string, options ...RequestOptions) (result *Pet, resp *http.Response, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -584,7 +596,8 @@ func (a *NetHTTPPetAPI) UpdatePetWithFormWithResponse(ctx context.Context, petId
 }
 
 // DELETE /pet/{petId}
-func (a *NetHTTPPetAPI) DeletePet(ctx context.Context, petId int64, apiKey *string, opts RequestOptions) (err error) {
+func (a *NetHTTPPetAPI) DeletePet(ctx context.Context, petId int64, apiKey *string, options ...RequestOptions) (err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -626,7 +639,8 @@ func (a *NetHTTPPetAPI) DeletePet(ctx context.Context, petId int64, apiKey *stri
 }
 
 // DELETE /pet/{petId}
-func (a *NetHTTPPetAPI) DeletePetWithResponse(ctx context.Context, petId int64, apiKey *string, opts RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPPetAPI) DeletePetWithResponse(ctx context.Context, petId int64, apiKey *string, options ...RequestOptions) (resp *http.Response, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -668,7 +682,8 @@ func (a *NetHTTPPetAPI) DeletePetWithResponse(ctx context.Context, petId int64, 
 }
 
 // POST /pet/{petId}/uploadImage
-func (a *NetHTTPPetAPI) UploadFile(ctx context.Context, petId int64, additionalMetadata *string, body []byte, opts RequestOptions) (result *ApiResponse, err error) {
+func (a *NetHTTPPetAPI) UploadFile(ctx context.Context, petId int64, additionalMetadata *string, body []byte, options ...RequestOptions) (result *ApiResponse, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -713,7 +728,8 @@ func (a *NetHTTPPetAPI) UploadFile(ctx context.Context, petId int64, additionalM
 }
 
 // POST /pet/{petId}/uploadImage
-func (a *NetHTTPPetAPI) UploadFileWithResponse(ctx context.Context, petId int64, additionalMetadata *string, body []byte, opts RequestOptions) (result *ApiResponse, resp *http.Response, err error) {
+func (a *NetHTTPPetAPI) UploadFileWithResponse(ctx context.Context, petId int64, additionalMetadata *string, body []byte, options ...RequestOptions) (result *ApiResponse, resp *http.Response, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -758,7 +774,8 @@ func (a *NetHTTPPetAPI) UploadFileWithResponse(ctx context.Context, petId int64,
 }
 
 // POST /pet/{petId}/uploadDocument
-func (a *NetHTTPPetAPI) UploadPetDocument(ctx context.Context, petId int64, file []byte, title *string, description *string, opts RequestOptions) (result *ApiResponse, err error) {
+func (a *NetHTTPPetAPI) UploadPetDocument(ctx context.Context, petId int64, file []byte, title *string, description *string, options ...RequestOptions) (result *ApiResponse, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -808,7 +825,8 @@ func (a *NetHTTPPetAPI) UploadPetDocument(ctx context.Context, petId int64, file
 }
 
 // POST /pet/{petId}/uploadDocument
-func (a *NetHTTPPetAPI) UploadPetDocumentWithResponse(ctx context.Context, petId int64, file []byte, title *string, description *string, opts RequestOptions) (result *ApiResponse, resp *http.Response, err error) {
+func (a *NetHTTPPetAPI) UploadPetDocumentWithResponse(ctx context.Context, petId int64, file []byte, title *string, description *string, options ...RequestOptions) (result *ApiResponse, resp *http.Response, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -858,7 +876,8 @@ func (a *NetHTTPPetAPI) UploadPetDocumentWithResponse(ctx context.Context, petId
 }
 
 // POST /tags
-func (a *NetHTTPPetAPI) SubmitTags(ctx context.Context, body *SubmitTagsBody, opts RequestOptions) (result *SubmitTagsResponse, err error) {
+func (a *NetHTTPPetAPI) SubmitTags(ctx context.Context, body *SubmitTagsBody, options ...RequestOptions) (result *SubmitTagsResponse, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -897,7 +916,8 @@ func (a *NetHTTPPetAPI) SubmitTags(ctx context.Context, body *SubmitTagsBody, op
 }
 
 // POST /tags
-func (a *NetHTTPPetAPI) SubmitTagsWithResponse(ctx context.Context, body *SubmitTagsBody, opts RequestOptions) (result *SubmitTagsResponse, resp *http.Response, err error) {
+func (a *NetHTTPPetAPI) SubmitTagsWithResponse(ctx context.Context, body *SubmitTagsBody, options ...RequestOptions) (result *SubmitTagsResponse, resp *http.Response, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client

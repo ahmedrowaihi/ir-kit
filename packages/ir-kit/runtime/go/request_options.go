@@ -41,3 +41,11 @@ func (opts RequestOptions) applyTimeout(ctx context.Context) (context.Context, c
 	}
 	return context.WithTimeout(ctx, opts.Timeout)
 }
+
+// optionsOf returns the RequestOptions a caller passed, or the zero value.
+func optionsOf(options []RequestOptions) RequestOptions {
+	if len(options) == 0 {
+		return RequestOptions{}
+	}
+	return options[0]
+}

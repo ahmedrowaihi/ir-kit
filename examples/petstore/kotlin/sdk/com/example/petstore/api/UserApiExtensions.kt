@@ -22,14 +22,14 @@ public suspend fun UserApi.createUsersWithListInputWithResponse(body: List<User>
 
 /** GET /user/login */
 public suspend fun UserApi.loginUser(
-    username: String?,
-    password: String?,
+    username: String? = null,
+    password: String? = null,
 ): String = this.loginUser(username = username, password = password, options = RequestOptions())
 
 /** GET /user/login */
 public suspend fun UserApi.loginUserWithResponse(
-    username: String?,
-    password: String?,
+    username: String? = null,
+    password: String? = null,
 ): Pair<String, Response> = this.loginUserWithResponse(username = username, password = password, options = RequestOptions())
 
 /** GET /user/logout */

@@ -176,11 +176,7 @@ function signatureToConvenienceFun(
   receiverName: string,
 ): KtFun {
   // Drop the trailing options param — that's the whole point of the overload.
-  const baseParams = sig.params.slice(0, -1).map((p) =>
-    // The convenience overload also drops defaults — when callers reach
-    // for it, they already opted into the no-options shape.
-    p.default === undefined ? p : { ...p, default: undefined },
-  );
+  const baseParams = sig.params.slice(0, -1);
   const callArgs = baseParams.map((p) => ktArg(ktIdent(p.name), p.name));
   callArgs.push(ktArg(ktCall(ktIdent("RequestOptions"), []), "options"));
   const forwarded = ktCall(ktMember(ktIdent("this"), sig.name), callArgs);

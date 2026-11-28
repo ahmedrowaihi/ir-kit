@@ -88,12 +88,20 @@ public interface PetApi {
     return this.updatePetWithForm(petId, name, status, RequestOptions.defaults());
   }
 
+  default Pet updatePetWithForm(Long petId) {
+    return this.updatePetWithForm(petId, null, null, RequestOptions.defaults());
+  }
+
   // POST /pet/{petId}
   ApiResult<Pet> updatePetWithFormWithResponse(
       Long petId, String name, String status, RequestOptions options);
 
   default ApiResult<Pet> updatePetWithFormWithResponse(Long petId, String name, String status) {
     return this.updatePetWithFormWithResponse(petId, name, status, RequestOptions.defaults());
+  }
+
+  default ApiResult<Pet> updatePetWithFormWithResponse(Long petId) {
+    return this.updatePetWithFormWithResponse(petId, null, null, RequestOptions.defaults());
   }
 
   // DELETE /pet/{petId}
@@ -103,11 +111,19 @@ public interface PetApi {
     this.deletePet(petId, apiKey, RequestOptions.defaults());
   }
 
+  default void deletePet(Long petId) {
+    this.deletePet(petId, null, RequestOptions.defaults());
+  }
+
   // DELETE /pet/{petId}
   ApiResult<Void> deletePetWithResponse(Long petId, String apiKey, RequestOptions options);
 
   default ApiResult<Void> deletePetWithResponse(Long petId, String apiKey) {
     return this.deletePetWithResponse(petId, apiKey, RequestOptions.defaults());
+  }
+
+  default ApiResult<Void> deletePetWithResponse(Long petId) {
+    return this.deletePetWithResponse(petId, null, RequestOptions.defaults());
   }
 
   // POST /pet/{petId}/uploadImage
@@ -118,6 +134,10 @@ public interface PetApi {
     return this.uploadFile(petId, additionalMetadata, body, RequestOptions.defaults());
   }
 
+  default ApiResponse uploadFile(Long petId, byte[] body) {
+    return this.uploadFile(petId, null, body, RequestOptions.defaults());
+  }
+
   // POST /pet/{petId}/uploadImage
   ApiResult<ApiResponse> uploadFileWithResponse(
       Long petId, String additionalMetadata, byte[] body, RequestOptions options);
@@ -125,6 +145,10 @@ public interface PetApi {
   default ApiResult<ApiResponse> uploadFileWithResponse(
       Long petId, String additionalMetadata, byte[] body) {
     return this.uploadFileWithResponse(petId, additionalMetadata, body, RequestOptions.defaults());
+  }
+
+  default ApiResult<ApiResponse> uploadFileWithResponse(Long petId, byte[] body) {
+    return this.uploadFileWithResponse(petId, null, body, RequestOptions.defaults());
   }
 
   // POST /pet/{petId}/uploadDocument

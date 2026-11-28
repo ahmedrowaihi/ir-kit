@@ -106,7 +106,7 @@ function buildInterfaceMethod(
   results.push(goFuncResult(goError));
   return goMethodSig(
     name,
-    sig.params.map((p) => ({ name: p.name, type: p.type })),
+    sig.params.slice(),
     results,
     sig.doc,
   );

@@ -13,37 +13,37 @@ import (
 
 type UserAPI interface {
 	// POST /user
-	CreateUser(ctx context.Context, body *User, opts RequestOptions) (*User, error)
+	CreateUser(ctx context.Context, body *User, options ...RequestOptions) (*User, error)
 	// POST /user
-	CreateUserWithResponse(ctx context.Context, body *User, opts RequestOptions) (*User, *http.Response, error)
+	CreateUserWithResponse(ctx context.Context, body *User, options ...RequestOptions) (*User, *http.Response, error)
 	// POST /user/createWithList
-	CreateUsersWithListInput(ctx context.Context, body *[]User, opts RequestOptions) (*User, error)
+	CreateUsersWithListInput(ctx context.Context, body *[]User, options ...RequestOptions) (*User, error)
 	// POST /user/createWithList
-	CreateUsersWithListInputWithResponse(ctx context.Context, body *[]User, opts RequestOptions) (*User, *http.Response, error)
+	CreateUsersWithListInputWithResponse(ctx context.Context, body *[]User, options ...RequestOptions) (*User, *http.Response, error)
 	// GET /user/login
-	LoginUser(ctx context.Context, username *string, password *string, opts RequestOptions) (string, error)
+	LoginUser(ctx context.Context, username *string, password *string, options ...RequestOptions) (string, error)
 	// GET /user/login
-	LoginUserWithResponse(ctx context.Context, username *string, password *string, opts RequestOptions) (string, *http.Response, error)
+	LoginUserWithResponse(ctx context.Context, username *string, password *string, options ...RequestOptions) (string, *http.Response, error)
 	// GET /user/logout
-	LogoutUser(ctx context.Context, opts RequestOptions) error
+	LogoutUser(ctx context.Context, options ...RequestOptions) error
 	// GET /user/logout
-	LogoutUserWithResponse(ctx context.Context, opts RequestOptions) (*http.Response, error)
+	LogoutUserWithResponse(ctx context.Context, options ...RequestOptions) (*http.Response, error)
 	// GET /user/{username}
-	GetUserByName(ctx context.Context, username string, opts RequestOptions) (*User, error)
+	GetUserByName(ctx context.Context, username string, options ...RequestOptions) (*User, error)
 	// GET /user/{username}
-	GetUserByNameWithResponse(ctx context.Context, username string, opts RequestOptions) (*User, *http.Response, error)
+	GetUserByNameWithResponse(ctx context.Context, username string, options ...RequestOptions) (*User, *http.Response, error)
 	// PUT /user/{username}
-	UpdateUser(ctx context.Context, username string, body *User, opts RequestOptions) error
+	UpdateUser(ctx context.Context, username string, body *User, options ...RequestOptions) error
 	// PUT /user/{username}
-	UpdateUserWithResponse(ctx context.Context, username string, body *User, opts RequestOptions) (*http.Response, error)
+	UpdateUserWithResponse(ctx context.Context, username string, body *User, options ...RequestOptions) (*http.Response, error)
 	// DELETE /user/{username}
-	DeleteUser(ctx context.Context, username string, opts RequestOptions) error
+	DeleteUser(ctx context.Context, username string, options ...RequestOptions) error
 	// DELETE /user/{username}
-	DeleteUserWithResponse(ctx context.Context, username string, opts RequestOptions) (*http.Response, error)
+	DeleteUserWithResponse(ctx context.Context, username string, options ...RequestOptions) (*http.Response, error)
 	// POST /profile
-	UpdateProfile(ctx context.Context, body *UpdateProfileBody, opts RequestOptions) (*UpdateProfileResponse, error)
+	UpdateProfile(ctx context.Context, body *UpdateProfileBody, options ...RequestOptions) (*UpdateProfileResponse, error)
 	// POST /profile
-	UpdateProfileWithResponse(ctx context.Context, body *UpdateProfileBody, opts RequestOptions) (*UpdateProfileResponse, *http.Response, error)
+	UpdateProfileWithResponse(ctx context.Context, body *UpdateProfileBody, options ...RequestOptions) (*UpdateProfileResponse, *http.Response, error)
 }
 
 type NetHTTPUserAPI struct {
@@ -55,7 +55,8 @@ func NewNetHTTPUserAPI(client *APIClient) *NetHTTPUserAPI {
 }
 
 // POST /user
-func (a *NetHTTPUserAPI) CreateUser(ctx context.Context, body *User, opts RequestOptions) (result *User, err error) {
+func (a *NetHTTPUserAPI) CreateUser(ctx context.Context, body *User, options ...RequestOptions) (result *User, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -95,7 +96,8 @@ func (a *NetHTTPUserAPI) CreateUser(ctx context.Context, body *User, opts Reques
 }
 
 // POST /user
-func (a *NetHTTPUserAPI) CreateUserWithResponse(ctx context.Context, body *User, opts RequestOptions) (result *User, resp *http.Response, err error) {
+func (a *NetHTTPUserAPI) CreateUserWithResponse(ctx context.Context, body *User, options ...RequestOptions) (result *User, resp *http.Response, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -135,7 +137,8 @@ func (a *NetHTTPUserAPI) CreateUserWithResponse(ctx context.Context, body *User,
 }
 
 // POST /user/createWithList
-func (a *NetHTTPUserAPI) CreateUsersWithListInput(ctx context.Context, body *[]User, opts RequestOptions) (result *User, err error) {
+func (a *NetHTTPUserAPI) CreateUsersWithListInput(ctx context.Context, body *[]User, options ...RequestOptions) (result *User, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -175,7 +178,8 @@ func (a *NetHTTPUserAPI) CreateUsersWithListInput(ctx context.Context, body *[]U
 }
 
 // POST /user/createWithList
-func (a *NetHTTPUserAPI) CreateUsersWithListInputWithResponse(ctx context.Context, body *[]User, opts RequestOptions) (result *User, resp *http.Response, err error) {
+func (a *NetHTTPUserAPI) CreateUsersWithListInputWithResponse(ctx context.Context, body *[]User, options ...RequestOptions) (result *User, resp *http.Response, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -215,7 +219,8 @@ func (a *NetHTTPUserAPI) CreateUsersWithListInputWithResponse(ctx context.Contex
 }
 
 // GET /user/login
-func (a *NetHTTPUserAPI) LoginUser(ctx context.Context, username *string, password *string, opts RequestOptions) (result string, err error) {
+func (a *NetHTTPUserAPI) LoginUser(ctx context.Context, username *string, password *string, options ...RequestOptions) (result string, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -251,7 +256,8 @@ func (a *NetHTTPUserAPI) LoginUser(ctx context.Context, username *string, passwo
 }
 
 // GET /user/login
-func (a *NetHTTPUserAPI) LoginUserWithResponse(ctx context.Context, username *string, password *string, opts RequestOptions) (result string, resp *http.Response, err error) {
+func (a *NetHTTPUserAPI) LoginUserWithResponse(ctx context.Context, username *string, password *string, options ...RequestOptions) (result string, resp *http.Response, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -287,7 +293,8 @@ func (a *NetHTTPUserAPI) LoginUserWithResponse(ctx context.Context, username *st
 }
 
 // GET /user/logout
-func (a *NetHTTPUserAPI) LogoutUser(ctx context.Context, opts RequestOptions) (err error) {
+func (a *NetHTTPUserAPI) LogoutUser(ctx context.Context, options ...RequestOptions) (err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -319,7 +326,8 @@ func (a *NetHTTPUserAPI) LogoutUser(ctx context.Context, opts RequestOptions) (e
 }
 
 // GET /user/logout
-func (a *NetHTTPUserAPI) LogoutUserWithResponse(ctx context.Context, opts RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPUserAPI) LogoutUserWithResponse(ctx context.Context, options ...RequestOptions) (resp *http.Response, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -351,7 +359,8 @@ func (a *NetHTTPUserAPI) LogoutUserWithResponse(ctx context.Context, opts Reques
 }
 
 // GET /user/{username}
-func (a *NetHTTPUserAPI) GetUserByName(ctx context.Context, username string, opts RequestOptions) (result *User, err error) {
+func (a *NetHTTPUserAPI) GetUserByName(ctx context.Context, username string, options ...RequestOptions) (result *User, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -383,7 +392,8 @@ func (a *NetHTTPUserAPI) GetUserByName(ctx context.Context, username string, opt
 }
 
 // GET /user/{username}
-func (a *NetHTTPUserAPI) GetUserByNameWithResponse(ctx context.Context, username string, opts RequestOptions) (result *User, resp *http.Response, err error) {
+func (a *NetHTTPUserAPI) GetUserByNameWithResponse(ctx context.Context, username string, options ...RequestOptions) (result *User, resp *http.Response, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -415,7 +425,8 @@ func (a *NetHTTPUserAPI) GetUserByNameWithResponse(ctx context.Context, username
 }
 
 // PUT /user/{username}
-func (a *NetHTTPUserAPI) UpdateUser(ctx context.Context, username string, body *User, opts RequestOptions) (err error) {
+func (a *NetHTTPUserAPI) UpdateUser(ctx context.Context, username string, body *User, options ...RequestOptions) (err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -455,7 +466,8 @@ func (a *NetHTTPUserAPI) UpdateUser(ctx context.Context, username string, body *
 }
 
 // PUT /user/{username}
-func (a *NetHTTPUserAPI) UpdateUserWithResponse(ctx context.Context, username string, body *User, opts RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPUserAPI) UpdateUserWithResponse(ctx context.Context, username string, body *User, options ...RequestOptions) (resp *http.Response, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -495,7 +507,8 @@ func (a *NetHTTPUserAPI) UpdateUserWithResponse(ctx context.Context, username st
 }
 
 // DELETE /user/{username}
-func (a *NetHTTPUserAPI) DeleteUser(ctx context.Context, username string, opts RequestOptions) (err error) {
+func (a *NetHTTPUserAPI) DeleteUser(ctx context.Context, username string, options ...RequestOptions) (err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -527,7 +540,8 @@ func (a *NetHTTPUserAPI) DeleteUser(ctx context.Context, username string, opts R
 }
 
 // DELETE /user/{username}
-func (a *NetHTTPUserAPI) DeleteUserWithResponse(ctx context.Context, username string, opts RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPUserAPI) DeleteUserWithResponse(ctx context.Context, username string, options ...RequestOptions) (resp *http.Response, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -559,7 +573,8 @@ func (a *NetHTTPUserAPI) DeleteUserWithResponse(ctx context.Context, username st
 }
 
 // POST /profile
-func (a *NetHTTPUserAPI) UpdateProfile(ctx context.Context, body *UpdateProfileBody, opts RequestOptions) (result *UpdateProfileResponse, err error) {
+func (a *NetHTTPUserAPI) UpdateProfile(ctx context.Context, body *UpdateProfileBody, options ...RequestOptions) (result *UpdateProfileResponse, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client
@@ -598,7 +613,8 @@ func (a *NetHTTPUserAPI) UpdateProfile(ctx context.Context, body *UpdateProfileB
 }
 
 // POST /profile
-func (a *NetHTTPUserAPI) UpdateProfileWithResponse(ctx context.Context, body *UpdateProfileBody, opts RequestOptions) (result *UpdateProfileResponse, resp *http.Response, err error) {
+func (a *NetHTTPUserAPI) UpdateProfileWithResponse(ctx context.Context, body *UpdateProfileBody, options ...RequestOptions) (result *UpdateProfileResponse, resp *http.Response, err error) {
+	opts := optionsOf(options)
 	client := opts.Client
 	if client == nil {
 		client = a.client

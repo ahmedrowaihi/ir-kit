@@ -114,7 +114,12 @@ function buildMethod(
 ): { fn: GoDecl; needsMultipart: boolean } {
   const results = buildResults(sig, withResponse);
 
-  const stmts: GoStmt[] = [];
+  const stmts: GoStmt[] = [
+    goShort(
+      ["opts"],
+      [goCall(goIdent("optionsOf"), [{ expr: goIdent("options") }])],
+    ),
+  ];
   stmts.push(...resolveOverrideStmts());
   stmts.push(...buildUrlStmts(sig.pathStr, sig.locatedParams, errCheck));
   stmts.push(...buildRequestStmts(sig.method, errCheck));

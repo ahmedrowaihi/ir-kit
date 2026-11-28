@@ -43,11 +43,19 @@ public interface UserApi {
     return this.loginUser(username, password, RequestOptions.defaults());
   }
 
+  default String loginUser() {
+    return this.loginUser(null, null, RequestOptions.defaults());
+  }
+
   // GET /user/login
   ApiResult<String> loginUserWithResponse(String username, String password, RequestOptions options);
 
   default ApiResult<String> loginUserWithResponse(String username, String password) {
     return this.loginUserWithResponse(username, password, RequestOptions.defaults());
+  }
+
+  default ApiResult<String> loginUserWithResponse() {
+    return this.loginUserWithResponse(null, null, RequestOptions.defaults());
   }
 
   // GET /user/logout

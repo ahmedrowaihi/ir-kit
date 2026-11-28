@@ -12,7 +12,7 @@ import { schemaToType } from "../type/index.js";
 export function buildNonBodyParams(
   op: IR.Operation,
   ctx: TypeCtx,
-): { params: JParam[]; located: LocatedParam[] } {
+): { params: JParam[]; located: LocatedParam[]; optional: string[] } {
   const located = collectLocatedParams(op).filter((l) => l.loc !== "cookie");
   located.sort((a, b) => Number(!a.param.required) - Number(!b.param.required));
   const params = located.map(({ param: p }) =>
@@ -24,5 +24,8 @@ export function buildNonBodyParams(
       }),
     ),
   );
-  return { params, located };
+  const optional = located
+    .filter((l) => !l.param.required)
+    .map((l) => operationParamIdent(l.param.name));
+  return { params, located, optional };
 }

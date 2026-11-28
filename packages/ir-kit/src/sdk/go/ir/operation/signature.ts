@@ -83,7 +83,7 @@ export function operationSignature(
     goFuncParam("ctx", goContext),
     ...nonBody,
     ...bodyParams,
-    goFuncParam("opts", goRef("RequestOptions")),
+    goFuncParam("options", goRef("RequestOptions"), true),
   ];
   const { type: returnType, cases: responseCases } = returnTypeFor(op, {
     ...ctx,
