@@ -33,8 +33,6 @@ export function buildBodyParams(
   const { shape, schema } = classifyBody(body);
 
   switch (shape.kind) {
-    case "json-opaque":
-      return [ktFunParam({ name: "body", type: ktByteArray })];
     case "json-typed":
       return [
         ktFunParam({

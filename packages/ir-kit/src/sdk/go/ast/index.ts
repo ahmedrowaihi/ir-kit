@@ -124,7 +124,7 @@ export const goAddr = (e: GoExpr): GoExpr => f.createUnaryExpression("&", e);
 export const goDeref = (e: GoExpr): GoExpr => f.createUnaryExpression("*", e);
 
 export const goStructLit = (
-  type: GoType,
+  type: GoType | undefined,
   fields: ReadonlyArray<{ name?: string; value: GoExpr }>,
 ): GoExpr =>
   f.createCompositeLiteral(
@@ -207,6 +207,8 @@ export function goSwitch(
 export interface GoDecl {
   kind: "struct" | "interface" | "func" | "typeAlias" | "constBlock";
   name: string;
+  /** Set on generated oneOf types, which need the oneOf runtime helpers. */
+  oneOf?: boolean;
   file?: string;
   receiver?: string;
   node: GoStmt;

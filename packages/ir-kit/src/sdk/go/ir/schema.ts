@@ -1,6 +1,6 @@
 import type { Namespace } from "../../../codegen/index.js";
 import type { IR } from "../../../ir/index.js";
-import { classifyComponents } from "../../../openapi/index.js";
+import { classifyComponents, unionDecl } from "../../../openapi/index.js";
 
 import {
   type GoDecl,
@@ -12,6 +12,7 @@ import {
 } from "../ast/index.js";
 import { newTypeNames } from "./identifiers.js";
 import { buildEnumFromIR, buildStruct, schemaToType } from "./type/index.js";
+import { goOps } from "./type-ops.js";
 
 /**
  * Translate `IR.Model.components.schemas` into Go decls.
@@ -19,6 +20,7 @@ import { buildEnumFromIR, buildStruct, schemaToType } from "./type/index.js";
  *  - object schemas with properties → struct
  *  - enum schemas → typed `string` alias + `const ( ... )` block
  *  - object schemas with only `additionalProperties` → map alias
+ *  - `oneOf` / `anyOf` schemas → oneOf struct (see `goOps.emitUnion`)
  *  - everything else → typealias to the dispatcher's resolved type
  */
 export function schemasToDecls(
@@ -51,6 +53,9 @@ export function schemasToDecls(
             ),
           }),
         );
+        break;
+      case "union":
+        unionDecl(name, schema, ctx(), goOps);
         break;
       case "type":
         decls.push(goTypeAlias({ name, type: schemaToType(schema, ctx()) }));

@@ -300,7 +300,6 @@ function bodyStmts(
         ],
         multipart: false,
       };
-    case "json-opaque":
     case "opaque":
       return {
         stmts: [

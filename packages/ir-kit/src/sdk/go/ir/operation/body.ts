@@ -25,8 +25,7 @@ const goBytes = () => goSlice(goByte);
  * generated Go method. Always positional (Go has no named args).
  *
  *  - `application/json` (and `+json`) → single `body *T` (pointer for
- *    nullability symmetry with optional struct fields). Opaque bodies
- *    fall back to `[]byte` so the caller pre-encodes JSON.
+ *    nullability symmetry with optional struct fields).
  *  - `multipart/form-data` (object schema) → one param per property;
  *    binary fields become `[]byte`.
  *  - `application/x-www-form-urlencoded` (object schema) → one param
@@ -40,8 +39,6 @@ export function buildBodyParams(
   const { shape, schema } = classifyBody(body);
 
   switch (shape.kind) {
-    case "json-opaque":
-      return [goFuncParam("body", goBytes())];
     case "json-typed": {
       const t = schemaToType(schema, { ...ctx, propPath: ["body"] });
       const finalType = goPtr(t);

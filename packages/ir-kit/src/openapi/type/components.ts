@@ -1,6 +1,11 @@
 import type { Namespace } from "../../codegen/index.js";
 import type { IR } from "../../ir/index.js";
-import { refName, type Schema } from "../../schema/index.js";
+import {
+  classifyUnion,
+  isUnionShape,
+  refName,
+  type Schema,
+} from "../../schema/index.js";
 
 import { schemaTypeName } from "./dispatch.js";
 
@@ -13,6 +18,8 @@ export type ComponentShape =
   | { kind: "struct" }
   /** Open object; `value` is the typed `additionalProperties`, if any. */
   | { kind: "map"; value?: Schema }
+  /** `oneOf` / `anyOf` with 2+ non-null branches: a sum type. */
+  | { kind: "union" }
   /** Anything else: an alias of the schema's own type. */
   | { kind: "type" };
 
@@ -47,6 +54,13 @@ function componentShape(schema: Schema, names: Namespace): ComponentShape {
   }
   if (Array.isArray(schema.enum) && schema.enum.length > 0) {
     return { kind: "enum" };
+  }
+  if (
+    isUnionShape(schema) &&
+    !schema.allOf?.length &&
+    classifyUnion(schema).kind === "multi"
+  ) {
+    return { kind: "union" };
   }
   if (schema.type !== "object") return { kind: "type" };
   const ap = schema.additionalProperties;

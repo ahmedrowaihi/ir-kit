@@ -52,11 +52,6 @@ export function buildBodyStmts(
 ): BodyResult {
   const { shape, schema } = classifyBody(body);
   switch (shape.kind) {
-    case "json-opaque":
-      return {
-        stmts: [emitMethodWithRawBody(method, "application/json")],
-        needsMultipart: false,
-      };
     case "json-typed":
       return {
         stmts: emitJsonBody(method, bodyType, aliases),

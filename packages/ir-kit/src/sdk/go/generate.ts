@@ -69,6 +69,7 @@ export async function generate(opts: GenerateOptions): Promise<GenerateResult> {
   const runtimeFiles = buildRuntimeFiles(
     {
       hasMultipart: opsResult.needsMultipart,
+      hasOneOf: decls.some((d) => d.oneOf),
     },
     pkg,
   ).map((rf) => ({ path: rf.name, content: rf.content }));

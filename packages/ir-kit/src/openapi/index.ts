@@ -27,7 +27,7 @@ export {
   uniqueEnumEntries,
 } from "../schema/index.js";
 export type { BodyShape, ClassifiedBody } from "./operation/body.js";
-export { classifyBody, isOpaqueJsonBody } from "./operation/body.js";
+export { classifyBody } from "./operation/body.js";
 export type { IteratedOperation } from "./operation/iter.js";
 export { groupOperationsByTag, iterOperations } from "./operation/iter.js";
 export type { LocatedParam, ParamLocation } from "./operation/params.js";
@@ -77,10 +77,15 @@ export {
   classifyComponents,
 } from "./type/components.js";
 export type { TypeCtx } from "./type/context.js";
-export type { SchemaToTypeOps } from "./type/dispatch.js";
+export type {
+  SchemaToTypeOps,
+  UnionDecl,
+  UnionVariant,
+} from "./type/dispatch.js";
 export {
   enumType,
   schemaToType,
   schemaTypeName,
   synthTypeName,
+  unionDecl,
 } from "./type/dispatch.js";

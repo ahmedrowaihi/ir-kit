@@ -29,8 +29,6 @@ export function buildBodyParams(
   const { shape, schema } = classifyBody(body);
 
   switch (shape.kind) {
-    case "json-opaque":
-      return [swFunParam({ name: "body", type: swData })];
     case "json-typed":
       return [
         swFunParam({

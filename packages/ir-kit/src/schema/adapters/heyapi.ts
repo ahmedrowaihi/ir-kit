@@ -99,6 +99,7 @@ export function fromHeyApi(s: HeyApiSchema): Schema {
   } else if (!s.type && Array.isArray(s.items) && s.items.length > 0) {
     out.oneOf = s.items.map(fromHeyApi);
   }
+  if (out.oneOf && s.discriminator) out.discriminator = s.discriminator;
 
   if (s.properties) {
     out.properties = {};
