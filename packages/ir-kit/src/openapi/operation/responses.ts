@@ -19,6 +19,30 @@ export function successResponses(
   >;
 }
 
+/** A non-2xx response that declares a payload schema. */
+export interface ErrorResponse {
+  /** `"404"`, a range like `"4XX"`, or `"default"`. */
+  status: string;
+  schema: Schema;
+}
+
+/**
+ * Operation's error responses with a payload schema, in status order.
+ * Generated clients decode a failed response's body by looking up its
+ * exact status, then its range (`4XX`), then `default`.
+ */
+export function errorResponses(op: IR.Operation): ErrorResponse[] {
+  return Object.entries(op.responses ?? {})
+    .filter(([code]) => !isSuccessStatus(code))
+    .flatMap(([code, resp]) => {
+      const schema = (resp as IR.Response | undefined)?.schema;
+      if (!schema || isMeaningless(schema)) return [];
+      const status = code === "default" ? code : code.toUpperCase();
+      return [{ status, schema }];
+    })
+    .sort((a, b) => a.status.localeCompare(b.status));
+}
+
 /**
  * One arm of a multi-2xx sum-type return. Status code + payload
  * schema (canonical, already converted from hey-api).

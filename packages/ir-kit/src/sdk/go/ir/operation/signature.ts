@@ -3,6 +3,7 @@ import type { IR } from "../../../../ir/index.js";
 import type { HttpMethod } from "../../../../openapi/index.js";
 import {
   deriveBaseName,
+  errorResponses,
   type LocatedParam,
   operationDocLine,
 } from "../../../../openapi/index.js";
@@ -11,10 +12,12 @@ import {
   type GoType,
   goContext,
   goFuncParam,
+  goPtr,
   goRef,
+  isNamed,
 } from "../../ast/index.js";
 import { exportedIdent } from "../identifiers.js";
-import type { TypeCtx } from "../type/index.js";
+import { schemaToType, type TypeCtx } from "../type/index.js";
 import { buildBodyParams } from "./body.js";
 import { buildNonBodyParams } from "./params.js";
 import { returnTypeFor } from "./response.js";
@@ -36,6 +39,8 @@ export interface OperationSignature {
   pathStr: string;
   securitySchemeNames: ReadonlyArray<string>;
   responseCases: ReadonlyArray<ResponseCase>;
+  /** Payload type per error status (`"404"`, `"4XX"`, `"default"`). */
+  errorTypes: ReadonlyArray<{ status: string; type: GoType }>;
 }
 
 /**
@@ -97,5 +102,9 @@ export function operationSignature(
     pathStr,
     securitySchemeNames: op.securitySchemes,
     responseCases,
+    errorTypes: errorResponses(op).map(({ status, schema }) => {
+      const t = schemaToType(schema, { ...ctx, propPath: ["error", status] });
+      return { status, type: isNamed(t) ? goPtr(t) : t };
+    }),
   };
 }

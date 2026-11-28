@@ -36,9 +36,14 @@ export {
   PARAM_LOCATIONS,
   paramsAt,
 } from "./operation/params.js";
-export type { ResponseCase, ReturnShape } from "./operation/responses.js";
+export type {
+  ErrorResponse,
+  ResponseCase,
+  ReturnShape,
+} from "./operation/responses.js";
 export {
   classifyReturnShape,
+  errorResponses,
   isSuccessStatus,
   successResponses,
 } from "./operation/responses.js";

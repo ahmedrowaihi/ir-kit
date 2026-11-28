@@ -114,7 +114,9 @@ func sendAndDispatch(client *APIClient, req *http.Request, opts RequestOptions) 
 	}
 
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		return nil, resp, HTTPError(resp.StatusCode, body)
+		apiErr := HTTPError(resp.StatusCode, body)
+		apiErr.Payload = opts.errorTypes.decode(resp.StatusCode, body)
+		return nil, resp, apiErr
 	}
 
 	if opts.ResponseValidator != nil {

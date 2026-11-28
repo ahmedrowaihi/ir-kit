@@ -1,6 +1,9 @@
 package api
 
-import "fmt"
+import (
+	"encoding/json"
+	"fmt"
+)
 
 // APIErrorKind classifies the failure mode an APIError represents.
 type APIErrorKind int
@@ -45,6 +48,9 @@ type APIError struct {
 	StatusCode int    // populated for ClientError / ServerError / Unexpected
 	Body       []byte // raw response body for HTTP errors
 	Cause      error  // underlying error for transport / encoding / decoding
+	// Payload is Body decoded into the type the spec declares for this
+	// status (e.g. *Error), or nil when it declares none or decoding fails.
+	Payload any
 }
 
 func (e *APIError) Error() string {
@@ -83,4 +89,28 @@ func HTTPError(statusCode int, body []byte) *APIError {
 // Unexpected — sugar for APIError on an unrecognized status code.
 func Unexpected(statusCode int, body []byte) *APIError {
 	return &APIError{Kind: APIErrorKindUnexpected, StatusCode: statusCode, Body: body}
+}
+
+// errorDecoders maps an error status ("404", "4XX" or "default") to a
+// decoder for the payload type the spec declares for it.
+type errorDecoders map[string]func([]byte) (any, error)
+
+func decodeAs[T any](body []byte) (any, error) {
+	var value T
+	err := json.Unmarshal(body, &value)
+	return value, err
+}
+
+// decode picks the decoder for the exact status, then its range, then
+// "default".
+func (d errorDecoders) decode(statusCode int, body []byte) any {
+	for _, key := range []string{fmt.Sprint(statusCode), fmt.Sprintf("%dXX", statusCode/100), "default"} {
+		if decode, ok := d[key]; ok {
+			if value, err := decode(body); err == nil {
+				return value
+			}
+			return nil
+		}
+	}
+	return nil
 }

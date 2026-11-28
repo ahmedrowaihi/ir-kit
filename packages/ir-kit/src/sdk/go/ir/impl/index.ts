@@ -30,6 +30,7 @@ import {
   goString,
   goStruct,
   goStructLit,
+  goTypeExpr,
 } from "../../ast/index.js";
 import type { OperationSignature } from "../operation/signature.js";
 import { buildBodyStmts } from "./body.js";
@@ -130,6 +131,22 @@ function buildMethod(
     stmts.push(...applyAuthStmts(sig.securitySchemeNames));
   }
   stmts.push(applyOptionsHeadersStmt());
+  if (sig.errorTypes.length > 0) {
+    stmts.push(
+      goAssign(
+        [goSelector(goIdent("opts"), "errorTypes")],
+        [
+          goStructLit(
+            goRef("errorDecoders"),
+            sig.errorTypes.map(({ status, type }) => ({
+              name: JSON.stringify(status),
+              value: goIndex(goIdent("decodeAs"), goTypeExpr(type)),
+            })),
+          ),
+        ],
+      ),
+    );
+  }
   stmts.push(...buildSendAndDecodeStmts(sig, withResponse, errCheck));
 
   const name = withResponse ? `${sig.name}WithResponse` : sig.name;
