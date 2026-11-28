@@ -5,7 +5,11 @@ export default defineConfig({
   targets: {
     go: { output: "go/sdk", packageName: "petstore", gomod: "petstore" },
     kotlin: { output: "kotlin/sdk", packageName: "com.example.petstore" },
-    swift: { output: "swift/sdk", swiftPackage: true },
+    swift: {
+      output: "swift/sdk",
+      swiftPackage: true,
+      swiftPackageName: "PetstoreSDK",
+    },
     java: { output: "java/sdk", packageName: "com.example.petstore" },
     typescript: { output: "typescript/sdk" },
     k6: {

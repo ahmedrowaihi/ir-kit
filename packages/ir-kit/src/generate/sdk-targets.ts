@@ -110,11 +110,18 @@ export const sdkTargets = {
         description: "Emit Package.swift at output root",
         default: false,
       },
+      swiftPackageName: {
+        type: "string",
+        description:
+          "Package and library name in Package.swift (default: the output dir, Pascal-cased)",
+      },
     },
     generate: (doc, input) =>
       generateSwift({
         ...common(doc, input),
-        package: bool(input.swiftPackage),
+        package: str(input.swiftPackageName)
+          ? { name: str(input.swiftPackageName) as string }
+          : bool(input.swiftPackage),
       }),
   },
   java: {
