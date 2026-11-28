@@ -33,7 +33,7 @@ public final class URLSessionStoreAPI: StoreAPI {
     return try await client.execute(
       request, as: [String: Int32].self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error2.self)]
     )
   }
 
@@ -60,7 +60,7 @@ public final class URLSessionStoreAPI: StoreAPI {
     return try await client.executeWithResponse(
       request, as: [String: Int32].self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error2.self)]
     )
   }
 
@@ -85,7 +85,7 @@ public final class URLSessionStoreAPI: StoreAPI {
     return try await client.execute(
       request, as: Order.self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error2.self)]
     )
   }
 
@@ -110,7 +110,7 @@ public final class URLSessionStoreAPI: StoreAPI {
     return try await client.executeWithResponse(
       request, as: Order.self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error2.self)]
     )
   }
 
@@ -133,7 +133,7 @@ public final class URLSessionStoreAPI: StoreAPI {
     return try await client.execute(
       request, as: Order.self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error2.self)]
     )
   }
 
@@ -156,7 +156,7 @@ public final class URLSessionStoreAPI: StoreAPI {
     return try await client.executeWithResponse(
       request, as: Order.self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error2.self)]
     )
   }
 
@@ -175,7 +175,7 @@ public final class URLSessionStoreAPI: StoreAPI {
     }
     try await client.execute(
       request, extraInterceptors: options.requestInterceptors,
-      responseValidator: options.responseValidator
+      responseValidator: options.responseValidator, errorTypes: [("default", Error2.self)]
     )
   }
 
@@ -197,7 +197,7 @@ public final class URLSessionStoreAPI: StoreAPI {
     }
     return try await client.executeWithResponse(
       request, extraInterceptors: options.requestInterceptors,
-      responseValidator: options.responseValidator
+      responseValidator: options.responseValidator, errorTypes: [("default", Error2.self)]
     )
   }
 

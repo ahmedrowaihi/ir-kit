@@ -1,6 +1,7 @@
 package com.example.petstore.api;
 
 import com.example.petstore.model.ApiResponse;
+import com.example.petstore.model.Error;
 import com.example.petstore.model.FindPetsByStatusParamStatus;
 import com.example.petstore.model.Pet;
 import com.example.petstore.model.SubmitTagsBody;
@@ -15,6 +16,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import java.net.http.HttpRequest;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class HttpPetApi implements PetApi {
   private final ApiClient client;
@@ -41,7 +43,11 @@ public class HttpPetApi implements PetApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.execute(builder, new TypeReference<Pet>() {}, options);
+    return client.execute(
+        builder,
+        new TypeReference<Pet>() {},
+        options,
+        Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -62,7 +68,11 @@ public class HttpPetApi implements PetApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.executeWithResponse(builder, new TypeReference<Pet>() {}, options);
+    return client.executeWithResponse(
+        builder,
+        new TypeReference<Pet>() {},
+        options,
+        Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -83,7 +93,11 @@ public class HttpPetApi implements PetApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.execute(builder, new TypeReference<Pet>() {}, options);
+    return client.execute(
+        builder,
+        new TypeReference<Pet>() {},
+        options,
+        Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -104,7 +118,11 @@ public class HttpPetApi implements PetApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.executeWithResponse(builder, new TypeReference<Pet>() {}, options);
+    return client.executeWithResponse(
+        builder,
+        new TypeReference<Pet>() {},
+        options,
+        Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -126,7 +144,11 @@ public class HttpPetApi implements PetApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.execute(builder, new TypeReference<List<Pet>>() {}, options);
+    return client.execute(
+        builder,
+        new TypeReference<List<Pet>>() {},
+        options,
+        Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -149,7 +171,11 @@ public class HttpPetApi implements PetApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.executeWithResponse(builder, new TypeReference<List<Pet>>() {}, options);
+    return client.executeWithResponse(
+        builder,
+        new TypeReference<List<Pet>>() {},
+        options,
+        Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -171,7 +197,11 @@ public class HttpPetApi implements PetApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.execute(builder, new TypeReference<List<Pet>>() {}, options);
+    return client.execute(
+        builder,
+        new TypeReference<List<Pet>>() {},
+        options,
+        Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -194,7 +224,11 @@ public class HttpPetApi implements PetApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.executeWithResponse(builder, new TypeReference<List<Pet>>() {}, options);
+    return client.executeWithResponse(
+        builder,
+        new TypeReference<List<Pet>>() {},
+        options,
+        Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -214,7 +248,11 @@ public class HttpPetApi implements PetApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.execute(builder, new TypeReference<Pet>() {}, options);
+    return client.execute(
+        builder,
+        new TypeReference<Pet>() {},
+        options,
+        Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -234,7 +272,11 @@ public class HttpPetApi implements PetApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.executeWithResponse(builder, new TypeReference<Pet>() {}, options);
+    return client.executeWithResponse(
+        builder,
+        new TypeReference<Pet>() {},
+        options,
+        Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -257,7 +299,11 @@ public class HttpPetApi implements PetApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.execute(builder, new TypeReference<Pet>() {}, options);
+    return client.execute(
+        builder,
+        new TypeReference<Pet>() {},
+        options,
+        Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -281,7 +327,11 @@ public class HttpPetApi implements PetApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.executeWithResponse(builder, new TypeReference<Pet>() {}, options);
+    return client.executeWithResponse(
+        builder,
+        new TypeReference<Pet>() {},
+        options,
+        Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -304,7 +354,7 @@ public class HttpPetApi implements PetApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    client.executeVoid(builder, options);
+    client.executeVoid(builder, options, Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -327,7 +377,8 @@ public class HttpPetApi implements PetApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.executeVoidWithResponse(builder, options);
+    return client.executeVoidWithResponse(
+        builder, options, Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -353,7 +404,11 @@ public class HttpPetApi implements PetApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.execute(builder, new TypeReference<ApiResponse>() {}, options);
+    return client.execute(
+        builder,
+        new TypeReference<ApiResponse>() {},
+        options,
+        Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -379,7 +434,11 @@ public class HttpPetApi implements PetApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.executeWithResponse(builder, new TypeReference<ApiResponse>() {}, options);
+    return client.executeWithResponse(
+        builder,
+        new TypeReference<ApiResponse>() {},
+        options,
+        Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override

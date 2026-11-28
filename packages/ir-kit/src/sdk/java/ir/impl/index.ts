@@ -363,9 +363,24 @@ function bodyStmts(
   }
 }
 
+/** `Map.of("404", new TypeReference<Error>() {}, …)`, when any. */
+function errorTypesArg(sig: OperationSignature): JExpr[] {
+  if (sig.errorTypes.length === 0) return [];
+  return [
+    jMethodCall(
+      ident("Map"),
+      "of",
+      sig.errorTypes.flatMap(({ status, type }) => [
+        jLit(status),
+        typeRef(type),
+      ]),
+    ),
+  ];
+}
+
 function decodeStmts(sig: OperationSignature, withResponse: boolean): JStmt[] {
   const client = ident("client");
-  const args = [ident("builder"), ident("options")];
+  const args = [ident("builder"), ident("options"), ...errorTypesArg(sig)];
   if (sig.responseCases.length > 0) return multiDecodeStmts(sig, withResponse);
   if (isVoid(sig.returnType)) {
     const call = jMethodCall(
@@ -381,6 +396,7 @@ function decodeStmts(sig: OperationSignature, withResponse: boolean): JStmt[] {
         ident("builder"),
         typeRef(sig.returnType),
         ident("options"),
+        ...errorTypesArg(sig),
       ]),
     ),
   ];
@@ -402,6 +418,7 @@ function multiDecodeStmts(
       jMethodCall(ident("client"), "executeRaw", [
         ident("builder"),
         ident("options"),
+        ...errorTypesArg(sig),
       ]),
     ),
     ...sig.responseCases.map((c) =>

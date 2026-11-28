@@ -5,21 +5,22 @@ import {
   swEnum,
   swEnumCase,
   swInt,
+  swOptional,
   swRef,
 } from "../../ast/index.js";
 
 /**
  * The typed error every impl method throws on non-2xx responses.
  *
- *  - `clientError(statusCode:body:)`     — 4XX
- *  - `serverError(statusCode:body:)`     — 5XX
- *  - `unexpectedStatus(statusCode:body:)`— 1XX/3XX/anything outside 2-5
+ *  - `clientError(statusCode:body:payload:)`      — 4XX
+ *  - `serverError(statusCode:body:payload:)`      — 5XX
+ *  - `unexpectedStatus(statusCode:body:payload:)` — 1XX/3XX/anything outside 2-5
  *  - `decodingFailed(_:)`                — JSONDecoder threw on a 2XX body
  *  - `transport(_:)`                     — URLSession/network-layer failure
  *
- * Consumers `catch` and pattern-match. Bodies are surfaced as raw `Data`
- * so callers can decode error envelopes themselves with the codec they
- * prefer (we don't tie them to a specific server-side error schema).
+ * Consumers `catch` and pattern-match. `body` is the raw `Data`;
+ * `payload` is it decoded as the type the spec declares for that status
+ * (e.g. `Error`), or nil when it declares none.
  */
 export function apiErrorEnum(): SwDecl {
   const errorRef = swRef("Error");
@@ -32,14 +33,17 @@ export function apiErrorEnum(): SwDecl {
       swEnumCase("clientError", undefined, [
         swAssoc(swInt, "statusCode"),
         swAssoc(swData, "body"),
+        swAssoc(swOptional(swRef("Any")), "payload"),
       ]),
       swEnumCase("serverError", undefined, [
         swAssoc(swInt, "statusCode"),
         swAssoc(swData, "body"),
+        swAssoc(swOptional(swRef("Any")), "payload"),
       ]),
       swEnumCase("unexpectedStatus", undefined, [
         swAssoc(swInt, "statusCode"),
         swAssoc(swData, "body"),
+        swAssoc(swOptional(swRef("Any")), "payload"),
       ]),
       swEnumCase("decodingFailed", undefined, [swAssoc(errorRef)]),
       swEnumCase("transport", undefined, [swAssoc(errorRef)]),

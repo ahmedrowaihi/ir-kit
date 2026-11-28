@@ -55,33 +55,78 @@ public final class ApiClient {
   }
 
   public <T> T execute(HttpRequest.Builder request, TypeReference<T> type, RequestOptions options) {
-    return executeWithResponse(request, type, options).body();
+    return execute(request, type, options, Map.of());
+  }
+
+  /**
+   * Like {@link #execute(HttpRequest.Builder, TypeReference, RequestOptions)}; a non-2xx body is
+   * decoded as the type {@code errorTypes} maps its status, range ({@code "4XX"}) or {@code
+   * "default"} to, and exposed as {@link ApiException#payload()}.
+   */
+  public <T> T execute(
+      HttpRequest.Builder request,
+      TypeReference<T> type,
+      RequestOptions options,
+      Map<String, TypeReference<?>> errorTypes) {
+    return executeWithResponse(request, type, options, errorTypes).body();
   }
 
   public <T> ApiResult<T> executeWithResponse(
       HttpRequest.Builder request, TypeReference<T> type, RequestOptions options) {
-    ApiResult<byte[]> raw = executeRaw(request, options);
+    return executeWithResponse(request, type, options, Map.of());
+  }
+
+  public <T> ApiResult<T> executeWithResponse(
+      HttpRequest.Builder request,
+      TypeReference<T> type,
+      RequestOptions options,
+      Map<String, TypeReference<?>> errorTypes) {
+    ApiResult<byte[]> raw = executeRaw(request, options, errorTypes);
     return new ApiResult<>(decode(raw.body(), type), raw.response());
   }
 
   public void executeVoid(HttpRequest.Builder request, RequestOptions options) {
-    executeVoidWithResponse(request, options);
+    executeVoid(request, options, Map.of());
+  }
+
+  public void executeVoid(
+      HttpRequest.Builder request,
+      RequestOptions options,
+      Map<String, TypeReference<?>> errorTypes) {
+    executeVoidWithResponse(request, options, errorTypes);
   }
 
   public ApiResult<Void> executeVoidWithResponse(
       HttpRequest.Builder request, RequestOptions options) {
-    HttpResponse<byte[]> response = send(request, options);
+    return executeVoidWithResponse(request, options, Map.of());
+  }
+
+  public ApiResult<Void> executeVoidWithResponse(
+      HttpRequest.Builder request,
+      RequestOptions options,
+      Map<String, TypeReference<?>> errorTypes) {
+    HttpResponse<byte[]> response = send(request, options, errorTypes);
     return new ApiResult<>(null, response);
   }
 
   public ApiResult<byte[]> executeRaw(HttpRequest.Builder request, RequestOptions options) {
-    HttpResponse<byte[]> response = send(request, options);
+    return executeRaw(request, options, Map.of());
+  }
+
+  public ApiResult<byte[]> executeRaw(
+      HttpRequest.Builder request,
+      RequestOptions options,
+      Map<String, TypeReference<?>> errorTypes) {
+    HttpResponse<byte[]> response = send(request, options, errorTypes);
     byte[] body = response.body();
     if (options.responseTransformer() != null) body = options.responseTransformer().apply(body);
     return new ApiResult<>(body, response);
   }
 
-  private HttpResponse<byte[]> send(HttpRequest.Builder request, RequestOptions options) {
+  private HttpResponse<byte[]> send(
+      HttpRequest.Builder request,
+      RequestOptions options,
+      Map<String, TypeReference<?>> errorTypes) {
     HttpRequest.Builder builder = request;
     for (UnaryOperator<HttpRequest.Builder> interceptor : interceptors.request) {
       builder = interceptor.apply(builder);
@@ -100,10 +145,25 @@ public final class ApiClient {
       throw ApiException.transport(e);
     }
     int status = response.statusCode();
-    if (status < 200 || status >= 300) throw ApiException.forStatus(status, response.body());
+    if (status < 200 || status >= 300) {
+      throw ApiException.forStatus(
+          status, response.body(), errorPayload(errorTypes, status, response.body()));
+    }
     if (options.responseValidator() != null) {
       options.responseValidator().accept(response.body(), response);
     }
     return response;
+  }
+
+  private Object errorPayload(Map<String, TypeReference<?>> errorTypes, int status, byte[] body) {
+    TypeReference<?> type = errorTypes.get(String.valueOf(status));
+    if (type == null) type = errorTypes.get(status / 100 + "XX");
+    if (type == null) type = errorTypes.get("default");
+    if (type == null) return null;
+    try {
+      return mapper.readValue(body, type);
+    } catch (IOException e) {
+      return null;
+    }
   }
 }

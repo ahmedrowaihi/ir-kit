@@ -29,10 +29,11 @@ public final class APIClient {
     as type: T.Type,
     extraInterceptors: [(URLRequest) async throws -> URLRequest] = [],
     responseValidator: ((Data, HTTPURLResponse) async throws -> Void)? = nil,
-    responseTransformer: ((Data) async throws -> Data)? = nil
+    responseTransformer: ((Data) async throws -> Data)? = nil,
+    errorTypes: [(String, any Decodable.Type)] = []
   ) async throws -> T {
     let (data, httpResponse) = try await sendAndDispatch(
-      request, extraInterceptors: extraInterceptors)
+      request, extraInterceptors: extraInterceptors, errorTypes: errorTypes)
     if let validator = responseValidator {
       try await validator(data, httpResponse)
     }
@@ -50,10 +51,11 @@ public final class APIClient {
   public func execute(
     _ request: URLRequest,
     extraInterceptors: [(URLRequest) async throws -> URLRequest] = [],
-    responseValidator: ((Data, HTTPURLResponse) async throws -> Void)? = nil
+    responseValidator: ((Data, HTTPURLResponse) async throws -> Void)? = nil,
+    errorTypes: [(String, any Decodable.Type)] = []
   ) async throws {
     let (data, httpResponse) = try await sendAndDispatch(
-      request, extraInterceptors: extraInterceptors)
+      request, extraInterceptors: extraInterceptors, errorTypes: errorTypes)
     if let validator = responseValidator {
       try await validator(data, httpResponse)
     }
@@ -64,10 +66,11 @@ public final class APIClient {
     as type: T.Type,
     extraInterceptors: [(URLRequest) async throws -> URLRequest] = [],
     responseValidator: ((Data, HTTPURLResponse) async throws -> Void)? = nil,
-    responseTransformer: ((Data) async throws -> Data)? = nil
+    responseTransformer: ((Data) async throws -> Data)? = nil,
+    errorTypes: [(String, any Decodable.Type)] = []
   ) async throws -> (T, HTTPURLResponse) {
     let (data, httpResponse) = try await sendAndDispatch(
-      request, extraInterceptors: extraInterceptors)
+      request, extraInterceptors: extraInterceptors, errorTypes: errorTypes)
     if let validator = responseValidator {
       try await validator(data, httpResponse)
     }
@@ -86,10 +89,11 @@ public final class APIClient {
   public func executeWithResponse(
     _ request: URLRequest,
     extraInterceptors: [(URLRequest) async throws -> URLRequest] = [],
-    responseValidator: ((Data, HTTPURLResponse) async throws -> Void)? = nil
+    responseValidator: ((Data, HTTPURLResponse) async throws -> Void)? = nil,
+    errorTypes: [(String, any Decodable.Type)] = []
   ) async throws -> HTTPURLResponse {
     let (data, httpResponse) = try await sendAndDispatch(
-      request, extraInterceptors: extraInterceptors)
+      request, extraInterceptors: extraInterceptors, errorTypes: errorTypes)
     if let validator = responseValidator {
       try await validator(data, httpResponse)
     }
@@ -100,10 +104,11 @@ public final class APIClient {
     _ request: URLRequest,
     extraInterceptors: [(URLRequest) async throws -> URLRequest] = [],
     responseValidator: ((Data, HTTPURLResponse) async throws -> Void)? = nil,
-    responseTransformer: ((Data) async throws -> Data)? = nil
+    responseTransformer: ((Data) async throws -> Data)? = nil,
+    errorTypes: [(String, any Decodable.Type)] = []
   ) async throws -> (Data, HTTPURLResponse) {
     let (data, httpResponse) = try await sendAndDispatch(
-      request, extraInterceptors: extraInterceptors)
+      request, extraInterceptors: extraInterceptors, errorTypes: errorTypes)
     if let validator = responseValidator {
       try await validator(data, httpResponse)
     }
@@ -116,7 +121,8 @@ public final class APIClient {
 
   private func sendAndDispatch(
     _ request: URLRequest,
-    extraInterceptors: [(URLRequest) async throws -> URLRequest]
+    extraInterceptors: [(URLRequest) async throws -> URLRequest],
+    errorTypes: [(String, any Decodable.Type)]
   ) async throws -> (Data, HTTPURLResponse) {
     var req = request
     for interceptor in interceptors.request {
@@ -133,11 +139,35 @@ public final class APIClient {
     case 200..<300:
       return (data, httpResponse)
     case 400..<500:
-      throw APIError.clientError(statusCode: httpResponse.statusCode, body: data)
+      throw APIError.clientError(
+        statusCode: httpResponse.statusCode, body: data,
+        payload: errorPayload(errorTypes, httpResponse.statusCode, data)
+      )
     case 500..<600:
-      throw APIError.serverError(statusCode: httpResponse.statusCode, body: data)
+      throw APIError.serverError(
+        statusCode: httpResponse.statusCode, body: data,
+        payload: errorPayload(errorTypes, httpResponse.statusCode, data)
+      )
     default:
-      throw APIError.unexpectedStatus(statusCode: httpResponse.statusCode, body: data)
+      throw APIError.unexpectedStatus(
+        statusCode: httpResponse.statusCode, body: data,
+        payload: errorPayload(errorTypes, httpResponse.statusCode, data)
+      )
     }
+  }
+
+  private func errorPayload(
+    _ errorTypes: [(String, any Decodable.Type)],
+    _ statusCode: Int,
+    _ data: Data
+  ) -> Any? {
+    for key in ["\(statusCode)", "\(statusCode / 100)XX", "default"] {
+      for entry in errorTypes {
+        if entry.0 == key {
+          return try? decoder.decode(entry.1, from: data)
+        }
+      }
+    }
+    return nil
   }
 }

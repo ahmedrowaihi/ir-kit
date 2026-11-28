@@ -2,6 +2,7 @@ package com.example.petstore.api
 
 import com.example.petstore.models.CreateShapeBody
 import com.example.petstore.models.CreateShapeResponse
+import com.example.petstore.models.Error
 import com.example.petstore.models.Order
 import com.example.petstore.models.SubmitMeasurementBody
 import kotlinx.serialization.builtins.MapSerializer
@@ -38,6 +39,7 @@ public class OkHttpStoreApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
+            errorTypes = mapOf(Pair("default", Error.serializer())),
         )
     }
 
@@ -65,6 +67,7 @@ public class OkHttpStoreApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
+            errorTypes = mapOf(Pair("default", Error.serializer())),
         )
     }
 
@@ -92,6 +95,7 @@ public class OkHttpStoreApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
+            errorTypes = mapOf(Pair("default", Error.serializer())),
         )
     }
 
@@ -119,6 +123,7 @@ public class OkHttpStoreApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
+            errorTypes = mapOf(Pair("default", Error.serializer())),
         )
     }
 
@@ -145,6 +150,7 @@ public class OkHttpStoreApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
+            errorTypes = mapOf(Pair("default", Error.serializer())),
         )
     }
 
@@ -171,6 +177,7 @@ public class OkHttpStoreApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
+            errorTypes = mapOf(Pair("default", Error.serializer())),
         )
     }
 
@@ -195,6 +202,7 @@ public class OkHttpStoreApi(
             timeout = options.timeout,
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
+            errorTypes = mapOf(Pair("default", Error.serializer())),
         )
     }
 
@@ -219,6 +227,7 @@ public class OkHttpStoreApi(
             timeout = options.timeout,
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
+            errorTypes = mapOf(Pair("default", Error.serializer())),
         )
     }
 

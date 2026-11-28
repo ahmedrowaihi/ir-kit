@@ -1,6 +1,7 @@
 package com.example.petstore.api
 
 import com.example.petstore.models.ApiResponse
+import com.example.petstore.models.Error
 import com.example.petstore.models.FindPetsByStatusParamStatus
 import com.example.petstore.models.Pet
 import com.example.petstore.models.SubmitTagsBody
@@ -43,6 +44,7 @@ public class OkHttpPetApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
+            errorTypes = mapOf(Pair("default", Error.serializer())),
         )
     }
 
@@ -74,6 +76,7 @@ public class OkHttpPetApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
+            errorTypes = mapOf(Pair("default", Error.serializer())),
         )
     }
 
@@ -105,6 +108,7 @@ public class OkHttpPetApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
+            errorTypes = mapOf(Pair("default", Error.serializer())),
         )
     }
 
@@ -136,6 +140,7 @@ public class OkHttpPetApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
+            errorTypes = mapOf(Pair("default", Error.serializer())),
         )
     }
 
@@ -167,6 +172,7 @@ public class OkHttpPetApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
+            errorTypes = mapOf(Pair("default", Error.serializer())),
         )
     }
 
@@ -198,6 +204,7 @@ public class OkHttpPetApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
+            errorTypes = mapOf(Pair("default", Error.serializer())),
         )
     }
 
@@ -229,6 +236,7 @@ public class OkHttpPetApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
+            errorTypes = mapOf(Pair("default", Error.serializer())),
         )
     }
 
@@ -260,6 +268,7 @@ public class OkHttpPetApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
+            errorTypes = mapOf(Pair("default", Error.serializer())),
         )
     }
 
@@ -290,6 +299,7 @@ public class OkHttpPetApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
+            errorTypes = mapOf(Pair("default", Error.serializer())),
         )
     }
 
@@ -320,6 +330,7 @@ public class OkHttpPetApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
+            errorTypes = mapOf(Pair("default", Error.serializer())),
         )
     }
 
@@ -354,6 +365,7 @@ public class OkHttpPetApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
+            errorTypes = mapOf(Pair("default", Error.serializer())),
         )
     }
 
@@ -388,6 +400,7 @@ public class OkHttpPetApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
+            errorTypes = mapOf(Pair("default", Error.serializer())),
         )
     }
 
@@ -420,6 +433,7 @@ public class OkHttpPetApi(
             timeout = options.timeout,
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
+            errorTypes = mapOf(Pair("default", Error.serializer())),
         )
     }
 
@@ -452,6 +466,7 @@ public class OkHttpPetApi(
             timeout = options.timeout,
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
+            errorTypes = mapOf(Pair("default", Error.serializer())),
         )
     }
 
@@ -487,6 +502,7 @@ public class OkHttpPetApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
+            errorTypes = mapOf(Pair("default", Error.serializer())),
         )
     }
 
@@ -522,6 +538,7 @@ public class OkHttpPetApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
+            errorTypes = mapOf(Pair("default", Error.serializer())),
         )
     }
 

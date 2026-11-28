@@ -1,5 +1,6 @@
 package com.example.petstore.api;
 
+import com.example.petstore.model.Error;
 import com.example.petstore.model.UpdateProfileBody;
 import com.example.petstore.model.UpdateProfileResponse;
 import com.example.petstore.model.User;
@@ -11,6 +12,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import java.net.http.HttpRequest;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class HttpUserApi implements UserApi {
   private final ApiClient client;
@@ -31,7 +33,11 @@ public class HttpUserApi implements UserApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.execute(builder, new TypeReference<User>() {}, options);
+    return client.execute(
+        builder,
+        new TypeReference<User>() {},
+        options,
+        Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -46,7 +52,11 @@ public class HttpUserApi implements UserApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.executeWithResponse(builder, new TypeReference<User>() {}, options);
+    return client.executeWithResponse(
+        builder,
+        new TypeReference<User>() {},
+        options,
+        Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -61,7 +71,11 @@ public class HttpUserApi implements UserApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.execute(builder, new TypeReference<User>() {}, options);
+    return client.execute(
+        builder,
+        new TypeReference<User>() {},
+        options,
+        Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -77,7 +91,11 @@ public class HttpUserApi implements UserApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.executeWithResponse(builder, new TypeReference<User>() {}, options);
+    return client.executeWithResponse(
+        builder,
+        new TypeReference<User>() {},
+        options,
+        Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -94,7 +112,11 @@ public class HttpUserApi implements UserApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.execute(builder, new TypeReference<String>() {}, options);
+    return client.execute(
+        builder,
+        new TypeReference<String>() {},
+        options,
+        Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -112,7 +134,11 @@ public class HttpUserApi implements UserApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.executeWithResponse(builder, new TypeReference<String>() {}, options);
+    return client.executeWithResponse(
+        builder,
+        new TypeReference<String>() {},
+        options,
+        Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -126,7 +152,7 @@ public class HttpUserApi implements UserApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    client.executeVoid(builder, options);
+    client.executeVoid(builder, options, Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -140,7 +166,8 @@ public class HttpUserApi implements UserApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.executeVoidWithResponse(builder, options);
+    return client.executeVoidWithResponse(
+        builder, options, Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -154,7 +181,11 @@ public class HttpUserApi implements UserApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.execute(builder, new TypeReference<User>() {}, options);
+    return client.execute(
+        builder,
+        new TypeReference<User>() {},
+        options,
+        Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -168,7 +199,11 @@ public class HttpUserApi implements UserApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.executeWithResponse(builder, new TypeReference<User>() {}, options);
+    return client.executeWithResponse(
+        builder,
+        new TypeReference<User>() {},
+        options,
+        Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -183,7 +218,7 @@ public class HttpUserApi implements UserApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    client.executeVoid(builder, options);
+    client.executeVoid(builder, options, Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -199,7 +234,8 @@ public class HttpUserApi implements UserApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.executeVoidWithResponse(builder, options);
+    return client.executeVoidWithResponse(
+        builder, options, Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -213,7 +249,7 @@ public class HttpUserApi implements UserApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    client.executeVoid(builder, options);
+    client.executeVoid(builder, options, Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -227,7 +263,8 @@ public class HttpUserApi implements UserApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.executeVoidWithResponse(builder, options);
+    return client.executeVoidWithResponse(
+        builder, options, Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override

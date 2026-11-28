@@ -2,6 +2,7 @@ package com.example.petstore.api;
 
 import com.example.petstore.model.CreateShapeBody;
 import com.example.petstore.model.CreateShapeResponse;
+import com.example.petstore.model.Error;
 import com.example.petstore.model.Order;
 import com.example.petstore.model.SubmitMeasurementBody;
 import com.example.petstore.runtime.ApiClient;
@@ -37,7 +38,11 @@ public class HttpStoreApi implements StoreApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.execute(builder, new TypeReference<Map<String, Integer>>() {}, options);
+    return client.execute(
+        builder,
+        new TypeReference<Map<String, Integer>>() {},
+        options,
+        Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -58,7 +63,10 @@ public class HttpStoreApi implements StoreApi {
       builder.header(header.getKey(), header.getValue());
     }
     return client.executeWithResponse(
-        builder, new TypeReference<Map<String, Integer>>() {}, options);
+        builder,
+        new TypeReference<Map<String, Integer>>() {},
+        options,
+        Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -73,7 +81,11 @@ public class HttpStoreApi implements StoreApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.execute(builder, new TypeReference<Order>() {}, options);
+    return client.execute(
+        builder,
+        new TypeReference<Order>() {},
+        options,
+        Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -88,7 +100,11 @@ public class HttpStoreApi implements StoreApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.executeWithResponse(builder, new TypeReference<Order>() {}, options);
+    return client.executeWithResponse(
+        builder,
+        new TypeReference<Order>() {},
+        options,
+        Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -102,7 +118,11 @@ public class HttpStoreApi implements StoreApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.execute(builder, new TypeReference<Order>() {}, options);
+    return client.execute(
+        builder,
+        new TypeReference<Order>() {},
+        options,
+        Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -116,7 +136,11 @@ public class HttpStoreApi implements StoreApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.executeWithResponse(builder, new TypeReference<Order>() {}, options);
+    return client.executeWithResponse(
+        builder,
+        new TypeReference<Order>() {},
+        options,
+        Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -130,7 +154,7 @@ public class HttpStoreApi implements StoreApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    client.executeVoid(builder, options);
+    client.executeVoid(builder, options, Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override
@@ -144,7 +168,8 @@ public class HttpStoreApi implements StoreApi {
     for (var header : options.headers().entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    return client.executeVoidWithResponse(builder, options);
+    return client.executeVoidWithResponse(
+        builder, options, Map.of("default", new TypeReference<Error>() {}));
   }
 
   @Override

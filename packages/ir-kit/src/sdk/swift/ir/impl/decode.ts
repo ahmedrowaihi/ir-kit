@@ -5,6 +5,7 @@ import {
   type SwStmt,
   type SwType,
   swArg,
+  swArrayLit,
   swCall,
   swCase,
   swDoCatch,
@@ -15,6 +16,7 @@ import {
   swLet,
   swMember,
   swReturn,
+  swStr,
   swSwitch,
   swThrow,
   swTry,
@@ -46,13 +48,30 @@ export function buildSendAndDecodeStmts(
   if (sig.responseCases.length > 0) {
     return buildMultiResponseStmts(sig);
   }
-  return buildSingleResponseStmts(sig.returnType);
+  return buildSingleResponseStmts(sig);
+}
+
+/** `errorTypes: [("404", Error.self), …]`, when any. */
+function errorTypesArg(sig: OperationSignature): SwCallArg[] {
+  if (sig.errorTypes.length === 0) return [];
+  return [
+    swArg(
+      swArrayLit(
+        sig.errorTypes.map(({ status, type }) =>
+          swTuple([swStr(status), swTypeRef(type)]),
+        ),
+      ),
+      "errorTypes",
+    ),
+  ];
 }
 
 // MARK: single-2xx
 
-function buildSingleResponseStmts(returnType: SwType): ReadonlyArray<SwStmt> {
-  const dispatch = classifyReturn(returnType);
+function buildSingleResponseStmts(
+  sig: OperationSignature,
+): ReadonlyArray<SwStmt> {
+  const dispatch = classifyReturn(sig.returnType);
   const execute = swMember(swIdent("client"), dispatch.method);
   const args: SwCallArg[] = [swArg(swIdent("request"))];
   if (dispatch.decodableType) {
@@ -76,6 +95,7 @@ function buildSingleResponseStmts(returnType: SwType): ReadonlyArray<SwStmt> {
       ),
     );
   }
+  args.push(...errorTypesArg(sig));
   const call = swTryAwait(swCall(execute, args));
   return dispatch.discardResult ? [swExprStmt(call)] : [swReturn(call)];
 }
@@ -138,6 +158,7 @@ function buildMultiResponseStmts(
       swMember(swIdent("options"), "responseTransformer"),
       "responseTransformer",
     ),
+    ...errorTypesArg(sig),
   ];
   return [
     swLet(
