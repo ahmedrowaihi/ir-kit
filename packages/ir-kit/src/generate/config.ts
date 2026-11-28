@@ -37,6 +37,8 @@ export interface JavaTarget extends TargetBase, NativeOptions {
 export interface SwiftTarget extends TargetBase, NativeOptions {
   /** Write a `Package.swift`. */
   swiftPackage?: boolean;
+  /** Package and library name in `Package.swift`. Default: the output dir, Pascal-cased. */
+  swiftPackageName?: string;
 }
 
 export interface TypescriptTarget extends TargetBase {

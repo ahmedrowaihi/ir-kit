@@ -406,9 +406,9 @@ function executeFn(decodable: boolean, withResponse: boolean): SwFun {
  *     }
  *     switch httpResponse.statusCode {
  *     case 200..<300: return data
- *     case 400..<500: throw APIError.clientError(statusCode: httpResponse.statusCode, body: data)
- *     case 500..<600: throw APIError.serverError(statusCode: httpResponse.statusCode, body: data)
- *     default: throw APIError.unexpectedStatus(statusCode: httpResponse.statusCode, body: data)
+ *     case 400..<500: throw APIError.clientError(statusCode: httpResponse.statusCode, body: data, payload: errorPayload(errorTypes, httpResponse.statusCode, data))
+ *     case 500..<600: throw APIError.serverError(statusCode: httpResponse.statusCode, body: data, payload: errorPayload(errorTypes, httpResponse.statusCode, data))
+ *     default: throw APIError.unexpectedStatus(statusCode: httpResponse.statusCode, body: data, payload: errorPayload(errorTypes, httpResponse.statusCode, data))
  *     }
  * }
  * ```

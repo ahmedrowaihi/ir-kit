@@ -178,6 +178,7 @@ function buildMultiResponseStmts(
               "statusCode",
             ),
             swArg(swIdent("data"), "body"),
+            swArg(swIdent("nil"), "payload"),
           ]),
         ),
       ],

@@ -104,12 +104,7 @@ function buildInterfaceMethod(
   if (sig.returnType) results.push(goFuncResult(sig.returnType));
   if (withResponse) results.push(goFuncResult(goPtr(goRef("http.Response"))));
   results.push(goFuncResult(goError));
-  return goMethodSig(
-    name,
-    sig.params.slice(),
-    results,
-    sig.doc,
-  );
+  return goMethodSig(name, sig.params.slice(), results, sig.doc);
 }
 
 function hasSecurity(sig: OperationSignature): boolean {

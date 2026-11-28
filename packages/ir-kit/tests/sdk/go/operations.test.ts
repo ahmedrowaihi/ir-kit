@@ -91,7 +91,10 @@ describe("operationsToDecls", () => {
     const { decls } = operationsToDecls(m.paths);
     const iface = decls.find((d) => d.kind === "interface")!;
     const out = printDecl(iface);
-    assert.match(out, /GetUser\(ctx +context\.Context.+options +\.\.\.RequestOptions\)/);
+    assert.match(
+      out,
+      /GetUser\(ctx +context\.Context.+options +\.\.\.RequestOptions\)/,
+    );
   });
 
   it("path templating: addPathSegment-equivalent via path.Join", () => {
