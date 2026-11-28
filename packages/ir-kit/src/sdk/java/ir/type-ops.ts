@@ -48,7 +48,7 @@ export const javaOps: SchemaToTypeOps<JType, JEmitted> = {
     jRecord({
       name,
       components: properties.map(
-        ({ jsonKey, schema: propSchema, propPathSegment }) => {
+        ({ jsonKey, required, schema: propSchema, propPathSegment }) => {
           const naming = propertyName(jsonKey);
           const type = dispatch(propSchema as Schema, {
             emit: ctx.emit,
@@ -56,15 +56,24 @@ export const javaOps: SchemaToTypeOps<JType, JEmitted> = {
             ownerName: name,
             propPath: [propPathSegment],
           });
-          const param = jParam(naming.javaName, type);
-          return naming.renamed
-            ? java.factory.createMethodParameter(
-                naming.javaName,
-                type,
-                undefined,
-                [jAnnotation("JsonProperty", [jLit(jsonKey)])],
-              )
-            : param;
+          if (!naming.renamed && !required) {
+            return jParam(naming.javaName, type);
+          }
+          // Jackson fails on a missing `required` creator property.
+          const args = !required
+            ? [jLit(jsonKey)]
+            : naming.renamed
+              ? [
+                  jIdent(`value = ${JSON.stringify(jsonKey)}`),
+                  jIdent("required = true"),
+                ]
+              : [jIdent("required = true")];
+          return java.factory.createMethodParameter(
+            naming.javaName,
+            type,
+            undefined,
+            [jAnnotation("JsonProperty", args)],
+          );
         },
       ),
     }),

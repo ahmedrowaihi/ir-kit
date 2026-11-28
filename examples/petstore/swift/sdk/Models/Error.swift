@@ -1,6 +1,6 @@
 import Foundation
 
-public struct Error2: Codable {
+public struct Error: Codable {
   public let code: Int32
   public let message: String
 

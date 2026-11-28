@@ -87,7 +87,6 @@ const RESERVED_TYPE_NAMES: ReadonlySet<string> = new Set([
   "Double",
   "Encodable",
   "Encoder",
-  "Error",
   "Float",
   "HTTPURLResponse",
   "Int",

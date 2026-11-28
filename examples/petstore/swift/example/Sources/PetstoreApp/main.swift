@@ -55,7 +55,7 @@ func readWithErrorHandling(id: Int64) async {
     do {
         _ = try await API.pets.getPetById(petId: id)
     } catch APIError.clientError(let status, _, let payload) where status == 404 {
-        print("not found:", (payload as? Error2)?.message ?? "")
+        print("not found:", (payload as? PetstoreSDK.Error)?.message ?? "")
     } catch APIError.clientError(let status, _, _) {
         print("client \(status)")
     } catch APIError.transport(let underlying) {

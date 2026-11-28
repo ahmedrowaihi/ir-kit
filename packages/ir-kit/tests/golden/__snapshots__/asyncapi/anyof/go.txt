@@ -41,7 +41,8 @@ func (u *TestMessagesMessage) UnmarshalJSON(data []byte) error {
 type oneOfVariant struct {
 func marshalOneOf(branches ...any) ([]byte, error) {
 func unmarshalOneOf(data []byte, discriminator string, variants []oneOfVariant) error {
-func decodeOneOfBranch(data []byte, target any, strict bool) error {
+func hasRequiredFields(probe map[string]json.RawMessage, target any) bool {
+func decodeOneOfBranch(data []byte, target any) error {
 # query_style.go
 type QueryStyle int
 const (

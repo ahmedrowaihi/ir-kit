@@ -110,7 +110,7 @@ export const ktLambda = (
     body,
     params.map((name) => ({ name })),
   );
-type BinOp = "==" | "!=" | "<" | "<=" | ">" | ">=" | "&&" | "||" | "+";
+type BinOp = "==" | "!=" | "<" | "<=" | ">" | ">=" | "&&" | "||" | "+" | "to";
 export const ktBinOp = (op: BinOp, left: KtExpr, right: KtExpr): KtExpr =>
   f.createBinaryExpression(left, op, right);
 export const ktNe = (l: KtExpr, r: KtExpr): KtExpr => ktBinOp("!=", l, r);

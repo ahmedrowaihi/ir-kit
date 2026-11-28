@@ -50,7 +50,7 @@ export function finalizeOneOfs(emitted: ReadonlyArray<JEmitted>): JEmitted[] {
         name,
         methods: [],
         permits: oneOf.variants.map((v) => className(v.type)!),
-        annotations: typeInfo({ ...oneOf, discriminator: oneOf.discriminator }),
+        annotations: typeInfo(oneOf.discriminator, oneOf),
       }),
       oneOf: {
         ...oneOf,
@@ -74,7 +74,7 @@ export function finalizeOneOfs(emitted: ReadonlyArray<JEmitted>): JEmitted[] {
   });
 }
 
-function typeInfo(oneOf: JOneOf & { discriminator: string }) {
+function typeInfo(discriminator: string, oneOf: JOneOf) {
   const subtypes = oneOf.variants.map((v) => {
     const cls = `${className(v.type)}.class`;
     return v.tag === undefined
@@ -84,7 +84,7 @@ function typeInfo(oneOf: JOneOf & { discriminator: string }) {
   const info = [
     "use = JsonTypeInfo.Id.NAME",
     "include = JsonTypeInfo.As.EXISTING_PROPERTY",
-    `property = ${JSON.stringify(oneOf.discriminator)}`,
+    `property = ${JSON.stringify(discriminator)}`,
     "visible = true",
   ];
   // Laid out the way google-java-format wraps a top-level annotation.

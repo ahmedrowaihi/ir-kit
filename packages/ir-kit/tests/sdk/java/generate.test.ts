@@ -20,7 +20,7 @@ function build(fragment: Parameters<typeof ir>[0]) {
 }
 
 describe("schemas", () => {
-  it("emits a record with Jackson renames and boxed optionals", () => {
+  it("emits a record with Jackson renames, required markers and boxed optionals", () => {
     const files = build({
       components: {
         schemas: {
@@ -43,7 +43,10 @@ describe("schemas", () => {
         "import com.fasterxml.jackson.annotation.JsonProperty;",
         "import java.time.OffsetDateTime;",
         "",
-        'public record Pet(Long id, @JsonProperty("pet_name") String petName, OffsetDateTime born) {}',
+        "public record Pet(",
+        "    @JsonProperty(required = true) Long id,",
+        '    @JsonProperty("pet_name") String petName,',
+        "    OffsetDateTime born) {}",
         "",
       ].join("\n"),
     );

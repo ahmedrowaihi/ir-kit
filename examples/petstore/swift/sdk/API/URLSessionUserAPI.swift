@@ -31,7 +31,7 @@ public final class URLSessionUserAPI: UserAPI {
     return try await client.execute(
       request, as: User.self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer, errorTypes: [("default", Error2.self)]
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -56,7 +56,7 @@ public final class URLSessionUserAPI: UserAPI {
     return try await client.executeWithResponse(
       request, as: User.self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer, errorTypes: [("default", Error2.self)]
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -81,7 +81,7 @@ public final class URLSessionUserAPI: UserAPI {
     return try await client.execute(
       request, as: User.self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer, errorTypes: [("default", Error2.self)]
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -106,7 +106,7 @@ public final class URLSessionUserAPI: UserAPI {
     return try await client.executeWithResponse(
       request, as: User.self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer, errorTypes: [("default", Error2.self)]
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -142,7 +142,7 @@ public final class URLSessionUserAPI: UserAPI {
     return try await client.execute(
       request, as: String.self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer, errorTypes: [("default", Error2.self)]
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -178,7 +178,7 @@ public final class URLSessionUserAPI: UserAPI {
     return try await client.executeWithResponse(
       request, as: String.self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer, errorTypes: [("default", Error2.self)]
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -197,7 +197,7 @@ public final class URLSessionUserAPI: UserAPI {
     }
     try await client.execute(
       request, extraInterceptors: options.requestInterceptors,
-      responseValidator: options.responseValidator, errorTypes: [("default", Error2.self)]
+      responseValidator: options.responseValidator, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -218,7 +218,7 @@ public final class URLSessionUserAPI: UserAPI {
     }
     return try await client.executeWithResponse(
       request, extraInterceptors: options.requestInterceptors,
-      responseValidator: options.responseValidator, errorTypes: [("default", Error2.self)]
+      responseValidator: options.responseValidator, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -241,7 +241,7 @@ public final class URLSessionUserAPI: UserAPI {
     return try await client.execute(
       request, as: User.self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer, errorTypes: [("default", Error2.self)]
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -264,7 +264,7 @@ public final class URLSessionUserAPI: UserAPI {
     return try await client.executeWithResponse(
       request, as: User.self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer, errorTypes: [("default", Error2.self)]
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -289,7 +289,7 @@ public final class URLSessionUserAPI: UserAPI {
     }
     try await client.execute(
       request, extraInterceptors: options.requestInterceptors,
-      responseValidator: options.responseValidator, errorTypes: [("default", Error2.self)]
+      responseValidator: options.responseValidator, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -314,7 +314,7 @@ public final class URLSessionUserAPI: UserAPI {
     }
     return try await client.executeWithResponse(
       request, extraInterceptors: options.requestInterceptors,
-      responseValidator: options.responseValidator, errorTypes: [("default", Error2.self)]
+      responseValidator: options.responseValidator, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -336,7 +336,7 @@ public final class URLSessionUserAPI: UserAPI {
     }
     try await client.execute(
       request, extraInterceptors: options.requestInterceptors,
-      responseValidator: options.responseValidator, errorTypes: [("default", Error2.self)]
+      responseValidator: options.responseValidator, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -358,7 +358,7 @@ public final class URLSessionUserAPI: UserAPI {
     }
     return try await client.executeWithResponse(
       request, extraInterceptors: options.requestInterceptors,
-      responseValidator: options.responseValidator, errorTypes: [("default", Error2.self)]
+      responseValidator: options.responseValidator, errorTypes: [("default", Error.self)]
     )
   }
 

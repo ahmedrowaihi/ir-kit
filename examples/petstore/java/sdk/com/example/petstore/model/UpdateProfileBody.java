@@ -1,3 +1,5 @@
 package com.example.petstore.model;
 
-public record UpdateProfileBody(String name, String nickname) {}
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+public record UpdateProfileBody(@JsonProperty(required = true) String name, String nickname) {}

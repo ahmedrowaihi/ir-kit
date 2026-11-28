@@ -44,7 +44,7 @@ public class OkHttpPetApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
-            errorTypes = mapOf(Pair("default", Error.serializer())),
+            errorTypes = mapOf("default" to Error.serializer()),
         )
     }
 
@@ -76,7 +76,7 @@ public class OkHttpPetApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
-            errorTypes = mapOf(Pair("default", Error.serializer())),
+            errorTypes = mapOf("default" to Error.serializer()),
         )
     }
 
@@ -108,7 +108,7 @@ public class OkHttpPetApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
-            errorTypes = mapOf(Pair("default", Error.serializer())),
+            errorTypes = mapOf("default" to Error.serializer()),
         )
     }
 
@@ -140,7 +140,7 @@ public class OkHttpPetApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
-            errorTypes = mapOf(Pair("default", Error.serializer())),
+            errorTypes = mapOf("default" to Error.serializer()),
         )
     }
 
@@ -172,7 +172,7 @@ public class OkHttpPetApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
-            errorTypes = mapOf(Pair("default", Error.serializer())),
+            errorTypes = mapOf("default" to Error.serializer()),
         )
     }
 
@@ -204,7 +204,7 @@ public class OkHttpPetApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
-            errorTypes = mapOf(Pair("default", Error.serializer())),
+            errorTypes = mapOf("default" to Error.serializer()),
         )
     }
 
@@ -236,7 +236,7 @@ public class OkHttpPetApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
-            errorTypes = mapOf(Pair("default", Error.serializer())),
+            errorTypes = mapOf("default" to Error.serializer()),
         )
     }
 
@@ -268,7 +268,7 @@ public class OkHttpPetApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
-            errorTypes = mapOf(Pair("default", Error.serializer())),
+            errorTypes = mapOf("default" to Error.serializer()),
         )
     }
 
@@ -299,7 +299,7 @@ public class OkHttpPetApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
-            errorTypes = mapOf(Pair("default", Error.serializer())),
+            errorTypes = mapOf("default" to Error.serializer()),
         )
     }
 
@@ -330,7 +330,7 @@ public class OkHttpPetApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
-            errorTypes = mapOf(Pair("default", Error.serializer())),
+            errorTypes = mapOf("default" to Error.serializer()),
         )
     }
 
@@ -365,7 +365,7 @@ public class OkHttpPetApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
-            errorTypes = mapOf(Pair("default", Error.serializer())),
+            errorTypes = mapOf("default" to Error.serializer()),
         )
     }
 
@@ -400,7 +400,7 @@ public class OkHttpPetApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
-            errorTypes = mapOf(Pair("default", Error.serializer())),
+            errorTypes = mapOf("default" to Error.serializer()),
         )
     }
 
@@ -433,7 +433,7 @@ public class OkHttpPetApi(
             timeout = options.timeout,
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
-            errorTypes = mapOf(Pair("default", Error.serializer())),
+            errorTypes = mapOf("default" to Error.serializer()),
         )
     }
 
@@ -466,7 +466,7 @@ public class OkHttpPetApi(
             timeout = options.timeout,
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
-            errorTypes = mapOf(Pair("default", Error.serializer())),
+            errorTypes = mapOf("default" to Error.serializer()),
         )
     }
 
@@ -502,7 +502,7 @@ public class OkHttpPetApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
-            errorTypes = mapOf(Pair("default", Error.serializer())),
+            errorTypes = mapOf("default" to Error.serializer()),
         )
     }
 
@@ -538,7 +538,7 @@ public class OkHttpPetApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
-            errorTypes = mapOf(Pair("default", Error.serializer())),
+            errorTypes = mapOf("default" to Error.serializer()),
         )
     }
 

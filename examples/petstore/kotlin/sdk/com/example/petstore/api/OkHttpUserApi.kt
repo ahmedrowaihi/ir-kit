@@ -37,7 +37,7 @@ public class OkHttpUserApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
-            errorTypes = mapOf(Pair("default", Error.serializer())),
+            errorTypes = mapOf("default" to Error.serializer()),
         )
     }
 
@@ -64,7 +64,7 @@ public class OkHttpUserApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
-            errorTypes = mapOf(Pair("default", Error.serializer())),
+            errorTypes = mapOf("default" to Error.serializer()),
         )
     }
 
@@ -92,7 +92,7 @@ public class OkHttpUserApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
-            errorTypes = mapOf(Pair("default", Error.serializer())),
+            errorTypes = mapOf("default" to Error.serializer()),
         )
     }
 
@@ -120,7 +120,7 @@ public class OkHttpUserApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
-            errorTypes = mapOf(Pair("default", Error.serializer())),
+            errorTypes = mapOf("default" to Error.serializer()),
         )
     }
 
@@ -149,7 +149,7 @@ public class OkHttpUserApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
-            errorTypes = mapOf(Pair("default", Error.serializer())),
+            errorTypes = mapOf("default" to Error.serializer()),
         )
     }
 
@@ -178,7 +178,7 @@ public class OkHttpUserApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
-            errorTypes = mapOf(Pair("default", Error.serializer())),
+            errorTypes = mapOf("default" to Error.serializer()),
         )
     }
 
@@ -199,7 +199,7 @@ public class OkHttpUserApi(
             timeout = options.timeout,
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
-            errorTypes = mapOf(Pair("default", Error.serializer())),
+            errorTypes = mapOf("default" to Error.serializer()),
         )
     }
 
@@ -220,7 +220,7 @@ public class OkHttpUserApi(
             timeout = options.timeout,
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
-            errorTypes = mapOf(Pair("default", Error.serializer())),
+            errorTypes = mapOf("default" to Error.serializer()),
         )
     }
 
@@ -246,7 +246,7 @@ public class OkHttpUserApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
-            errorTypes = mapOf(Pair("default", Error.serializer())),
+            errorTypes = mapOf("default" to Error.serializer()),
         )
     }
 
@@ -272,7 +272,7 @@ public class OkHttpUserApi(
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
             responseTransformer = options.responseTransformer,
-            errorTypes = mapOf(Pair("default", Error.serializer())),
+            errorTypes = mapOf("default" to Error.serializer()),
         )
     }
 
@@ -299,7 +299,7 @@ public class OkHttpUserApi(
             timeout = options.timeout,
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
-            errorTypes = mapOf(Pair("default", Error.serializer())),
+            errorTypes = mapOf("default" to Error.serializer()),
         )
     }
 
@@ -326,7 +326,7 @@ public class OkHttpUserApi(
             timeout = options.timeout,
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
-            errorTypes = mapOf(Pair("default", Error.serializer())),
+            errorTypes = mapOf("default" to Error.serializer()),
         )
     }
 
@@ -350,7 +350,7 @@ public class OkHttpUserApi(
             timeout = options.timeout,
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
-            errorTypes = mapOf(Pair("default", Error.serializer())),
+            errorTypes = mapOf("default" to Error.serializer()),
         )
     }
 
@@ -374,7 +374,7 @@ public class OkHttpUserApi(
             timeout = options.timeout,
             extraInterceptors = options.requestInterceptors,
             responseValidator = options.responseValidator,
-            errorTypes = mapOf(Pair("default", Error.serializer())),
+            errorTypes = mapOf("default" to Error.serializer()),
         )
     }
 

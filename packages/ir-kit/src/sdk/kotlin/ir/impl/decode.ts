@@ -5,6 +5,7 @@ import {
   type KtStmt,
   type KtType,
   ktArg,
+  ktBinOp,
   ktCall,
   ktExprStmt,
   ktIdent,
@@ -44,19 +45,14 @@ export function buildSendAndDecodeStmts(
   return buildSingleResponseStmts(sig, aliases);
 }
 
-/** `errorTypes = mapOf(Pair("404", Error.serializer()), …)`, when any. */
+/** `errorTypes = mapOf("404" to Error.serializer(), …)`, when any. */
 function errorTypesArg(
   sig: OperationSignature,
   aliases: SerializerAliases,
 ): KtCallArg[] {
   if (sig.errorTypes.length === 0) return [];
   const pairs = sig.errorTypes.map(({ status, type }) =>
-    ktArg(
-      ktCall(ktIdent("Pair"), [
-        ktArg(ktStr(status)),
-        ktArg(serializerFor(type, aliases)),
-      ]),
-    ),
+    ktArg(ktBinOp("to", ktStr(status), serializerFor(type, aliases))),
   );
   return [ktArg(ktCall(ktIdent("mapOf"), pairs), "errorTypes")];
 }

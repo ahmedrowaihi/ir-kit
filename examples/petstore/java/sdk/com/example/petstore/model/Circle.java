@@ -1,3 +1,7 @@
 package com.example.petstore.model;
 
-public record Circle(CircleKind kind, Double radius) implements CreateShapeBody {}
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+public record Circle(
+    @JsonProperty(required = true) CircleKind kind, @JsonProperty(required = true) Double radius)
+    implements CreateShapeBody {}

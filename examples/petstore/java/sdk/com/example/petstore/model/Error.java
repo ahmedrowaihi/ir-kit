@@ -1,3 +1,6 @@
 package com.example.petstore.model;
 
-public record Error(Integer code, String message) {}
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+public record Error(
+    @JsonProperty(required = true) Integer code, @JsonProperty(required = true) String message) {}

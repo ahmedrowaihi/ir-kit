@@ -3,7 +3,7 @@
 #endif
 public final class APIClient {
 # API/APIError.swift
-public enum APIError: Error {
+public enum APIError: Swift.Error {
 # API/APIInterceptors.swift
 #if canImport(FoundationNetworking)
 #endif

@@ -1,11 +1,12 @@
 package com.example.petstore.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
 
 public record Pet(
     Long id,
-    String name,
+    @JsonProperty(required = true) String name,
     Category category,
-    List<String> photoUrls,
+    @JsonProperty(required = true) List<String> photoUrls,
     List<Tag> tags,
     PetStatus status) {}

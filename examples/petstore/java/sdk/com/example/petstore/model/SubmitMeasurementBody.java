@@ -1,3 +1,5 @@
 package com.example.petstore.model;
 
-public record SubmitMeasurementBody(Double value) {}
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+public record SubmitMeasurementBody(@JsonProperty(required = true) Double value) {}

@@ -1,3 +1,9 @@
 package com.example.petstore.model;
 
-public record Rect(RectKind kind, Double width, Double height) implements CreateShapeBody {}
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+public record Rect(
+    @JsonProperty(required = true) RectKind kind,
+    @JsonProperty(required = true) Double width,
+    @JsonProperty(required = true) Double height)
+    implements CreateShapeBody {}

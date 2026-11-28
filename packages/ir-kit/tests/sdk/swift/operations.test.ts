@@ -462,7 +462,7 @@ describe("operations (IR-driven)", () => {
       /throw APIError\.clientError\(statusCode: httpResponse\.statusCode, body: data, payload: errorPayload\(errorTypes, httpResponse\.statusCode, data\)\)/,
     );
     assert.match(flat(out), /throw APIError\.decodingFailed\(error\)/);
-    assert.match(flat(out), /public enum APIError: Error \{/);
+    assert.match(flat(out), /public enum APIError: Swift.Error \{/);
   });
 
   it("query params route through URLEncoding.query() (handles required + optional uniformly)", () => {

@@ -12,7 +12,7 @@ import { swAssoc, swEnum, swEnumCase, swString } from "../../ast/index.js";
 export function unimplementedBodyEnum(): SwDecl {
   return swEnum({
     name: "URLSessionAPIError",
-    conforms: ["Error"],
+    conforms: ["Swift.Error"],
     runtime: true,
     cases: [
       swEnumCase("unimplementedBody", undefined, [

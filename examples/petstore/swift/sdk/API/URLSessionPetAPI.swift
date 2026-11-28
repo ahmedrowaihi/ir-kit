@@ -33,7 +33,7 @@ public final class URLSessionPetAPI: PetAPI {
     return try await client.execute(
       request, as: Pet.self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer, errorTypes: [("default", Error2.self)]
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -63,7 +63,7 @@ public final class URLSessionPetAPI: PetAPI {
     return try await client.executeWithResponse(
       request, as: Pet.self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer, errorTypes: [("default", Error2.self)]
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -90,7 +90,7 @@ public final class URLSessionPetAPI: PetAPI {
     return try await client.execute(
       request, as: Pet.self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer, errorTypes: [("default", Error2.self)]
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -120,7 +120,7 @@ public final class URLSessionPetAPI: PetAPI {
     return try await client.executeWithResponse(
       request, as: Pet.self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer, errorTypes: [("default", Error2.self)]
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -159,7 +159,7 @@ public final class URLSessionPetAPI: PetAPI {
     return try await client.execute(
       request, as: [Pet].self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer, errorTypes: [("default", Error2.self)]
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -198,7 +198,7 @@ public final class URLSessionPetAPI: PetAPI {
     return try await client.executeWithResponse(
       request, as: [Pet].self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer, errorTypes: [("default", Error2.self)]
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -238,7 +238,7 @@ public final class URLSessionPetAPI: PetAPI {
     return try await client.execute(
       request, as: [Pet].self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer, errorTypes: [("default", Error2.self)]
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -278,7 +278,7 @@ public final class URLSessionPetAPI: PetAPI {
     return try await client.executeWithResponse(
       request, as: [Pet].self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer, errorTypes: [("default", Error2.self)]
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -306,7 +306,7 @@ public final class URLSessionPetAPI: PetAPI {
     return try await client.execute(
       request, as: Pet.self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer, errorTypes: [("default", Error2.self)]
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -334,7 +334,7 @@ public final class URLSessionPetAPI: PetAPI {
     return try await client.executeWithResponse(
       request, as: Pet.self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer, errorTypes: [("default", Error2.self)]
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -376,7 +376,7 @@ public final class URLSessionPetAPI: PetAPI {
     return try await client.execute(
       request, as: Pet.self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer, errorTypes: [("default", Error2.self)]
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -418,7 +418,7 @@ public final class URLSessionPetAPI: PetAPI {
     return try await client.executeWithResponse(
       request, as: Pet.self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer, errorTypes: [("default", Error2.self)]
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -449,7 +449,7 @@ public final class URLSessionPetAPI: PetAPI {
     }
     try await client.execute(
       request, extraInterceptors: options.requestInterceptors,
-      responseValidator: options.responseValidator, errorTypes: [("default", Error2.self)]
+      responseValidator: options.responseValidator, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -480,7 +480,7 @@ public final class URLSessionPetAPI: PetAPI {
     }
     return try await client.executeWithResponse(
       request, extraInterceptors: options.requestInterceptors,
-      responseValidator: options.responseValidator, errorTypes: [("default", Error2.self)]
+      responseValidator: options.responseValidator, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -526,7 +526,7 @@ public final class URLSessionPetAPI: PetAPI {
     return try await client.execute(
       request, as: ApiResponse.self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer, errorTypes: [("default", Error2.self)]
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -572,7 +572,7 @@ public final class URLSessionPetAPI: PetAPI {
     return try await client.executeWithResponse(
       request, as: ApiResponse.self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer, errorTypes: [("default", Error2.self)]
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error.self)]
     )
   }
 

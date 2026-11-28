@@ -36,7 +36,8 @@ export type KotlinBinaryOperator =
   | "&&"
   | "||"
   | "in"
-  | "!in";
+  | "!in"
+  | "to";
 
 export type KotlinCatchClause = {
   body: KotlinBlock;

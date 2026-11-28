@@ -595,7 +595,8 @@ type CreatePlaylistError429 struct {
 type oneOfVariant struct {
 func marshalOneOf(branches ...any) ([]byte, error) {
 func unmarshalOneOf(data []byte, discriminator string, variants []oneOfVariant) error {
-func decodeOneOfBranch(data []byte, target any, strict bool) error {
+func hasRequiredFields(probe map[string]json.RawMessage, target any) bool {
+func decodeOneOfBranch(data []byte, target any) error {
 # player.go
 type PlayerAPI interface {
 type NetHTTPPlayerAPI struct {

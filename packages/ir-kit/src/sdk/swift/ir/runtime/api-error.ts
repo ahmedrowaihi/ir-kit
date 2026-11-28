@@ -23,11 +23,11 @@ import {
  * (e.g. `Error`), or nil when it declares none.
  */
 export function apiErrorEnum(): SwDecl {
-  const errorRef = swRef("Error");
+  const errorRef = swRef("Swift.Error");
   return swEnum({
     name: "APIError",
     access: "public",
-    conforms: ["Error"],
+    conforms: ["Swift.Error"],
     runtime: true,
     cases: [
       swEnumCase("clientError", undefined, [
