@@ -38,8 +38,7 @@ export interface BodyResult {
  * / `Content-Type` in place. Dispatches on media type:
  *
  *  - `application/json` (and `+json`) → `payload, err := json.Marshal(body)`,
- *    set body to `bytes.NewReader(payload)`. For opaque bodies
- *    (`oneOf`/`anyOf`), the impl receives `body []byte` and ships it raw.
+ *    set body to `bytes.NewReader(payload)`.
  *  - `multipart/form-data` (object schema) → assemble a
  *    `MultipartFormBody`, append text/file fields per property,
  *    take `multipart.Bytes()` as the body.
@@ -57,8 +56,6 @@ export function buildBodyStmts(
 ): BodyResult {
   const { shape, schema } = classifyBody(body);
   switch (shape.kind) {
-    case "json-opaque":
-      return { stmts: rawBytesBody("application/json"), needsMultipart: false };
     case "json-typed":
       return { stmts: jsonBody(errCheck), needsMultipart: false };
     case "multipart-object":

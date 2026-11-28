@@ -4,6 +4,11 @@ export type ClientOptions = {
   baseUrl: 'https://petstore3.swagger.io/api/v3' | (string & {});
 };
 
+export type Error = {
+  code: number;
+  message: string;
+};
+
 export type Circle = {
   kind: 'circle';
   radius: number;
@@ -98,8 +103,10 @@ export type AddPetErrors = {
   /**
    * Unexpected error
    */
-  default: unknown;
+  default: Error;
 };
+
+export type AddPetError = AddPetErrors[keyof AddPetErrors];
 
 export type AddPetResponses = {
   /**
@@ -136,8 +143,10 @@ export type UpdatePetErrors = {
   /**
    * Unexpected error
    */
-  default: unknown;
+  default: Error;
 };
+
+export type UpdatePetError = UpdatePetErrors[keyof UpdatePetErrors];
 
 export type UpdatePetResponses = {
   /**
@@ -168,8 +177,10 @@ export type FindPetsByStatusErrors = {
   /**
    * Unexpected error
    */
-  default: unknown;
+  default: Error;
 };
+
+export type FindPetsByStatusError = FindPetsByStatusErrors[keyof FindPetsByStatusErrors];
 
 export type FindPetsByStatusResponses = {
   /**
@@ -200,8 +211,10 @@ export type FindPetsByTagsErrors = {
   /**
    * Unexpected error
    */
-  default: unknown;
+  default: Error;
 };
+
+export type FindPetsByTagsError = FindPetsByTagsErrors[keyof FindPetsByTagsErrors];
 
 export type FindPetsByTagsResponses = {
   /**
@@ -235,8 +248,10 @@ export type DeletePetErrors = {
   /**
    * Unexpected error
    */
-  default: unknown;
+  default: Error;
 };
+
+export type DeletePetError = DeletePetErrors[keyof DeletePetErrors];
 
 export type DeletePetResponses = {
   /**
@@ -269,8 +284,10 @@ export type GetPetByIdErrors = {
   /**
    * Unexpected error
    */
-  default: unknown;
+  default: Error;
 };
+
+export type GetPetByIdError = GetPetByIdErrors[keyof GetPetByIdErrors];
 
 export type GetPetByIdResponses = {
   /**
@@ -310,8 +327,10 @@ export type UpdatePetWithFormErrors = {
   /**
    * Unexpected error
    */
-  default: unknown;
+  default: Error;
 };
+
+export type UpdatePetWithFormError = UpdatePetWithFormErrors[keyof UpdatePetWithFormErrors];
 
 export type UpdatePetWithFormResponses = {
   /**
@@ -351,8 +370,10 @@ export type UploadFileErrors = {
   /**
    * Unexpected error
    */
-  default: unknown;
+  default: Error;
 };
+
+export type UploadFileError = UploadFileErrors[keyof UploadFileErrors];
 
 export type UploadFileResponses = {
   /**
@@ -408,8 +429,10 @@ export type GetInventoryErrors = {
   /**
    * Unexpected error
    */
-  default: unknown;
+  default: Error;
 };
+
+export type GetInventoryError = GetInventoryErrors[keyof GetInventoryErrors];
 
 export type GetInventoryResponses = {
   /**
@@ -441,8 +464,10 @@ export type PlaceOrderErrors = {
   /**
    * Unexpected error
    */
-  default: unknown;
+  default: Error;
 };
+
+export type PlaceOrderError = PlaceOrderErrors[keyof PlaceOrderErrors];
 
 export type PlaceOrderResponses = {
   /**
@@ -477,8 +502,10 @@ export type DeleteOrderErrors = {
   /**
    * Unexpected error
    */
-  default: unknown;
+  default: Error;
 };
+
+export type DeleteOrderError = DeleteOrderErrors[keyof DeleteOrderErrors];
 
 export type DeleteOrderResponses = {
   /**
@@ -511,8 +538,10 @@ export type GetOrderByIdErrors = {
   /**
    * Unexpected error
    */
-  default: unknown;
+  default: Error;
 };
+
+export type GetOrderByIdError = GetOrderByIdErrors[keyof GetOrderByIdErrors];
 
 export type GetOrderByIdResponses = {
   /**
@@ -537,8 +566,10 @@ export type CreateUserErrors = {
   /**
    * Unexpected error
    */
-  default: unknown;
+  default: Error;
 };
+
+export type CreateUserError = CreateUserErrors[keyof CreateUserErrors];
 
 export type CreateUserResponses = {
   /**
@@ -560,8 +591,10 @@ export type CreateUsersWithListInputErrors = {
   /**
    * Unexpected error
    */
-  default: unknown;
+  default: Error;
 };
+
+export type CreateUsersWithListInputError = CreateUsersWithListInputErrors[keyof CreateUsersWithListInputErrors];
 
 export type CreateUsersWithListInputResponses = {
   /**
@@ -596,8 +629,10 @@ export type LoginUserErrors = {
   /**
    * Unexpected error
    */
-  default: unknown;
+  default: Error;
 };
+
+export type LoginUserError = LoginUserErrors[keyof LoginUserErrors];
 
 export type LoginUserResponses = {
   /**
@@ -619,8 +654,10 @@ export type LogoutUserErrors = {
   /**
    * Unexpected error
    */
-  default: unknown;
+  default: Error;
 };
+
+export type LogoutUserError = LogoutUserErrors[keyof LogoutUserErrors];
 
 export type LogoutUserResponses = {
   /**
@@ -653,8 +690,10 @@ export type DeleteUserErrors = {
   /**
    * Unexpected error
    */
-  default: unknown;
+  default: Error;
 };
+
+export type DeleteUserError = DeleteUserErrors[keyof DeleteUserErrors];
 
 export type DeleteUserResponses = {
   /**
@@ -687,8 +726,10 @@ export type GetUserByNameErrors = {
   /**
    * Unexpected error
    */
-  default: unknown;
+  default: Error;
 };
+
+export type GetUserByNameError = GetUserByNameErrors[keyof GetUserByNameErrors];
 
 export type GetUserByNameResponses = {
   /**
@@ -726,8 +767,10 @@ export type UpdateUserErrors = {
   /**
    * Unexpected error
    */
-  default: unknown;
+  default: Error;
 };
+
+export type UpdateUserError = UpdateUserErrors[keyof UpdateUserErrors];
 
 export type UpdateUserResponses = {
   /**

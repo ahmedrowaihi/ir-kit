@@ -11,6 +11,7 @@ import {
   jAnnotation,
   jIdent,
   jInteger,
+  jInterface,
   jList,
   jLit,
   jMap,
@@ -34,10 +35,17 @@ export const javaOps: SchemaToTypeOps<JType, JEmitted> = {
   nullableAnyType: () => jObject,
   wrapForUnionSingle: (inner) => inner,
   unionFallback: () => jObject,
+  // Placeholder; `finalizeOneOfs` builds the sealed interface once every
+  // declaration (and so every variant record) is known.
+  emitUnion: ({ name, discriminator, variants }, ctx) =>
+    ctx.emit({
+      ...jInterface({ name, methods: [] }),
+      oneOf: { discriminator, variants },
+    }),
   primitiveType: typeForPrimitive,
   synthName: (owner, path) => pascal(synthName(owner, path)),
-  buildStructDecl: (name, properties, ctx, dispatch) =>
-    jRecord({
+  buildStructDecl: (name, properties, ctx, dispatch) => ({
+    ...jRecord({
       name,
       components: properties.map(
         ({ jsonKey, schema: propSchema, propPathSegment }) => {
@@ -48,18 +56,18 @@ export const javaOps: SchemaToTypeOps<JType, JEmitted> = {
             ownerName: name,
             propPath: [propPathSegment],
           });
-          const param = jParam(naming.javaName, type);
-          return naming.renamed
-            ? java.factory.createMethodParameter(
-                naming.javaName,
-                type,
-                undefined,
-                [jAnnotation("JsonProperty", [jLit(jsonKey)])],
-              )
-            : param;
+          if (!naming.renamed) return jParam(naming.javaName, type);
+          return java.factory.createMethodParameter(
+            naming.javaName,
+            type,
+            undefined,
+            [jAnnotation("JsonProperty", [jLit(jsonKey)])],
+          );
         },
       ),
     }),
+    requiredKeys: properties.filter((p) => p.required).map((p) => p.jsonKey),
+  }),
   emitStringEnum: (name, rawValues, emit) => {
     emit(
       jValueEnum(

@@ -33,14 +33,14 @@ public final class URLSessionStoreAPI: StoreAPI {
     return try await client.execute(
       request, as: [String: Int32].self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error.self)]
     )
   }
 
   /// GET /store/inventory
   public func getInventoryWithResponse(
     options: RequestOptions = RequestOptions()
-  ) async throws -> ([String: Int32], HTTPURLResponse) {
+  ) async throws -> APIResult<[String: Int32]> {
     let client = options.client ?? self.client
     let baseURL = options.baseURL ?? client.baseURL
     let url = URLEncoding.path(baseURL, ["store", "inventory"])
@@ -60,7 +60,7 @@ public final class URLSessionStoreAPI: StoreAPI {
     return try await client.executeWithResponse(
       request, as: [String: Int32].self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -85,7 +85,7 @@ public final class URLSessionStoreAPI: StoreAPI {
     return try await client.execute(
       request, as: Order.self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -93,7 +93,7 @@ public final class URLSessionStoreAPI: StoreAPI {
   public func placeOrderWithResponse(
     body: Order,
     options: RequestOptions = RequestOptions()
-  ) async throws -> (Order, HTTPURLResponse) {
+  ) async throws -> APIResult<Order> {
     let client = options.client ?? self.client
     let baseURL = options.baseURL ?? client.baseURL
     let url = URLEncoding.path(baseURL, ["store", "order"])
@@ -110,7 +110,7 @@ public final class URLSessionStoreAPI: StoreAPI {
     return try await client.executeWithResponse(
       request, as: Order.self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -133,7 +133,7 @@ public final class URLSessionStoreAPI: StoreAPI {
     return try await client.execute(
       request, as: Order.self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -141,7 +141,7 @@ public final class URLSessionStoreAPI: StoreAPI {
   public func getOrderByIdWithResponse(
     orderId: Int64,
     options: RequestOptions = RequestOptions()
-  ) async throws -> (Order, HTTPURLResponse) {
+  ) async throws -> APIResult<Order> {
     let client = options.client ?? self.client
     let baseURL = options.baseURL ?? client.baseURL
     let url = URLEncoding.path(baseURL, ["store", "order", "\(orderId)"])
@@ -156,7 +156,7 @@ public final class URLSessionStoreAPI: StoreAPI {
     return try await client.executeWithResponse(
       request, as: Order.self, extraInterceptors: options.requestInterceptors,
       responseValidator: options.responseValidator,
-      responseTransformer: options.responseTransformer
+      responseTransformer: options.responseTransformer, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -175,7 +175,7 @@ public final class URLSessionStoreAPI: StoreAPI {
     }
     try await client.execute(
       request, extraInterceptors: options.requestInterceptors,
-      responseValidator: options.responseValidator
+      responseValidator: options.responseValidator, errorTypes: [("default", Error.self)]
     )
   }
 
@@ -197,13 +197,13 @@ public final class URLSessionStoreAPI: StoreAPI {
     }
     return try await client.executeWithResponse(
       request, extraInterceptors: options.requestInterceptors,
-      responseValidator: options.responseValidator
+      responseValidator: options.responseValidator, errorTypes: [("default", Error.self)]
     )
   }
 
   /// POST /shapes
   public func createShape(
-    body: Data,
+    body: CreateShapeBody,
     options: RequestOptions = RequestOptions()
   ) async throws -> CreateShapeResponse {
     let client = options.client ?? self.client
@@ -215,7 +215,7 @@ public final class URLSessionStoreAPI: StoreAPI {
       request.timeoutInterval = timeout
     }
     request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-    request.httpBody = body
+    request.httpBody = try client.encoder.encode(body)
     for header in options.headers {
       request.setValue(header.value, forHTTPHeaderField: header.key)
     }
@@ -228,9 +228,9 @@ public final class URLSessionStoreAPI: StoreAPI {
 
   /// POST /shapes
   public func createShapeWithResponse(
-    body: Data,
+    body: CreateShapeBody,
     options: RequestOptions = RequestOptions()
-  ) async throws -> (CreateShapeResponse, HTTPURLResponse) {
+  ) async throws -> APIResult<CreateShapeResponse> {
     let client = options.client ?? self.client
     let baseURL = options.baseURL ?? client.baseURL
     let url = URLEncoding.path(baseURL, ["shapes"])
@@ -240,7 +240,7 @@ public final class URLSessionStoreAPI: StoreAPI {
       request.timeoutInterval = timeout
     }
     request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-    request.httpBody = body
+    request.httpBody = try client.encoder.encode(body)
     for header in options.headers {
       request.setValue(header.value, forHTTPHeaderField: header.key)
     }

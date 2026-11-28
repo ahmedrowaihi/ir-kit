@@ -3,6 +3,9 @@ import { faker } from "@faker-js/faker";
 import type * as T from "./types.js";
 
 export const data = {
+    Error(overrides?: Partial<T.Error>): T.Error {
+    return { ...{ code: faker.number.int(), message: faker.lorem.word() }, ...overrides || {} } as T.Error;
+  },
     Circle(overrides?: Partial<T.Circle>): T.Circle {
     return { ...{ kind: data.KindEnum(), radius: faker.number.float() }, ...overrides || {} } as T.Circle;
   },

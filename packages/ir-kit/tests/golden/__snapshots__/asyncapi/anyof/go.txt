@@ -17,6 +17,9 @@ func (e *APIError) Unwrap() error { return e.Cause }
 func Wrap(kind APIErrorKind, cause error) *APIError {
 func HTTPError(statusCode int, body []byte) *APIError {
 func Unexpected(statusCode int, body []byte) *APIError {
+type errorDecoders map[string]func([]byte) (any, error)
+func decodeAs[T any](body []byte) (any, error) {
+func (d errorDecoders) decode(statusCode int, body []byte) any {
 # api_key_location.go
 type APIKeyLocation int
 const (
@@ -31,13 +34,22 @@ func (a BasicAuth) Apply(req *http.Request, u *url.URL) *url.URL {
 # models.go
 type ObjectWithKey struct {
 type ObjectWithKey2 struct {
-type TestMessagesMessage any
+type TestMessagesMessage struct {
+func (u TestMessagesMessage) MarshalJSON() ([]byte, error) {
+func (u *TestMessagesMessage) UnmarshalJSON(data []byte) error {
+# one_of.go
+type oneOfVariant struct {
+func marshalOneOf(branches ...any) ([]byte, error) {
+func unmarshalOneOf(data []byte, discriminator string, variants []oneOfVariant) error {
+func hasRequiredFields(probe map[string]json.RawMessage, target any) bool {
+func decodeOneOfBranch(data []byte, target any) error {
 # query_style.go
 type QueryStyle int
 const (
 # request_options.go
 type RequestOptions struct {
 func (opts RequestOptions) applyTimeout(ctx context.Context) (context.Context, context.CancelFunc) {
+func optionsOf(options []RequestOptions) RequestOptions {
 # url_encoding.go
 var URLEncoding = urlEncoding{}
 type urlEncoding struct{}

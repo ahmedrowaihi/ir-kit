@@ -11,6 +11,8 @@ export interface RuntimeOpts {
   /** Ship the `multipart/form-data` helper. Set when at least one op has
    *  a `multipart/form-data` body. */
   hasMultipart: boolean;
+  /** Ship the oneOf serializer. Set when a schema has a oneOf/anyOf type. */
+  hasOneOf?: boolean;
 }
 
 export interface RuntimeFile {
@@ -23,6 +25,7 @@ const ALWAYS = [
   "APIError.kt",
   "APIInterceptors.kt",
   "APIKeyLocation.kt",
+  "APIResult.kt",
   "Auth.kt",
   "QueryStyle.kt",
   "RequestOptions.kt",
@@ -33,9 +36,11 @@ export function buildRuntimeFiles(
   opts: RuntimeOpts,
   pkg: string,
 ): RuntimeFile[] {
-  const names = opts.hasMultipart
-    ? [...ALWAYS, "MultipartFormBody.kt"]
-    : ALWAYS;
+  const names = [
+    ...ALWAYS,
+    ...(opts.hasMultipart ? ["MultipartFormBody.kt"] : []),
+    ...(opts.hasOneOf ? ["OneOf.kt"] : []),
+  ];
   return names.map((name) => ({
     name,
     content: readFileSync(new URL(name, RUNTIME_DIR), "utf8").replace(

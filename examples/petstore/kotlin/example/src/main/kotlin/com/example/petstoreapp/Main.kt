@@ -4,8 +4,8 @@ import com.example.petstore.api.APIClient
 import com.example.petstore.api.APIError
 import com.example.petstore.api.APIKeyLocation
 import com.example.petstore.api.Auth
-import com.example.petstore.api.OkHttpPetApi
-import com.example.petstore.api.PetApi
+import com.example.petstore.api.OkHttpPetAPI
+import com.example.petstore.api.PetAPI
 import com.example.petstore.api.RequestOptions
 import com.example.petstore.api.getPetById
 import com.example.petstore.api.getPetByIdWithResponse
@@ -15,6 +15,7 @@ import com.example.petstore.api.findPetsByStatus
 import com.example.petstore.api.updatePet
 import com.example.petstore.api.uploadPetDocument
 import com.example.petstore.models.ApiResponse
+import com.example.petstore.models.Error
 import com.example.petstore.models.FindPetsByStatusParamStatus
 import com.example.petstore.models.Pet
 import com.example.petstore.models.PetStatus
@@ -30,7 +31,7 @@ object Api {
     val client: APIClient = APIClient(
         baseUrl = "https://petstore3.swagger.io/api/v3/".toHttpUrl(),
     )
-    val pets: PetApi = OkHttpPetApi(client)
+    val pets: PetAPI = OkHttpPetAPI(client)
 }
 
 suspend fun create(): Pet {
@@ -49,7 +50,7 @@ suspend fun update(pet: Pet): Pet =
     Api.pets.updatePet(body = pet)
 
 suspend fun delete(id: Long) {
-    Api.pets.deletePet(petId = id, apiKey = null)
+    Api.pets.deletePet(petId = id)
 }
 
 suspend fun listAvailable(): List<Pet> =
@@ -68,18 +69,14 @@ fun configureApiKey(key: String) {
 }
 
 suspend fun uploadDocument(petId: Long, file: ByteArray): ApiResponse =
-    Api.pets.uploadPetDocument(
-        petId = petId,
-        file = file,
-        title = null,
-        description = null,
-    )
+    Api.pets.uploadPetDocument(petId = petId, file = file)
 
 suspend fun readWithErrorHandling(id: Long) {
     try {
         Api.pets.getPetById(petId = id)
     } catch (e: APIError.ClientError) {
-        if (e.statusCode == 404) println("not found")
+        val payload = e.payload as? Error
+        if (e.statusCode == 404) println("not found: ${payload?.message}")
         else println("client ${e.statusCode}")
     } catch (e: APIError.Transport) {
         println("network: ${e.cause?.message}")

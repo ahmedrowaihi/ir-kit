@@ -12,6 +12,7 @@ import {
   schemasToDecls,
 } from "./ir/index.js";
 import { buildRuntimeFiles } from "./ir/runtime/index.js";
+import { finalizeOneOfs } from "./ir/type/one-of.js";
 import {
   type BuildOptions,
   type BuiltFile,
@@ -68,13 +69,19 @@ export async function generate(opts: GenerateOptions): Promise<GenerateResult> {
     names,
     aliases: new Map(aliasesOf(schemaDecls)),
   });
-  const decls = [...schemaDecls, ...opsResult.decls];
-  const sdkFiles = buildKotlinProject(decls, opts);
-
+  const decls = finalizeOneOfs([...schemaDecls, ...opsResult.decls]);
   const pkg = opts.packageName ?? "com.example.api";
   const apiSubDir = (opts.layout ?? "split") === "flat" ? "" : "api";
+  const sdkFiles = buildKotlinProject(decls, {
+    ...opts,
+    runtimePackage: runtimeSubPackage(pkg, apiSubDir),
+  });
+
   const runtimeFiles = buildRuntimeFiles(
-    { hasMultipart: opsResult.needsMultipart },
+    {
+      hasMultipart: opsResult.needsMultipart,
+      hasOneOf: decls.some((d) => d.oneOf),
+    },
     runtimeSubPackage(pkg, apiSubDir),
   ).map((rf) => ({
     path: runtimePath(pkg, apiSubDir, rf.name),

@@ -17,6 +17,9 @@ func (e *APIError) Unwrap() error { return e.Cause }
 func Wrap(kind APIErrorKind, cause error) *APIError {
 func HTTPError(statusCode int, body []byte) *APIError {
 func Unexpected(statusCode int, body []byte) *APIError {
+type errorDecoders map[string]func([]byte) (any, error)
+func decodeAs[T any](body []byte) (any, error) {
+func (d errorDecoders) decode(statusCode int, body []byte) any {
 # api_key_location.go
 type APIKeyLocation int
 const (
@@ -40,6 +43,9 @@ type ErrorStep string
 type ErrorMessage string
 type ErrorCode string
 type CostingRequestMessageUnit struct {
+type CostingRequestMessageBusInputsContainerType struct {
+func (u CostingRequestMessageBusInputsContainerType) MarshalJSON() ([]byte, error) {
+func (u *CostingRequestMessageBusInputsContainerType) UnmarshalJSON(data []byte) error {
 type CostingRequestMessageBusInputs struct {
 type CostingRequestMessage struct {
 type CostingResponseMessageCostingResultCalculationCurrency string
@@ -50,12 +56,19 @@ type CostingResponseMessageCostingErrorsType string
 const (
 type CostingResponseMessageCostingErrors struct {
 type CostingResponseMessage struct {
+# one_of.go
+type oneOfVariant struct {
+func marshalOneOf(branches ...any) ([]byte, error) {
+func unmarshalOneOf(data []byte, discriminator string, variants []oneOfVariant) error {
+func hasRequiredFields(probe map[string]json.RawMessage, target any) bool {
+func decodeOneOfBranch(data []byte, target any) error {
 # query_style.go
 type QueryStyle int
 const (
 # request_options.go
 type RequestOptions struct {
 func (opts RequestOptions) applyTimeout(ctx context.Context) (context.Context, context.CancelFunc) {
+func optionsOf(options []RequestOptions) RequestOptions {
 # url_encoding.go
 var URLEncoding = urlEncoding{}
 type urlEncoding struct{}

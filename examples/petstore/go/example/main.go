@@ -24,7 +24,7 @@ func main() {
 }
 
 func read(ctx context.Context, pets petstore.PetAPI, id int64) {
-	pet, err := pets.GetPetById(ctx, id, petstore.RequestOptions{})
+	pet, err := pets.GetPetById(ctx, id)
 	if err != nil {
 		printErr("read", err)
 		return
@@ -33,7 +33,7 @@ func read(ctx context.Context, pets petstore.PetAPI, id int64) {
 }
 
 func readWithResponse(ctx context.Context, pets petstore.PetAPI, id int64) {
-	pet, resp, err := pets.GetPetByIdWithResponse(ctx, id, petstore.RequestOptions{})
+	pet, resp, err := pets.GetPetByIdWithResponse(ctx, id)
 	if err != nil {
 		printErr("readWithResponse", err)
 		return
@@ -70,7 +70,7 @@ func readWithValidator(ctx context.Context, pets petstore.PetAPI, id int64) {
 }
 
 func readNotFound(ctx context.Context, pets petstore.PetAPI, id int64) {
-	_, err := pets.GetPetById(ctx, id, petstore.RequestOptions{})
+	_, err := pets.GetPetById(ctx, id)
 	if err == nil {
 		fmt.Println("readNotFound: UNEXPECTED — should have failed")
 		return
@@ -79,6 +79,10 @@ func readNotFound(ctx context.Context, pets petstore.PetAPI, id int64) {
 	if errors.As(err, &apiErr) {
 		fmt.Printf("readNotFound: caught APIError kind=%s status=%d\n",
 			apiErr.Kind, apiErr.StatusCode)
+		if payload, ok := apiErr.Payload.(*petstore.Error); ok {
+			fmt.Printf("readNotFound: error payload code=%d message=%s\n",
+				payload.Code, payload.Message)
+		}
 	} else {
 		fmt.Printf("readNotFound: unexpected err type %T: %v\n", err, err)
 	}

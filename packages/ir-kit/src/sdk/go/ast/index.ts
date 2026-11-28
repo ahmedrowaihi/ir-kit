@@ -124,7 +124,7 @@ export const goAddr = (e: GoExpr): GoExpr => f.createUnaryExpression("&", e);
 export const goDeref = (e: GoExpr): GoExpr => f.createUnaryExpression("*", e);
 
 export const goStructLit = (
-  type: GoType,
+  type: GoType | undefined,
   fields: ReadonlyArray<{ name?: string; value: GoExpr }>,
 ): GoExpr =>
   f.createCompositeLiteral(
@@ -207,6 +207,8 @@ export function goSwitch(
 export interface GoDecl {
   kind: "struct" | "interface" | "func" | "typeAlias" | "constBlock";
   name: string;
+  /** Set on generated oneOf types, which need the oneOf runtime helpers. */
+  oneOf?: boolean;
   file?: string;
   receiver?: string;
   node: GoStmt;
@@ -252,22 +254,24 @@ export function goStruct(opts: {
 export interface GoFuncParam {
   name: string;
   type: GoType;
+  variadic?: boolean;
 }
 export interface GoFuncResult {
   name?: string;
   type: GoType;
 }
-export const goFuncParam = (name: string, type: GoType): GoFuncParam => ({
-  name,
-  type,
-});
+export const goFuncParam = (
+  name: string,
+  type: GoType,
+  variadic?: boolean,
+): GoFuncParam => ({ name, type, variadic });
 export const goFuncResult = (type: GoType, name?: string): GoFuncResult => ({
   name,
   type,
 });
 
 const params = (ps: ReadonlyArray<GoFuncParam>) =>
-  ps.map((p) => f.createFunctionParameter([p.name], p.type));
+  ps.map((p) => f.createFunctionParameter([p.name], p.type, p.variadic));
 const results = (rs: ReadonlyArray<GoFuncResult>) =>
   rs.map((r) => f.createFunctionReturn(r.type, r.name));
 

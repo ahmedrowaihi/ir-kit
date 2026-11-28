@@ -2,6 +2,7 @@ import type { SwClass, SwFun, SwInit, SwProp } from "../../ast/index.js";
 import {
   swArg,
   swArray,
+  swArrayLit,
   swAsOpt,
   swAssign,
   swCall,
@@ -19,8 +20,11 @@ import {
   swGenericParam,
   swGuardLet,
   swIdent,
+  swIf,
   swIfLet,
   swInit,
+  swInt,
+  swInterp,
   swIntLit,
   swLet,
   swMember,
@@ -29,11 +33,13 @@ import {
   swRange,
   swRef,
   swReturn,
+  swStr,
   swString,
   swSwitch,
   swThrow,
   swTry,
   swTryAwait,
+  swTryOpt,
   swTuple,
   swTupleBinding,
   swTupleType,
@@ -124,6 +130,7 @@ export function apiClientDecl(opts: ApiClientOptions = {}): SwClass {
       executeFn(false, true),
       executeRawFn(),
       sendAndDispatchFn(),
+      errorPayloadFn(),
     ],
   });
 }
@@ -193,7 +200,63 @@ function sendAndDispatchCall(): ReturnType<typeof swCall> {
   return swCall(swIdent("sendAndDispatch"), [
     swArg(swIdent("request")),
     swArg(swIdent("extraInterceptors"), "extraInterceptors"),
+    swArg(swIdent("errorTypes"), "errorTypes"),
   ]);
+}
+
+/** Error status (`"404"`, `"4XX"`, `"default"`) → payload type. */
+const ERROR_TYPES = swArray(
+  swTupleType([swString, swRef("any Decodable.Type")]),
+);
+
+const errorTypesParam = (withDefault: boolean) =>
+  swFunParam({
+    name: "errorTypes",
+    type: ERROR_TYPES,
+    default: withDefault ? "[]" : undefined,
+  });
+
+/**
+ * `errorPayload(_:_:_:)`: a non-2xx body decoded as the type declared for
+ * its exact status, then its range (`4XX`), then `default`.
+ */
+function errorPayloadFn(): SwFun {
+  const entry = swIdent("entry");
+  return swFun({
+    name: "errorPayload",
+    access: "private",
+    params: [
+      swFunParam({ name: "errorTypes", label: "_", type: ERROR_TYPES }),
+      swFunParam({ name: "statusCode", label: "_", type: swInt }),
+      swFunParam({ name: "data", label: "_", type: swData }),
+    ],
+    returnType: swOptional(swRef("Any")),
+    body: [
+      swForIn(
+        "key",
+        swArrayLit([
+          swInterp([swIdent("statusCode")]),
+          swInterp([swIdent("statusCode / 100"), "XX"]),
+          swStr("default"),
+        ]),
+        [
+          swForIn("entry", swIdent("errorTypes"), [
+            swIf(swIdent("entry.0 == key"), [
+              swReturn(
+                swTryOpt(
+                  swCall(swMember(swIdent("decoder"), "decode"), [
+                    swArg(swMember(entry, "1")),
+                    swArg(swIdent("data"), "from"),
+                  ]),
+                ),
+              ),
+            ]),
+          ]),
+        ],
+      ),
+      swReturn(swIdent("nil")),
+    ],
+  });
 }
 
 /**
@@ -276,7 +339,12 @@ function executeFn(decodable: boolean, withResponse: boolean): SwFun {
       withResponse
         ? [
             swLet("value", decode),
-            swReturn(swTuple([swIdent("value"), swIdent("httpResponse")])),
+            swReturn(
+              swCall(swIdent("APIResult"), [
+                swArg(swIdent("value"), "body"),
+                swArg(swIdent("httpResponse"), "response"),
+              ]),
+            ),
           ]
         : [swReturn(decode)],
       [
@@ -313,10 +381,11 @@ function executeFn(decodable: boolean, withResponse: boolean): SwFun {
         ? [swFunParam({ name: "type", label: "as", type: swRef("T.Type") })]
         : []),
       ...perCallHookParams(decodable),
+      errorTypesParam(true),
     ],
     returnType: decodable
       ? withResponse
-        ? swTupleType([T, swRef("HTTPURLResponse")])
+        ? swRef("APIResult", [T])
         : T
       : swRef(withResponse ? "HTTPURLResponse" : "Void"),
     body: decodable ? decodableBody : voidBody,
@@ -342,9 +411,9 @@ function executeFn(decodable: boolean, withResponse: boolean): SwFun {
  *     }
  *     switch httpResponse.statusCode {
  *     case 200..<300: return data
- *     case 400..<500: throw APIError.clientError(statusCode: httpResponse.statusCode, body: data)
- *     case 500..<600: throw APIError.serverError(statusCode: httpResponse.statusCode, body: data)
- *     default: throw APIError.unexpectedStatus(statusCode: httpResponse.statusCode, body: data)
+ *     case 400..<500: throw APIError.clientError(statusCode: httpResponse.statusCode, body: data, payload: errorPayload(errorTypes, httpResponse.statusCode, data))
+ *     case 500..<600: throw APIError.serverError(statusCode: httpResponse.statusCode, body: data, payload: errorPayload(errorTypes, httpResponse.statusCode, data))
+ *     default: throw APIError.unexpectedStatus(statusCode: httpResponse.statusCode, body: data, payload: errorPayload(errorTypes, httpResponse.statusCode, data))
  *     }
  * }
  * ```
@@ -367,6 +436,7 @@ function executeRawFn(): SwFun {
     params: [
       swFunParam({ name: "request", label: "_", type: URL_REQUEST }),
       ...perCallHookParams(true),
+      errorTypesParam(true),
     ],
     returnType: swTupleType([swData, swRef("HTTPURLResponse")]),
     body: [
@@ -395,6 +465,7 @@ function sendAndDispatchFn(): SwFun {
         name: "extraInterceptors",
         type: swArray(INTERCEPTOR_FN),
       }),
+      errorTypesParam(false),
     ],
     returnType: swTupleType([swData, swRef("HTTPURLResponse")]),
     body: [
@@ -457,6 +528,14 @@ function throwApiError(
     swCall(swMember(swIdent("APIError"), caseName), [
       swArg(swMember(swIdent("httpResponse"), "statusCode"), "statusCode"),
       swArg(swIdent("data"), "body"),
+      swArg(
+        swCall(swIdent("errorPayload"), [
+          swArg(swIdent("errorTypes")),
+          swArg(swMember(swIdent("httpResponse"), "statusCode")),
+          swArg(swIdent("data")),
+        ]),
+        "payload",
+      ),
     ]),
   );
 }

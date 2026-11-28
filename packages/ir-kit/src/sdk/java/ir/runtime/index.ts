@@ -11,24 +11,26 @@ const RUNTIME_DIR = fileURLToPath(
 );
 
 const FILES = [
-  "ApiClient.java",
-  "ApiException.java",
-  "ApiInterceptors.java",
-  "ApiKeyLocation.java",
-  "ApiResult.java",
+  "APIClient.java",
+  "APIError.java",
+  "APIInterceptors.java",
+  "APIKeyLocation.java",
+  "APIResult.java",
   "Auth.java",
   "QueryStyle.java",
   "RequestOptions.java",
-  "UrlEncoding.java",
+  "URLEncoding.java",
 ];
 
 export function buildRuntimeFiles(
-  opts: { hasMultipart: boolean },
+  opts: { hasMultipart: boolean; hasOneOf?: boolean },
   pkg: string,
 ): RuntimeFile[] {
-  const names = opts.hasMultipart
-    ? [...FILES, "MultipartFormBody.java"]
-    : FILES;
+  const names = [
+    ...FILES,
+    ...(opts.hasMultipart ? ["MultipartFormBody.java"] : []),
+    ...(opts.hasOneOf ? ["OneOf.java"] : []),
+  ];
   return names.map((name) => ({
     name,
     content: readFileSync(`${RUNTIME_DIR}${name}`, "utf8").replace(

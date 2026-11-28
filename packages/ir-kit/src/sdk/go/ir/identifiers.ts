@@ -113,6 +113,7 @@ const GO_BODY_SCOPE: ReadonlyArray<string> = [
   "err",
   "form",
   "multipart",
+  "options",
   "opts",
   "payload",
   "q",

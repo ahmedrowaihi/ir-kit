@@ -6,262 +6,281 @@ public sealed class APIError(
 public class APIInterceptors {
 # com/example/api/api/APIKeyLocation.kt
 public enum class APIKeyLocation {
-# com/example/api/api/AlbumsApi.kt
-public interface AlbumsApi {
-# com/example/api/api/AlbumsApiExtensions.kt
-public suspend fun AlbumsApi.getMultipleAlbums(
-public suspend fun AlbumsApi.getMultipleAlbumsWithResponse(
-public suspend fun AlbumsApi.getAnAlbum(
-public suspend fun AlbumsApi.getAnAlbumWithResponse(
-public suspend fun AlbumsApi.getAnAlbumsTracks(
-public suspend fun AlbumsApi.getAnAlbumsTracksWithResponse(
-public suspend fun AlbumsApi.getNewReleases(
-public suspend fun AlbumsApi.getNewReleasesWithResponse(
-public suspend fun AlbumsApi.getUsersSavedAlbums(
-public suspend fun AlbumsApi.getUsersSavedAlbumsWithResponse(
-public suspend fun AlbumsApi.saveAlbumsUser(
-public suspend fun AlbumsApi.saveAlbumsUserWithResponse(
-public suspend fun AlbumsApi.removeAlbumsUser(
-public suspend fun AlbumsApi.removeAlbumsUserWithResponse(
-public suspend fun AlbumsApi.checkUsersSavedAlbums(ids: String): List<Boolean> =
-public suspend fun AlbumsApi.checkUsersSavedAlbumsWithResponse(ids: String): Pair<List<Boolean>, Response> =
-# com/example/api/api/ArtistsApi.kt
-public interface ArtistsApi {
-# com/example/api/api/ArtistsApiExtensions.kt
-public suspend fun ArtistsApi.getMultipleArtists(ids: String): GetMultipleArtistsResponse =
-public suspend fun ArtistsApi.getMultipleArtistsWithResponse(ids: String): Pair<GetMultipleArtistsResponse, Response> =
-public suspend fun ArtistsApi.getAnArtist(id: String): ArtistObject = this.getAnArtist(id = id, options = RequestOptions())
-public suspend fun ArtistsApi.getAnArtistWithResponse(id: String): Pair<ArtistObject, Response> =
-public suspend fun ArtistsApi.getAnArtistsAlbums(
-public suspend fun ArtistsApi.getAnArtistsAlbumsWithResponse(
-public suspend fun ArtistsApi.getAnArtistsRelatedArtists(id: String): GetAnArtistsRelatedArtistsResponse =
-public suspend fun ArtistsApi.getAnArtistsRelatedArtistsWithResponse(id: String): Pair<GetAnArtistsRelatedArtistsResponse, Response> =
-public suspend fun ArtistsApi.getAnArtistsTopTracks(
-public suspend fun ArtistsApi.getAnArtistsTopTracksWithResponse(
-# com/example/api/api/AudiobooksApi.kt
-public interface AudiobooksApi {
-# com/example/api/api/AudiobooksApiExtensions.kt
-public suspend fun AudiobooksApi.getMultipleAudiobooks(
-public suspend fun AudiobooksApi.getMultipleAudiobooksWithResponse(
-public suspend fun AudiobooksApi.getAnAudiobook(
-public suspend fun AudiobooksApi.getAnAudiobookWithResponse(
-public suspend fun AudiobooksApi.getAudiobookChapters(
-public suspend fun AudiobooksApi.getAudiobookChaptersWithResponse(
-public suspend fun AudiobooksApi.getUsersSavedAudiobooks(
-public suspend fun AudiobooksApi.getUsersSavedAudiobooksWithResponse(
-public suspend fun AudiobooksApi.saveAudiobooksUser(ids: String) {
-public suspend fun AudiobooksApi.saveAudiobooksUserWithResponse(ids: String): Response =
-public suspend fun AudiobooksApi.removeAudiobooksUser(ids: String) {
-public suspend fun AudiobooksApi.removeAudiobooksUserWithResponse(ids: String): Response =
-public suspend fun AudiobooksApi.checkUsersSavedAudiobooks(ids: String): List<Boolean> =
-public suspend fun AudiobooksApi.checkUsersSavedAudiobooksWithResponse(ids: String): Pair<List<Boolean>, Response> =
+# com/example/api/api/APIResult.kt
+public data class APIResult<T>(
+# com/example/api/api/AlbumsAPI.kt
+public interface AlbumsAPI {
+# com/example/api/api/AlbumsAPIExtensions.kt
+public suspend fun AlbumsAPI.getMultipleAlbums(
+public suspend fun AlbumsAPI.getMultipleAlbumsWithResponse(
+public suspend fun AlbumsAPI.getAnAlbum(
+public suspend fun AlbumsAPI.getAnAlbumWithResponse(
+public suspend fun AlbumsAPI.getAnAlbumsTracks(
+public suspend fun AlbumsAPI.getAnAlbumsTracksWithResponse(
+public suspend fun AlbumsAPI.getNewReleases(
+public suspend fun AlbumsAPI.getNewReleasesWithResponse(
+public suspend fun AlbumsAPI.getUsersSavedAlbums(
+public suspend fun AlbumsAPI.getUsersSavedAlbumsWithResponse(
+public suspend fun AlbumsAPI.saveAlbumsUser(
+public suspend fun AlbumsAPI.saveAlbumsUserWithResponse(
+public suspend fun AlbumsAPI.removeAlbumsUser(
+public suspend fun AlbumsAPI.removeAlbumsUserWithResponse(
+public suspend fun AlbumsAPI.checkUsersSavedAlbums(ids: String): List<Boolean> =
+public suspend fun AlbumsAPI.checkUsersSavedAlbumsWithResponse(ids: String): APIResult<List<Boolean>> =
+# com/example/api/api/ArtistsAPI.kt
+public interface ArtistsAPI {
+# com/example/api/api/ArtistsAPIExtensions.kt
+public suspend fun ArtistsAPI.getMultipleArtists(ids: String): GetMultipleArtistsResponse =
+public suspend fun ArtistsAPI.getMultipleArtistsWithResponse(ids: String): APIResult<GetMultipleArtistsResponse> =
+public suspend fun ArtistsAPI.getAnArtist(id: String): ArtistObject = this.getAnArtist(id = id, options = RequestOptions())
+public suspend fun ArtistsAPI.getAnArtistWithResponse(id: String): APIResult<ArtistObject> =
+public suspend fun ArtistsAPI.getAnArtistsAlbums(
+public suspend fun ArtistsAPI.getAnArtistsAlbumsWithResponse(
+public suspend fun ArtistsAPI.getAnArtistsRelatedArtists(id: String): GetAnArtistsRelatedArtistsResponse =
+public suspend fun ArtistsAPI.getAnArtistsRelatedArtistsWithResponse(id: String): APIResult<GetAnArtistsRelatedArtistsResponse> =
+public suspend fun ArtistsAPI.getAnArtistsTopTracks(
+public suspend fun ArtistsAPI.getAnArtistsTopTracksWithResponse(
+# com/example/api/api/AudiobooksAPI.kt
+public interface AudiobooksAPI {
+# com/example/api/api/AudiobooksAPIExtensions.kt
+public suspend fun AudiobooksAPI.getMultipleAudiobooks(
+public suspend fun AudiobooksAPI.getMultipleAudiobooksWithResponse(
+public suspend fun AudiobooksAPI.getAnAudiobook(
+public suspend fun AudiobooksAPI.getAnAudiobookWithResponse(
+public suspend fun AudiobooksAPI.getAudiobookChapters(
+public suspend fun AudiobooksAPI.getAudiobookChaptersWithResponse(
+public suspend fun AudiobooksAPI.getUsersSavedAudiobooks(
+public suspend fun AudiobooksAPI.getUsersSavedAudiobooksWithResponse(
+public suspend fun AudiobooksAPI.saveAudiobooksUser(ids: String) {
+public suspend fun AudiobooksAPI.saveAudiobooksUserWithResponse(ids: String): Response =
+public suspend fun AudiobooksAPI.removeAudiobooksUser(ids: String) {
+public suspend fun AudiobooksAPI.removeAudiobooksUserWithResponse(ids: String): Response =
+public suspend fun AudiobooksAPI.checkUsersSavedAudiobooks(ids: String): List<Boolean> =
+public suspend fun AudiobooksAPI.checkUsersSavedAudiobooksWithResponse(ids: String): APIResult<List<Boolean>> =
 # com/example/api/api/Auth.kt
 public sealed class Auth {
-# com/example/api/api/CategoriesApi.kt
-public interface CategoriesApi {
-# com/example/api/api/CategoriesApiExtensions.kt
-public suspend fun CategoriesApi.getCategories(
-public suspend fun CategoriesApi.getCategoriesWithResponse(
-public suspend fun CategoriesApi.getACategory(
-public suspend fun CategoriesApi.getACategoryWithResponse(
-# com/example/api/api/ChaptersApi.kt
-public interface ChaptersApi {
-# com/example/api/api/ChaptersApiExtensions.kt
-public suspend fun ChaptersApi.getSeveralChapters(
-public suspend fun ChaptersApi.getSeveralChaptersWithResponse(
-public suspend fun ChaptersApi.getAChapter(
-public suspend fun ChaptersApi.getAChapterWithResponse(
-# com/example/api/api/EpisodesApi.kt
-public interface EpisodesApi {
-# com/example/api/api/EpisodesApiExtensions.kt
-public suspend fun EpisodesApi.getMultipleEpisodes(
-public suspend fun EpisodesApi.getMultipleEpisodesWithResponse(
-public suspend fun EpisodesApi.getAnEpisode(
-public suspend fun EpisodesApi.getAnEpisodeWithResponse(
-public suspend fun EpisodesApi.getUsersSavedEpisodes(
-public suspend fun EpisodesApi.getUsersSavedEpisodesWithResponse(
-public suspend fun EpisodesApi.saveEpisodesUser(
-public suspend fun EpisodesApi.saveEpisodesUserWithResponse(
-public suspend fun EpisodesApi.removeEpisodesUser(
-public suspend fun EpisodesApi.removeEpisodesUserWithResponse(
-public suspend fun EpisodesApi.checkUsersSavedEpisodes(ids: String): List<Boolean> =
-public suspend fun EpisodesApi.checkUsersSavedEpisodesWithResponse(ids: String): Pair<List<Boolean>, Response> =
-# com/example/api/api/GenresApi.kt
-public interface GenresApi {
-# com/example/api/api/GenresApiExtensions.kt
-public suspend fun GenresApi.getRecommendationGenres(): GetRecommendationGenresResponse =
-public suspend fun GenresApi.getRecommendationGenresWithResponse(): Pair<GetRecommendationGenresResponse, Response> =
-# com/example/api/api/MarketsApi.kt
-public interface MarketsApi {
-# com/example/api/api/MarketsApiExtensions.kt
-public suspend fun MarketsApi.getAvailableMarkets(): GetAvailableMarketsResponse = this.getAvailableMarkets(options = RequestOptions())
-public suspend fun MarketsApi.getAvailableMarketsWithResponse(): Pair<GetAvailableMarketsResponse, Response> =
-# com/example/api/api/OkHttpAlbumsApi.kt
-public class OkHttpAlbumsApi(
-# com/example/api/api/OkHttpArtistsApi.kt
-public class OkHttpArtistsApi(
-# com/example/api/api/OkHttpAudiobooksApi.kt
-public class OkHttpAudiobooksApi(
-# com/example/api/api/OkHttpCategoriesApi.kt
-public class OkHttpCategoriesApi(
-# com/example/api/api/OkHttpChaptersApi.kt
-public class OkHttpChaptersApi(
-# com/example/api/api/OkHttpEpisodesApi.kt
-public class OkHttpEpisodesApi(
-# com/example/api/api/OkHttpGenresApi.kt
-public class OkHttpGenresApi(
-# com/example/api/api/OkHttpMarketsApi.kt
-public class OkHttpMarketsApi(
-# com/example/api/api/OkHttpPlayerApi.kt
-public class OkHttpPlayerApi(
-# com/example/api/api/OkHttpPlaylistsApi.kt
-public class OkHttpPlaylistsApi(
-# com/example/api/api/OkHttpSearchApi.kt
-public class OkHttpSearchApi(
-# com/example/api/api/OkHttpShowsApi.kt
-public class OkHttpShowsApi(
-# com/example/api/api/OkHttpTracksApi.kt
-public class OkHttpTracksApi(
-# com/example/api/api/OkHttpUsersApi.kt
-public class OkHttpUsersApi(
-# com/example/api/api/PlayerApi.kt
-public interface PlayerApi {
-# com/example/api/api/PlayerApiExtensions.kt
-public suspend fun PlayerApi.getInformationAboutTheUsersCurrentPlayback(
-public suspend fun PlayerApi.getInformationAboutTheUsersCurrentPlaybackWithResponse(
-public suspend fun PlayerApi.transferAUsersPlayback(body: TransferAUsersPlaybackBody) {
-public suspend fun PlayerApi.transferAUsersPlaybackWithResponse(body: TransferAUsersPlaybackBody): Response =
-public suspend fun PlayerApi.getTheUsersCurrentlyPlayingTrack(
-public suspend fun PlayerApi.getTheUsersCurrentlyPlayingTrackWithResponse(
-public suspend fun PlayerApi.getAUsersAvailableDevices(): GetAUsersAvailableDevicesResponse =
-public suspend fun PlayerApi.getAUsersAvailableDevicesWithResponse(): Pair<GetAUsersAvailableDevicesResponse, Response> =
-public suspend fun PlayerApi.skipUsersPlaybackToNextTrack(deviceId: String?) {
-public suspend fun PlayerApi.skipUsersPlaybackToNextTrackWithResponse(deviceId: String?): Response =
-public suspend fun PlayerApi.pauseAUsersPlayback(deviceId: String?) {
-public suspend fun PlayerApi.pauseAUsersPlaybackWithResponse(deviceId: String?): Response =
-public suspend fun PlayerApi.startAUsersPlayback(
-public suspend fun PlayerApi.startAUsersPlaybackWithResponse(
-public suspend fun PlayerApi.skipUsersPlaybackToPreviousTrack(deviceId: String?) {
-public suspend fun PlayerApi.skipUsersPlaybackToPreviousTrackWithResponse(deviceId: String?): Response =
-public suspend fun PlayerApi.getQueue(): QueueObject = this.getQueue(options = RequestOptions())
-public suspend fun PlayerApi.getQueueWithResponse(): Pair<QueueObject, Response> = this.getQueueWithResponse(options = RequestOptions())
-public suspend fun PlayerApi.addToQueue(
-public suspend fun PlayerApi.addToQueueWithResponse(
-public suspend fun PlayerApi.getRecentlyPlayed(
-public suspend fun PlayerApi.getRecentlyPlayedWithResponse(
-public suspend fun PlayerApi.setRepeatModeOnUsersPlayback(
-public suspend fun PlayerApi.setRepeatModeOnUsersPlaybackWithResponse(
-public suspend fun PlayerApi.seekToPositionInCurrentlyPlayingTrack(
-public suspend fun PlayerApi.seekToPositionInCurrentlyPlayingTrackWithResponse(
-public suspend fun PlayerApi.toggleShuffleForUsersPlayback(
-public suspend fun PlayerApi.toggleShuffleForUsersPlaybackWithResponse(
-public suspend fun PlayerApi.setVolumeForUsersPlayback(
-public suspend fun PlayerApi.setVolumeForUsersPlaybackWithResponse(
-# com/example/api/api/PlaylistsApi.kt
-public interface PlaylistsApi {
-# com/example/api/api/PlaylistsApiExtensions.kt
-public suspend fun PlaylistsApi.getACategoriesPlaylists(
-public suspend fun PlaylistsApi.getACategoriesPlaylistsWithResponse(
-public suspend fun PlaylistsApi.getFeaturedPlaylists(
-public suspend fun PlaylistsApi.getFeaturedPlaylistsWithResponse(
-public suspend fun PlaylistsApi.getAListOfCurrentUsersPlaylists(
-public suspend fun PlaylistsApi.getAListOfCurrentUsersPlaylistsWithResponse(
-public suspend fun PlaylistsApi.getPlaylist(
-public suspend fun PlaylistsApi.getPlaylistWithResponse(
-public suspend fun PlaylistsApi.changePlaylistDetails(
-public suspend fun PlaylistsApi.changePlaylistDetailsWithResponse(
-public suspend fun PlaylistsApi.getPlaylistCover(playlistId: String): List<ImageObject> =
-public suspend fun PlaylistsApi.getPlaylistCoverWithResponse(playlistId: String): Pair<List<ImageObject>, Response> =
-public suspend fun PlaylistsApi.uploadCustomPlaylistCover(playlistId: String) {
-public suspend fun PlaylistsApi.uploadCustomPlaylistCoverWithResponse(playlistId: String): Response =
-public suspend fun PlaylistsApi.getPlaylistsTracks(
-public suspend fun PlaylistsApi.getPlaylistsTracksWithResponse(
-public suspend fun PlaylistsApi.addTracksToPlaylist(
-public suspend fun PlaylistsApi.addTracksToPlaylistWithResponse(
-public suspend fun PlaylistsApi.reorderOrReplacePlaylistsTracks(
-public suspend fun PlaylistsApi.reorderOrReplacePlaylistsTracksWithResponse(
-public suspend fun PlaylistsApi.removeTracksPlaylist(
-public suspend fun PlaylistsApi.removeTracksPlaylistWithResponse(
-public suspend fun PlaylistsApi.getListUsersPlaylists(
-public suspend fun PlaylistsApi.getListUsersPlaylistsWithResponse(
-public suspend fun PlaylistsApi.createPlaylist(
-public suspend fun PlaylistsApi.createPlaylistWithResponse(
+# com/example/api/api/CategoriesAPI.kt
+public interface CategoriesAPI {
+# com/example/api/api/CategoriesAPIExtensions.kt
+public suspend fun CategoriesAPI.getCategories(
+public suspend fun CategoriesAPI.getCategoriesWithResponse(
+public suspend fun CategoriesAPI.getACategory(
+public suspend fun CategoriesAPI.getACategoryWithResponse(
+# com/example/api/api/ChaptersAPI.kt
+public interface ChaptersAPI {
+# com/example/api/api/ChaptersAPIExtensions.kt
+public suspend fun ChaptersAPI.getSeveralChapters(
+public suspend fun ChaptersAPI.getSeveralChaptersWithResponse(
+public suspend fun ChaptersAPI.getAChapter(
+public suspend fun ChaptersAPI.getAChapterWithResponse(
+# com/example/api/api/EpisodesAPI.kt
+public interface EpisodesAPI {
+# com/example/api/api/EpisodesAPIExtensions.kt
+public suspend fun EpisodesAPI.getMultipleEpisodes(
+public suspend fun EpisodesAPI.getMultipleEpisodesWithResponse(
+public suspend fun EpisodesAPI.getAnEpisode(
+public suspend fun EpisodesAPI.getAnEpisodeWithResponse(
+public suspend fun EpisodesAPI.getUsersSavedEpisodes(
+public suspend fun EpisodesAPI.getUsersSavedEpisodesWithResponse(
+public suspend fun EpisodesAPI.saveEpisodesUser(
+public suspend fun EpisodesAPI.saveEpisodesUserWithResponse(
+public suspend fun EpisodesAPI.removeEpisodesUser(
+public suspend fun EpisodesAPI.removeEpisodesUserWithResponse(
+public suspend fun EpisodesAPI.checkUsersSavedEpisodes(ids: String): List<Boolean> =
+public suspend fun EpisodesAPI.checkUsersSavedEpisodesWithResponse(ids: String): APIResult<List<Boolean>> =
+# com/example/api/api/GenresAPI.kt
+public interface GenresAPI {
+# com/example/api/api/GenresAPIExtensions.kt
+public suspend fun GenresAPI.getRecommendationGenres(): GetRecommendationGenresResponse =
+public suspend fun GenresAPI.getRecommendationGenresWithResponse(): APIResult<GetRecommendationGenresResponse> =
+# com/example/api/api/MarketsAPI.kt
+public interface MarketsAPI {
+# com/example/api/api/MarketsAPIExtensions.kt
+public suspend fun MarketsAPI.getAvailableMarkets(): GetAvailableMarketsResponse = this.getAvailableMarkets(options = RequestOptions())
+public suspend fun MarketsAPI.getAvailableMarketsWithResponse(): APIResult<GetAvailableMarketsResponse> =
+# com/example/api/api/OkHttpAlbumsAPI.kt
+public class OkHttpAlbumsAPI(
+# com/example/api/api/OkHttpArtistsAPI.kt
+public class OkHttpArtistsAPI(
+# com/example/api/api/OkHttpAudiobooksAPI.kt
+public class OkHttpAudiobooksAPI(
+# com/example/api/api/OkHttpCategoriesAPI.kt
+public class OkHttpCategoriesAPI(
+# com/example/api/api/OkHttpChaptersAPI.kt
+public class OkHttpChaptersAPI(
+# com/example/api/api/OkHttpEpisodesAPI.kt
+public class OkHttpEpisodesAPI(
+# com/example/api/api/OkHttpGenresAPI.kt
+public class OkHttpGenresAPI(
+# com/example/api/api/OkHttpMarketsAPI.kt
+public class OkHttpMarketsAPI(
+# com/example/api/api/OkHttpPlayerAPI.kt
+public class OkHttpPlayerAPI(
+# com/example/api/api/OkHttpPlaylistsAPI.kt
+public class OkHttpPlaylistsAPI(
+# com/example/api/api/OkHttpSearchAPI.kt
+public class OkHttpSearchAPI(
+# com/example/api/api/OkHttpShowsAPI.kt
+public class OkHttpShowsAPI(
+# com/example/api/api/OkHttpTracksAPI.kt
+public class OkHttpTracksAPI(
+# com/example/api/api/OkHttpUsersAPI.kt
+public class OkHttpUsersAPI(
+# com/example/api/api/OneOf.kt
+public class OneOfVariant<T : Any>(
+public inline fun <T : Any, reified S : T> oneOfVariant(
+public inline fun <T : Any, reified S : T, V> oneOfVariant(
+public open class OneOfSerializer<T : Any>(
+# com/example/api/api/PlayerAPI.kt
+public interface PlayerAPI {
+# com/example/api/api/PlayerAPIExtensions.kt
+public suspend fun PlayerAPI.getInformationAboutTheUsersCurrentPlayback(
+public suspend fun PlayerAPI.getInformationAboutTheUsersCurrentPlaybackWithResponse(
+public suspend fun PlayerAPI.transferAUsersPlayback(body: TransferAUsersPlaybackBody) {
+public suspend fun PlayerAPI.transferAUsersPlaybackWithResponse(body: TransferAUsersPlaybackBody): Response =
+public suspend fun PlayerAPI.getTheUsersCurrentlyPlayingTrack(
+public suspend fun PlayerAPI.getTheUsersCurrentlyPlayingTrackWithResponse(
+public suspend fun PlayerAPI.getAUsersAvailableDevices(): GetAUsersAvailableDevicesResponse =
+public suspend fun PlayerAPI.getAUsersAvailableDevicesWithResponse(): APIResult<GetAUsersAvailableDevicesResponse> =
+public suspend fun PlayerAPI.skipUsersPlaybackToNextTrack(deviceId: String? = null) {
+public suspend fun PlayerAPI.skipUsersPlaybackToNextTrackWithResponse(deviceId: String? = null): Response =
+public suspend fun PlayerAPI.pauseAUsersPlayback(deviceId: String? = null) {
+public suspend fun PlayerAPI.pauseAUsersPlaybackWithResponse(deviceId: String? = null): Response =
+public suspend fun PlayerAPI.startAUsersPlayback(
+public suspend fun PlayerAPI.startAUsersPlaybackWithResponse(
+public suspend fun PlayerAPI.skipUsersPlaybackToPreviousTrack(deviceId: String? = null) {
+public suspend fun PlayerAPI.skipUsersPlaybackToPreviousTrackWithResponse(deviceId: String? = null): Response =
+public suspend fun PlayerAPI.getQueue(): QueueObject = this.getQueue(options = RequestOptions())
+public suspend fun PlayerAPI.getQueueWithResponse(): APIResult<QueueObject> = this.getQueueWithResponse(options = RequestOptions())
+public suspend fun PlayerAPI.addToQueue(
+public suspend fun PlayerAPI.addToQueueWithResponse(
+public suspend fun PlayerAPI.getRecentlyPlayed(
+public suspend fun PlayerAPI.getRecentlyPlayedWithResponse(
+public suspend fun PlayerAPI.setRepeatModeOnUsersPlayback(
+public suspend fun PlayerAPI.setRepeatModeOnUsersPlaybackWithResponse(
+public suspend fun PlayerAPI.seekToPositionInCurrentlyPlayingTrack(
+public suspend fun PlayerAPI.seekToPositionInCurrentlyPlayingTrackWithResponse(
+public suspend fun PlayerAPI.toggleShuffleForUsersPlayback(
+public suspend fun PlayerAPI.toggleShuffleForUsersPlaybackWithResponse(
+public suspend fun PlayerAPI.setVolumeForUsersPlayback(
+public suspend fun PlayerAPI.setVolumeForUsersPlaybackWithResponse(
+# com/example/api/api/PlaylistsAPI.kt
+public interface PlaylistsAPI {
+# com/example/api/api/PlaylistsAPIExtensions.kt
+public suspend fun PlaylistsAPI.getACategoriesPlaylists(
+public suspend fun PlaylistsAPI.getACategoriesPlaylistsWithResponse(
+public suspend fun PlaylistsAPI.getFeaturedPlaylists(
+public suspend fun PlaylistsAPI.getFeaturedPlaylistsWithResponse(
+public suspend fun PlaylistsAPI.getAListOfCurrentUsersPlaylists(
+public suspend fun PlaylistsAPI.getAListOfCurrentUsersPlaylistsWithResponse(
+public suspend fun PlaylistsAPI.getPlaylist(
+public suspend fun PlaylistsAPI.getPlaylistWithResponse(
+public suspend fun PlaylistsAPI.changePlaylistDetails(
+public suspend fun PlaylistsAPI.changePlaylistDetailsWithResponse(
+public suspend fun PlaylistsAPI.getPlaylistCover(playlistId: String): List<ImageObject> =
+public suspend fun PlaylistsAPI.getPlaylistCoverWithResponse(playlistId: String): APIResult<List<ImageObject>> =
+public suspend fun PlaylistsAPI.uploadCustomPlaylistCover(playlistId: String) {
+public suspend fun PlaylistsAPI.uploadCustomPlaylistCoverWithResponse(playlistId: String): Response =
+public suspend fun PlaylistsAPI.getPlaylistsTracks(
+public suspend fun PlaylistsAPI.getPlaylistsTracksWithResponse(
+public suspend fun PlaylistsAPI.addTracksToPlaylist(
+public suspend fun PlaylistsAPI.addTracksToPlaylistWithResponse(
+public suspend fun PlaylistsAPI.reorderOrReplacePlaylistsTracks(
+public suspend fun PlaylistsAPI.reorderOrReplacePlaylistsTracksWithResponse(
+public suspend fun PlaylistsAPI.removeTracksPlaylist(
+public suspend fun PlaylistsAPI.removeTracksPlaylistWithResponse(
+public suspend fun PlaylistsAPI.getListUsersPlaylists(
+public suspend fun PlaylistsAPI.getListUsersPlaylistsWithResponse(
+public suspend fun PlaylistsAPI.createPlaylist(
+public suspend fun PlaylistsAPI.createPlaylistWithResponse(
 # com/example/api/api/QueryStyle.kt
 public enum class QueryStyle {
 # com/example/api/api/RequestOptions.kt
 public data class RequestOptions(
-# com/example/api/api/SearchApi.kt
-public interface SearchApi {
-# com/example/api/api/SearchApiExtensions.kt
-public suspend fun SearchApi.search(
-public suspend fun SearchApi.searchWithResponse(
-# com/example/api/api/ShowsApi.kt
-public interface ShowsApi {
-# com/example/api/api/ShowsApiExtensions.kt
-public suspend fun ShowsApi.getUsersSavedShows(
-public suspend fun ShowsApi.getUsersSavedShowsWithResponse(
-public suspend fun ShowsApi.saveShowsUser(ids: String) {
-public suspend fun ShowsApi.saveShowsUserWithResponse(ids: String): Response =
-public suspend fun ShowsApi.removeShowsUser(
-public suspend fun ShowsApi.removeShowsUserWithResponse(
-public suspend fun ShowsApi.checkUsersSavedShows(ids: String): List<Boolean> =
-public suspend fun ShowsApi.checkUsersSavedShowsWithResponse(ids: String): Pair<List<Boolean>, Response> =
-public suspend fun ShowsApi.getMultipleShows(
-public suspend fun ShowsApi.getMultipleShowsWithResponse(
-public suspend fun ShowsApi.getAShow(
-public suspend fun ShowsApi.getAShowWithResponse(
-public suspend fun ShowsApi.getAShowsEpisodes(
-public suspend fun ShowsApi.getAShowsEpisodesWithResponse(
-# com/example/api/api/TracksApi.kt
-public interface TracksApi {
-# com/example/api/api/TracksApiExtensions.kt
-public suspend fun TracksApi.getAudioAnalysis(id: String): AudioAnalysisObject = this.getAudioAnalysis(id = id, options = RequestOptions())
-public suspend fun TracksApi.getAudioAnalysisWithResponse(id: String): Pair<AudioAnalysisObject, Response> =
-public suspend fun TracksApi.getSeveralAudioFeatures(ids: String): GetSeveralAudioFeaturesResponse =
-public suspend fun TracksApi.getSeveralAudioFeaturesWithResponse(ids: String): Pair<GetSeveralAudioFeaturesResponse, Response> =
-public suspend fun TracksApi.getAudioFeatures(id: String): AudioFeaturesObject = this.getAudioFeatures(id = id, options = RequestOptions())
-public suspend fun TracksApi.getAudioFeaturesWithResponse(id: String): Pair<AudioFeaturesObject, Response> =
-public suspend fun TracksApi.getUsersSavedTracks(
-public suspend fun TracksApi.getUsersSavedTracksWithResponse(
-public suspend fun TracksApi.saveTracksUser(
-public suspend fun TracksApi.saveTracksUserWithResponse(
-public suspend fun TracksApi.removeTracksUser(
-public suspend fun TracksApi.removeTracksUserWithResponse(
-public suspend fun TracksApi.checkUsersSavedTracks(ids: String): List<Boolean> =
-public suspend fun TracksApi.checkUsersSavedTracksWithResponse(ids: String): Pair<List<Boolean>, Response> =
-public suspend fun TracksApi.getRecommendations(
-public suspend fun TracksApi.getRecommendationsWithResponse(
-public suspend fun TracksApi.getSeveralTracks(
-public suspend fun TracksApi.getSeveralTracksWithResponse(
-public suspend fun TracksApi.getTrack(
-public suspend fun TracksApi.getTrackWithResponse(
+# com/example/api/api/SearchAPI.kt
+public interface SearchAPI {
+# com/example/api/api/SearchAPIExtensions.kt
+public suspend fun SearchAPI.search(
+public suspend fun SearchAPI.searchWithResponse(
+# com/example/api/api/ShowsAPI.kt
+public interface ShowsAPI {
+# com/example/api/api/ShowsAPIExtensions.kt
+public suspend fun ShowsAPI.getUsersSavedShows(
+public suspend fun ShowsAPI.getUsersSavedShowsWithResponse(
+public suspend fun ShowsAPI.saveShowsUser(ids: String) {
+public suspend fun ShowsAPI.saveShowsUserWithResponse(ids: String): Response =
+public suspend fun ShowsAPI.removeShowsUser(
+public suspend fun ShowsAPI.removeShowsUserWithResponse(
+public suspend fun ShowsAPI.checkUsersSavedShows(ids: String): List<Boolean> =
+public suspend fun ShowsAPI.checkUsersSavedShowsWithResponse(ids: String): APIResult<List<Boolean>> =
+public suspend fun ShowsAPI.getMultipleShows(
+public suspend fun ShowsAPI.getMultipleShowsWithResponse(
+public suspend fun ShowsAPI.getAShow(
+public suspend fun ShowsAPI.getAShowWithResponse(
+public suspend fun ShowsAPI.getAShowsEpisodes(
+public suspend fun ShowsAPI.getAShowsEpisodesWithResponse(
+# com/example/api/api/TracksAPI.kt
+public interface TracksAPI {
+# com/example/api/api/TracksAPIExtensions.kt
+public suspend fun TracksAPI.getAudioAnalysis(id: String): AudioAnalysisObject = this.getAudioAnalysis(id = id, options = RequestOptions())
+public suspend fun TracksAPI.getAudioAnalysisWithResponse(id: String): APIResult<AudioAnalysisObject> =
+public suspend fun TracksAPI.getSeveralAudioFeatures(ids: String): GetSeveralAudioFeaturesResponse =
+public suspend fun TracksAPI.getSeveralAudioFeaturesWithResponse(ids: String): APIResult<GetSeveralAudioFeaturesResponse> =
+public suspend fun TracksAPI.getAudioFeatures(id: String): AudioFeaturesObject = this.getAudioFeatures(id = id, options = RequestOptions())
+public suspend fun TracksAPI.getAudioFeaturesWithResponse(id: String): APIResult<AudioFeaturesObject> =
+public suspend fun TracksAPI.getUsersSavedTracks(
+public suspend fun TracksAPI.getUsersSavedTracksWithResponse(
+public suspend fun TracksAPI.saveTracksUser(
+public suspend fun TracksAPI.saveTracksUserWithResponse(
+public suspend fun TracksAPI.removeTracksUser(
+public suspend fun TracksAPI.removeTracksUserWithResponse(
+public suspend fun TracksAPI.checkUsersSavedTracks(ids: String): List<Boolean> =
+public suspend fun TracksAPI.checkUsersSavedTracksWithResponse(ids: String): APIResult<List<Boolean>> =
+public suspend fun TracksAPI.getRecommendations(
+public suspend fun TracksAPI.getRecommendationsWithResponse(
+public suspend fun TracksAPI.getSeveralTracks(
+public suspend fun TracksAPI.getSeveralTracksWithResponse(
+public suspend fun TracksAPI.getTrack(
+public suspend fun TracksAPI.getTrackWithResponse(
 # com/example/api/api/URLEncoding.kt
 public object URLEncoding {
-# com/example/api/api/UsersApi.kt
-public interface UsersApi {
-# com/example/api/api/UsersApiExtensions.kt
-public suspend fun UsersApi.getCurrentUsersProfile(): PrivateUserObject = this.getCurrentUsersProfile(options = RequestOptions())
-public suspend fun UsersApi.getCurrentUsersProfileWithResponse(): Pair<PrivateUserObject, Response> =
-public suspend fun UsersApi.getFollowed(
-public suspend fun UsersApi.getFollowedWithResponse(
-public suspend fun UsersApi.followArtistsUsers(
-public suspend fun UsersApi.followArtistsUsersWithResponse(
-public suspend fun UsersApi.unfollowArtistsUsers(
-public suspend fun UsersApi.unfollowArtistsUsersWithResponse(
-public suspend fun UsersApi.checkCurrentUserFollows(
-public suspend fun UsersApi.checkCurrentUserFollowsWithResponse(
-public suspend fun UsersApi.getUsersTopArtistsAndTracks(
-public suspend fun UsersApi.getUsersTopArtistsAndTracksWithResponse(
-public suspend fun UsersApi.followPlaylist(
-public suspend fun UsersApi.followPlaylistWithResponse(
-public suspend fun UsersApi.unfollowPlaylist(playlistId: String) {
-public suspend fun UsersApi.unfollowPlaylistWithResponse(playlistId: String): Response =
-public suspend fun UsersApi.checkIfUserFollowsPlaylist(
-public suspend fun UsersApi.checkIfUserFollowsPlaylistWithResponse(
-public suspend fun UsersApi.getUsersProfile(userId: String): PublicUserObject =
-public suspend fun UsersApi.getUsersProfileWithResponse(userId: String): Pair<PublicUserObject, Response> =
+# com/example/api/api/UsersAPI.kt
+public interface UsersAPI {
+# com/example/api/api/UsersAPIExtensions.kt
+public suspend fun UsersAPI.getCurrentUsersProfile(): PrivateUserObject = this.getCurrentUsersProfile(options = RequestOptions())
+public suspend fun UsersAPI.getCurrentUsersProfileWithResponse(): APIResult<PrivateUserObject> =
+public suspend fun UsersAPI.getFollowed(
+public suspend fun UsersAPI.getFollowedWithResponse(
+public suspend fun UsersAPI.followArtistsUsers(
+public suspend fun UsersAPI.followArtistsUsersWithResponse(
+public suspend fun UsersAPI.unfollowArtistsUsers(
+public suspend fun UsersAPI.unfollowArtistsUsersWithResponse(
+public suspend fun UsersAPI.checkCurrentUserFollows(
+public suspend fun UsersAPI.checkCurrentUserFollowsWithResponse(
+public suspend fun UsersAPI.getUsersTopArtistsAndTracks(
+public suspend fun UsersAPI.getUsersTopArtistsAndTracksWithResponse(
+public suspend fun UsersAPI.followPlaylist(
+public suspend fun UsersAPI.followPlaylistWithResponse(
+public suspend fun UsersAPI.unfollowPlaylist(playlistId: String) {
+public suspend fun UsersAPI.unfollowPlaylistWithResponse(playlistId: String): Response =
+public suspend fun UsersAPI.checkIfUserFollowsPlaylist(
+public suspend fun UsersAPI.checkIfUserFollowsPlaylistWithResponse(
+public suspend fun UsersAPI.getUsersProfile(userId: String): PublicUserObject =
+public suspend fun UsersAPI.getUsersProfileWithResponse(userId: String): APIResult<PublicUserObject> =
+# com/example/api/models/AddToQueueError401.kt
+public data class AddToQueueError401(
+# com/example/api/models/AddToQueueError403.kt
+public data class AddToQueueError403(
+# com/example/api/models/AddToQueueError429.kt
+public data class AddToQueueError429(
 # com/example/api/models/AddTracksToPlaylistBody.kt
 public data class AddTracksToPlaylistBody(
+# com/example/api/models/AddTracksToPlaylistError401.kt
+public data class AddTracksToPlaylistError401(
+# com/example/api/models/AddTracksToPlaylistError403.kt
+public data class AddTracksToPlaylistError403(
+# com/example/api/models/AddTracksToPlaylistError429.kt
+public data class AddTracksToPlaylistError429(
 # com/example/api/models/AddTracksToPlaylistResponse.kt
 public data class AddTracksToPlaylistResponse(
 # com/example/api/models/AlbumBase.kt
@@ -304,6 +323,12 @@ public data class AuthorObject(
 public data class CategoryObject(
 # com/example/api/models/ChangePlaylistDetailsBody.kt
 public data class ChangePlaylistDetailsBody(
+# com/example/api/models/ChangePlaylistDetailsError401.kt
+public data class ChangePlaylistDetailsError401(
+# com/example/api/models/ChangePlaylistDetailsError403.kt
+public data class ChangePlaylistDetailsError403(
+# com/example/api/models/ChangePlaylistDetailsError429.kt
+public data class ChangePlaylistDetailsError429(
 # com/example/api/models/ChapterBase.kt
 public data class ChapterBase(
 # com/example/api/models/ChapterBaseReleaseDatePrecision.kt
@@ -314,18 +339,70 @@ public enum class ChapterBaseType(
 public typealias ChapterObject = JsonElement
 # com/example/api/models/ChapterRestrictionObject.kt
 public data class ChapterRestrictionObject(
+# com/example/api/models/CheckCurrentUserFollowsError401.kt
+public data class CheckCurrentUserFollowsError401(
+# com/example/api/models/CheckCurrentUserFollowsError403.kt
+public data class CheckCurrentUserFollowsError403(
+# com/example/api/models/CheckCurrentUserFollowsError429.kt
+public data class CheckCurrentUserFollowsError429(
 # com/example/api/models/CheckCurrentUserFollowsParamType.kt
 public enum class CheckCurrentUserFollowsParamType(
+# com/example/api/models/CheckIfUserFollowsPlaylistError401.kt
+public data class CheckIfUserFollowsPlaylistError401(
+# com/example/api/models/CheckIfUserFollowsPlaylistError403.kt
+public data class CheckIfUserFollowsPlaylistError403(
+# com/example/api/models/CheckIfUserFollowsPlaylistError429.kt
+public data class CheckIfUserFollowsPlaylistError429(
+# com/example/api/models/CheckUsersSavedAlbumsError401.kt
+public data class CheckUsersSavedAlbumsError401(
+# com/example/api/models/CheckUsersSavedAlbumsError403.kt
+public data class CheckUsersSavedAlbumsError403(
+# com/example/api/models/CheckUsersSavedAlbumsError429.kt
+public data class CheckUsersSavedAlbumsError429(
+# com/example/api/models/CheckUsersSavedAudiobooksError401.kt
+public data class CheckUsersSavedAudiobooksError401(
+# com/example/api/models/CheckUsersSavedAudiobooksError403.kt
+public data class CheckUsersSavedAudiobooksError403(
+# com/example/api/models/CheckUsersSavedAudiobooksError429.kt
+public data class CheckUsersSavedAudiobooksError429(
+# com/example/api/models/CheckUsersSavedEpisodesError401.kt
+public data class CheckUsersSavedEpisodesError401(
+# com/example/api/models/CheckUsersSavedEpisodesError403.kt
+public data class CheckUsersSavedEpisodesError403(
+# com/example/api/models/CheckUsersSavedEpisodesError429.kt
+public data class CheckUsersSavedEpisodesError429(
+# com/example/api/models/CheckUsersSavedShowsError401.kt
+public data class CheckUsersSavedShowsError401(
+# com/example/api/models/CheckUsersSavedShowsError403.kt
+public data class CheckUsersSavedShowsError403(
+# com/example/api/models/CheckUsersSavedShowsError429.kt
+public data class CheckUsersSavedShowsError429(
+# com/example/api/models/CheckUsersSavedTracksError401.kt
+public data class CheckUsersSavedTracksError401(
+# com/example/api/models/CheckUsersSavedTracksError403.kt
+public data class CheckUsersSavedTracksError403(
+# com/example/api/models/CheckUsersSavedTracksError429.kt
+public data class CheckUsersSavedTracksError429(
 # com/example/api/models/ContextObject.kt
 public data class ContextObject(
 # com/example/api/models/CopyrightObject.kt
 public data class CopyrightObject(
 # com/example/api/models/CreatePlaylistBody.kt
 public data class CreatePlaylistBody(
+# com/example/api/models/CreatePlaylistError401.kt
+public data class CreatePlaylistError401(
+# com/example/api/models/CreatePlaylistError403.kt
+public data class CreatePlaylistError403(
+# com/example/api/models/CreatePlaylistError429.kt
+public data class CreatePlaylistError429(
 # com/example/api/models/CurrentlyPlayingContextObject.kt
 public data class CurrentlyPlayingContextObject(
+# com/example/api/models/CurrentlyPlayingContextObjectItem.kt
+public sealed interface CurrentlyPlayingContextObjectItem {
 # com/example/api/models/CurrentlyPlayingObject.kt
 public data class CurrentlyPlayingObject(
+# com/example/api/models/CurrentlyPlayingObjectItem.kt
+public sealed interface CurrentlyPlayingObjectItem {
 # com/example/api/models/CursorObject.kt
 public data class CursorObject(
 # com/example/api/models/CursorPagingObject.kt
@@ -360,48 +437,360 @@ public data class ExternalIdObject(
 public data class ExternalUrlObject(
 # com/example/api/models/FollowArtistsUsersBody.kt
 public data class FollowArtistsUsersBody(
+# com/example/api/models/FollowArtistsUsersError401.kt
+public data class FollowArtistsUsersError401(
+# com/example/api/models/FollowArtistsUsersError403.kt
+public data class FollowArtistsUsersError403(
+# com/example/api/models/FollowArtistsUsersError429.kt
+public data class FollowArtistsUsersError429(
 # com/example/api/models/FollowArtistsUsersParamType.kt
 public enum class FollowArtistsUsersParamType(
 # com/example/api/models/FollowPlaylistBody.kt
 public data class FollowPlaylistBody(
+# com/example/api/models/FollowPlaylistError401.kt
+public data class FollowPlaylistError401(
+# com/example/api/models/FollowPlaylistError403.kt
+public data class FollowPlaylistError403(
+# com/example/api/models/FollowPlaylistError429.kt
+public data class FollowPlaylistError429(
 # com/example/api/models/FollowersObject.kt
 public data class FollowersObject(
+# com/example/api/models/GetACategoriesPlaylistsError401.kt
+public data class GetACategoriesPlaylistsError401(
+# com/example/api/models/GetACategoriesPlaylistsError403.kt
+public data class GetACategoriesPlaylistsError403(
+# com/example/api/models/GetACategoriesPlaylistsError429.kt
+public data class GetACategoriesPlaylistsError429(
+# com/example/api/models/GetACategoryError401.kt
+public data class GetACategoryError401(
+# com/example/api/models/GetACategoryError403.kt
+public data class GetACategoryError403(
+# com/example/api/models/GetACategoryError429.kt
+public data class GetACategoryError429(
+# com/example/api/models/GetAChapterError401.kt
+public data class GetAChapterError401(
+# com/example/api/models/GetAChapterError403.kt
+public data class GetAChapterError403(
+# com/example/api/models/GetAChapterError429.kt
+public data class GetAChapterError429(
+# com/example/api/models/GetAListOfCurrentUsersPlaylistsError401.kt
+public data class GetAListOfCurrentUsersPlaylistsError401(
+# com/example/api/models/GetAListOfCurrentUsersPlaylistsError403.kt
+public data class GetAListOfCurrentUsersPlaylistsError403(
+# com/example/api/models/GetAListOfCurrentUsersPlaylistsError429.kt
+public data class GetAListOfCurrentUsersPlaylistsError429(
+# com/example/api/models/GetAShowError401.kt
+public data class GetAShowError401(
+# com/example/api/models/GetAShowError403.kt
+public data class GetAShowError403(
+# com/example/api/models/GetAShowError429.kt
+public data class GetAShowError429(
+# com/example/api/models/GetAShowsEpisodesError401.kt
+public data class GetAShowsEpisodesError401(
+# com/example/api/models/GetAShowsEpisodesError403.kt
+public data class GetAShowsEpisodesError403(
+# com/example/api/models/GetAShowsEpisodesError429.kt
+public data class GetAShowsEpisodesError429(
+# com/example/api/models/GetAUsersAvailableDevicesError401.kt
+public data class GetAUsersAvailableDevicesError401(
+# com/example/api/models/GetAUsersAvailableDevicesError403.kt
+public data class GetAUsersAvailableDevicesError403(
+# com/example/api/models/GetAUsersAvailableDevicesError429.kt
+public data class GetAUsersAvailableDevicesError429(
 # com/example/api/models/GetAUsersAvailableDevicesResponse.kt
 public data class GetAUsersAvailableDevicesResponse(
+# com/example/api/models/GetAnAlbumError401.kt
+public data class GetAnAlbumError401(
+# com/example/api/models/GetAnAlbumError403.kt
+public data class GetAnAlbumError403(
+# com/example/api/models/GetAnAlbumError429.kt
+public data class GetAnAlbumError429(
+# com/example/api/models/GetAnAlbumsTracksError401.kt
+public data class GetAnAlbumsTracksError401(
+# com/example/api/models/GetAnAlbumsTracksError403.kt
+public data class GetAnAlbumsTracksError403(
+# com/example/api/models/GetAnAlbumsTracksError429.kt
+public data class GetAnAlbumsTracksError429(
+# com/example/api/models/GetAnArtistError401.kt
+public data class GetAnArtistError401(
+# com/example/api/models/GetAnArtistError403.kt
+public data class GetAnArtistError403(
+# com/example/api/models/GetAnArtistError429.kt
+public data class GetAnArtistError429(
+# com/example/api/models/GetAnArtistsAlbumsError401.kt
+public data class GetAnArtistsAlbumsError401(
+# com/example/api/models/GetAnArtistsAlbumsError403.kt
+public data class GetAnArtistsAlbumsError403(
+# com/example/api/models/GetAnArtistsAlbumsError429.kt
+public data class GetAnArtistsAlbumsError429(
+# com/example/api/models/GetAnArtistsRelatedArtistsError401.kt
+public data class GetAnArtistsRelatedArtistsError401(
+# com/example/api/models/GetAnArtistsRelatedArtistsError403.kt
+public data class GetAnArtistsRelatedArtistsError403(
+# com/example/api/models/GetAnArtistsRelatedArtistsError429.kt
+public data class GetAnArtistsRelatedArtistsError429(
 # com/example/api/models/GetAnArtistsRelatedArtistsResponse.kt
 public data class GetAnArtistsRelatedArtistsResponse(
+# com/example/api/models/GetAnArtistsTopTracksError401.kt
+public data class GetAnArtistsTopTracksError401(
+# com/example/api/models/GetAnArtistsTopTracksError403.kt
+public data class GetAnArtistsTopTracksError403(
+# com/example/api/models/GetAnArtistsTopTracksError429.kt
+public data class GetAnArtistsTopTracksError429(
 # com/example/api/models/GetAnArtistsTopTracksResponse.kt
 public data class GetAnArtistsTopTracksResponse(
+# com/example/api/models/GetAnAudiobookError401.kt
+public data class GetAnAudiobookError401(
+# com/example/api/models/GetAnAudiobookError403.kt
+public data class GetAnAudiobookError403(
+# com/example/api/models/GetAnAudiobookError429.kt
+public data class GetAnAudiobookError429(
+# com/example/api/models/GetAnEpisodeError401.kt
+public data class GetAnEpisodeError401(
+# com/example/api/models/GetAnEpisodeError403.kt
+public data class GetAnEpisodeError403(
+# com/example/api/models/GetAnEpisodeError429.kt
+public data class GetAnEpisodeError429(
+# com/example/api/models/GetAudioAnalysisError401.kt
+public data class GetAudioAnalysisError401(
+# com/example/api/models/GetAudioAnalysisError403.kt
+public data class GetAudioAnalysisError403(
+# com/example/api/models/GetAudioAnalysisError429.kt
+public data class GetAudioAnalysisError429(
+# com/example/api/models/GetAudioFeaturesError401.kt
+public data class GetAudioFeaturesError401(
+# com/example/api/models/GetAudioFeaturesError403.kt
+public data class GetAudioFeaturesError403(
+# com/example/api/models/GetAudioFeaturesError429.kt
+public data class GetAudioFeaturesError429(
+# com/example/api/models/GetAudiobookChaptersError401.kt
+public data class GetAudiobookChaptersError401(
+# com/example/api/models/GetAudiobookChaptersError403.kt
+public data class GetAudiobookChaptersError403(
+# com/example/api/models/GetAudiobookChaptersError429.kt
+public data class GetAudiobookChaptersError429(
+# com/example/api/models/GetAvailableMarketsError401.kt
+public data class GetAvailableMarketsError401(
+# com/example/api/models/GetAvailableMarketsError403.kt
+public data class GetAvailableMarketsError403(
+# com/example/api/models/GetAvailableMarketsError429.kt
+public data class GetAvailableMarketsError429(
 # com/example/api/models/GetAvailableMarketsResponse.kt
 public data class GetAvailableMarketsResponse(
+# com/example/api/models/GetCategoriesError401.kt
+public data class GetCategoriesError401(
+# com/example/api/models/GetCategoriesError403.kt
+public data class GetCategoriesError403(
+# com/example/api/models/GetCategoriesError429.kt
+public data class GetCategoriesError429(
 # com/example/api/models/GetCategoriesResponse.kt
 public data class GetCategoriesResponse(
+# com/example/api/models/GetCurrentUsersProfileError401.kt
+public data class GetCurrentUsersProfileError401(
+# com/example/api/models/GetCurrentUsersProfileError403.kt
+public data class GetCurrentUsersProfileError403(
+# com/example/api/models/GetCurrentUsersProfileError429.kt
+public data class GetCurrentUsersProfileError429(
+# com/example/api/models/GetFeaturedPlaylistsError401.kt
+public data class GetFeaturedPlaylistsError401(
+# com/example/api/models/GetFeaturedPlaylistsError403.kt
+public data class GetFeaturedPlaylistsError403(
+# com/example/api/models/GetFeaturedPlaylistsError429.kt
+public data class GetFeaturedPlaylistsError429(
+# com/example/api/models/GetFollowedError401.kt
+public data class GetFollowedError401(
+# com/example/api/models/GetFollowedError403.kt
+public data class GetFollowedError403(
+# com/example/api/models/GetFollowedError429.kt
+public data class GetFollowedError429(
 # com/example/api/models/GetFollowedParamType.kt
 public enum class GetFollowedParamType(
 # com/example/api/models/GetFollowedResponse.kt
 public data class GetFollowedResponse(
+# com/example/api/models/GetInformationAboutTheUsersCurrentPlaybackError401.kt
+public data class GetInformationAboutTheUsersCurrentPlaybackError401(
+# com/example/api/models/GetInformationAboutTheUsersCurrentPlaybackError403.kt
+public data class GetInformationAboutTheUsersCurrentPlaybackError403(
+# com/example/api/models/GetInformationAboutTheUsersCurrentPlaybackError429.kt
+public data class GetInformationAboutTheUsersCurrentPlaybackError429(
 # com/example/api/models/GetInformationAboutTheUsersCurrentPlaybackResponse.kt
 public sealed class GetInformationAboutTheUsersCurrentPlaybackResponse {
+# com/example/api/models/GetListUsersPlaylistsError401.kt
+public data class GetListUsersPlaylistsError401(
+# com/example/api/models/GetListUsersPlaylistsError403.kt
+public data class GetListUsersPlaylistsError403(
+# com/example/api/models/GetListUsersPlaylistsError429.kt
+public data class GetListUsersPlaylistsError429(
+# com/example/api/models/GetMultipleAlbumsError401.kt
+public data class GetMultipleAlbumsError401(
+# com/example/api/models/GetMultipleAlbumsError403.kt
+public data class GetMultipleAlbumsError403(
+# com/example/api/models/GetMultipleAlbumsError429.kt
+public data class GetMultipleAlbumsError429(
 # com/example/api/models/GetMultipleAlbumsResponse.kt
 public data class GetMultipleAlbumsResponse(
+# com/example/api/models/GetMultipleArtistsError401.kt
+public data class GetMultipleArtistsError401(
+# com/example/api/models/GetMultipleArtistsError403.kt
+public data class GetMultipleArtistsError403(
+# com/example/api/models/GetMultipleArtistsError429.kt
+public data class GetMultipleArtistsError429(
 # com/example/api/models/GetMultipleArtistsResponse.kt
 public data class GetMultipleArtistsResponse(
+# com/example/api/models/GetMultipleAudiobooksError401.kt
+public data class GetMultipleAudiobooksError401(
+# com/example/api/models/GetMultipleAudiobooksError403.kt
+public data class GetMultipleAudiobooksError403(
+# com/example/api/models/GetMultipleAudiobooksError429.kt
+public data class GetMultipleAudiobooksError429(
 # com/example/api/models/GetMultipleAudiobooksResponse.kt
 public data class GetMultipleAudiobooksResponse(
+# com/example/api/models/GetMultipleEpisodesError401.kt
+public data class GetMultipleEpisodesError401(
+# com/example/api/models/GetMultipleEpisodesError403.kt
+public data class GetMultipleEpisodesError403(
+# com/example/api/models/GetMultipleEpisodesError429.kt
+public data class GetMultipleEpisodesError429(
 # com/example/api/models/GetMultipleEpisodesResponse.kt
 public data class GetMultipleEpisodesResponse(
+# com/example/api/models/GetMultipleShowsError401.kt
+public data class GetMultipleShowsError401(
+# com/example/api/models/GetMultipleShowsError403.kt
+public data class GetMultipleShowsError403(
+# com/example/api/models/GetMultipleShowsError429.kt
+public data class GetMultipleShowsError429(
 # com/example/api/models/GetMultipleShowsResponse.kt
 public data class GetMultipleShowsResponse(
+# com/example/api/models/GetNewReleasesError401.kt
+public data class GetNewReleasesError401(
+# com/example/api/models/GetNewReleasesError403.kt
+public data class GetNewReleasesError403(
+# com/example/api/models/GetNewReleasesError429.kt
+public data class GetNewReleasesError429(
 # com/example/api/models/GetNewReleasesResponse.kt
 public data class GetNewReleasesResponse(
+# com/example/api/models/GetPlaylistCoverError401.kt
+public data class GetPlaylistCoverError401(
+# com/example/api/models/GetPlaylistCoverError403.kt
+public data class GetPlaylistCoverError403(
+# com/example/api/models/GetPlaylistCoverError429.kt
+public data class GetPlaylistCoverError429(
+# com/example/api/models/GetPlaylistError401.kt
+public data class GetPlaylistError401(
+# com/example/api/models/GetPlaylistError403.kt
+public data class GetPlaylistError403(
+# com/example/api/models/GetPlaylistError429.kt
+public data class GetPlaylistError429(
+# com/example/api/models/GetPlaylistsTracksError401.kt
+public data class GetPlaylistsTracksError401(
+# com/example/api/models/GetPlaylistsTracksError403.kt
+public data class GetPlaylistsTracksError403(
+# com/example/api/models/GetPlaylistsTracksError429.kt
+public data class GetPlaylistsTracksError429(
+# com/example/api/models/GetQueueError401.kt
+public data class GetQueueError401(
+# com/example/api/models/GetQueueError403.kt
+public data class GetQueueError403(
+# com/example/api/models/GetQueueError429.kt
+public data class GetQueueError429(
+# com/example/api/models/GetRecentlyPlayedError401.kt
+public data class GetRecentlyPlayedError401(
+# com/example/api/models/GetRecentlyPlayedError403.kt
+public data class GetRecentlyPlayedError403(
+# com/example/api/models/GetRecentlyPlayedError429.kt
+public data class GetRecentlyPlayedError429(
+# com/example/api/models/GetRecommendationGenresError401.kt
+public data class GetRecommendationGenresError401(
+# com/example/api/models/GetRecommendationGenresError403.kt
+public data class GetRecommendationGenresError403(
+# com/example/api/models/GetRecommendationGenresError429.kt
+public data class GetRecommendationGenresError429(
 # com/example/api/models/GetRecommendationGenresResponse.kt
 public data class GetRecommendationGenresResponse(
+# com/example/api/models/GetRecommendationsError401.kt
+public data class GetRecommendationsError401(
+# com/example/api/models/GetRecommendationsError403.kt
+public data class GetRecommendationsError403(
+# com/example/api/models/GetRecommendationsError429.kt
+public data class GetRecommendationsError429(
+# com/example/api/models/GetSeveralAudioFeaturesError401.kt
+public data class GetSeveralAudioFeaturesError401(
+# com/example/api/models/GetSeveralAudioFeaturesError403.kt
+public data class GetSeveralAudioFeaturesError403(
+# com/example/api/models/GetSeveralAudioFeaturesError429.kt
+public data class GetSeveralAudioFeaturesError429(
 # com/example/api/models/GetSeveralAudioFeaturesResponse.kt
 public data class GetSeveralAudioFeaturesResponse(
+# com/example/api/models/GetSeveralChaptersError401.kt
+public data class GetSeveralChaptersError401(
+# com/example/api/models/GetSeveralChaptersError403.kt
+public data class GetSeveralChaptersError403(
+# com/example/api/models/GetSeveralChaptersError429.kt
+public data class GetSeveralChaptersError429(
 # com/example/api/models/GetSeveralChaptersResponse.kt
 public data class GetSeveralChaptersResponse(
+# com/example/api/models/GetSeveralTracksError401.kt
+public data class GetSeveralTracksError401(
+# com/example/api/models/GetSeveralTracksError403.kt
+public data class GetSeveralTracksError403(
+# com/example/api/models/GetSeveralTracksError429.kt
+public data class GetSeveralTracksError429(
 # com/example/api/models/GetSeveralTracksResponse.kt
 public data class GetSeveralTracksResponse(
+# com/example/api/models/GetTheUsersCurrentlyPlayingTrackError401.kt
+public data class GetTheUsersCurrentlyPlayingTrackError401(
+# com/example/api/models/GetTheUsersCurrentlyPlayingTrackError403.kt
+public data class GetTheUsersCurrentlyPlayingTrackError403(
+# com/example/api/models/GetTheUsersCurrentlyPlayingTrackError429.kt
+public data class GetTheUsersCurrentlyPlayingTrackError429(
+# com/example/api/models/GetTrackError401.kt
+public data class GetTrackError401(
+# com/example/api/models/GetTrackError403.kt
+public data class GetTrackError403(
+# com/example/api/models/GetTrackError429.kt
+public data class GetTrackError429(
+# com/example/api/models/GetUsersProfileError401.kt
+public data class GetUsersProfileError401(
+# com/example/api/models/GetUsersProfileError403.kt
+public data class GetUsersProfileError403(
+# com/example/api/models/GetUsersProfileError429.kt
+public data class GetUsersProfileError429(
+# com/example/api/models/GetUsersSavedAlbumsError401.kt
+public data class GetUsersSavedAlbumsError401(
+# com/example/api/models/GetUsersSavedAlbumsError403.kt
+public data class GetUsersSavedAlbumsError403(
+# com/example/api/models/GetUsersSavedAlbumsError429.kt
+public data class GetUsersSavedAlbumsError429(
+# com/example/api/models/GetUsersSavedAudiobooksError401.kt
+public data class GetUsersSavedAudiobooksError401(
+# com/example/api/models/GetUsersSavedAudiobooksError403.kt
+public data class GetUsersSavedAudiobooksError403(
+# com/example/api/models/GetUsersSavedAudiobooksError429.kt
+public data class GetUsersSavedAudiobooksError429(
+# com/example/api/models/GetUsersSavedEpisodesError401.kt
+public data class GetUsersSavedEpisodesError401(
+# com/example/api/models/GetUsersSavedEpisodesError403.kt
+public data class GetUsersSavedEpisodesError403(
+# com/example/api/models/GetUsersSavedEpisodesError429.kt
+public data class GetUsersSavedEpisodesError429(
+# com/example/api/models/GetUsersSavedShowsError401.kt
+public data class GetUsersSavedShowsError401(
+# com/example/api/models/GetUsersSavedShowsError403.kt
+public data class GetUsersSavedShowsError403(
+# com/example/api/models/GetUsersSavedShowsError429.kt
+public data class GetUsersSavedShowsError429(
+# com/example/api/models/GetUsersSavedTracksError401.kt
+public data class GetUsersSavedTracksError401(
+# com/example/api/models/GetUsersSavedTracksError403.kt
+public data class GetUsersSavedTracksError403(
+# com/example/api/models/GetUsersSavedTracksError429.kt
+public data class GetUsersSavedTracksError429(
+# com/example/api/models/GetUsersTopArtistsAndTracksError401.kt
+public data class GetUsersTopArtistsAndTracksError401(
+# com/example/api/models/GetUsersTopArtistsAndTracksError403.kt
+public data class GetUsersTopArtistsAndTracksError403(
+# com/example/api/models/GetUsersTopArtistsAndTracksError429.kt
+public data class GetUsersTopArtistsAndTracksError429(
 # com/example/api/models/GetUsersTopArtistsAndTracksParamType.kt
 public enum class GetUsersTopArtistsAndTracksParamType(
 # com/example/api/models/ImageObject.kt
@@ -450,6 +839,12 @@ public typealias PagingSimplifiedShowObject = JsonElement
 public typealias PagingSimplifiedTrackObject = JsonElement
 # com/example/api/models/PagingTrackObject.kt
 public typealias PagingTrackObject = JsonElement
+# com/example/api/models/PauseAUsersPlaybackError401.kt
+public data class PauseAUsersPlaybackError401(
+# com/example/api/models/PauseAUsersPlaybackError403.kt
+public data class PauseAUsersPlaybackError403(
+# com/example/api/models/PauseAUsersPlaybackError429.kt
+public data class PauseAUsersPlaybackError429(
 # com/example/api/models/PlayHistoryObject.kt
 public data class PlayHistoryObject(
 # com/example/api/models/PlayerErrorObject.kt
@@ -462,6 +857,8 @@ public data class PlaylistObject(
 public typealias PlaylistOwnerObject = JsonElement
 # com/example/api/models/PlaylistTrackObject.kt
 public data class PlaylistTrackObject(
+# com/example/api/models/PlaylistTrackObjectTrack.kt
+public sealed interface PlaylistTrackObjectTrack {
 # com/example/api/models/PlaylistTracksRefObject.kt
 public data class PlaylistTracksRefObject(
 # com/example/api/models/PlaylistUserObject.kt
@@ -476,34 +873,110 @@ public data class PublicUserObject(
 public enum class PublicUserObjectType(
 # com/example/api/models/QueueObject.kt
 public data class QueueObject(
+# com/example/api/models/QueueObjectCurrentlyPlaying.kt
+public sealed interface QueueObjectCurrentlyPlaying {
+# com/example/api/models/QueueObjectQueue.kt
+public sealed interface QueueObjectQueue {
 # com/example/api/models/RecommendationSeedObject.kt
 public data class RecommendationSeedObject(
 # com/example/api/models/RecommendationsObject.kt
 public data class RecommendationsObject(
 # com/example/api/models/RemoveAlbumsUserBody.kt
 public data class RemoveAlbumsUserBody(
+# com/example/api/models/RemoveAlbumsUserError401.kt
+public data class RemoveAlbumsUserError401(
+# com/example/api/models/RemoveAlbumsUserError403.kt
+public data class RemoveAlbumsUserError403(
+# com/example/api/models/RemoveAlbumsUserError429.kt
+public data class RemoveAlbumsUserError429(
+# com/example/api/models/RemoveAudiobooksUserError401.kt
+public data class RemoveAudiobooksUserError401(
+# com/example/api/models/RemoveAudiobooksUserError403.kt
+public data class RemoveAudiobooksUserError403(
+# com/example/api/models/RemoveAudiobooksUserError429.kt
+public data class RemoveAudiobooksUserError429(
 # com/example/api/models/RemoveEpisodesUserBody.kt
 public data class RemoveEpisodesUserBody(
+# com/example/api/models/RemoveEpisodesUserError401.kt
+public data class RemoveEpisodesUserError401(
+# com/example/api/models/RemoveEpisodesUserError403.kt
+public data class RemoveEpisodesUserError403(
+# com/example/api/models/RemoveEpisodesUserError429.kt
+public data class RemoveEpisodesUserError429(
+# com/example/api/models/RemoveShowsUserError401.kt
+public data class RemoveShowsUserError401(
+# com/example/api/models/RemoveShowsUserError403.kt
+public data class RemoveShowsUserError403(
+# com/example/api/models/RemoveShowsUserError429.kt
+public data class RemoveShowsUserError429(
 # com/example/api/models/RemoveTracksPlaylistBody.kt
 public data class RemoveTracksPlaylistBody(
 # com/example/api/models/RemoveTracksPlaylistBodyTracks.kt
 public data class RemoveTracksPlaylistBodyTracks(
+# com/example/api/models/RemoveTracksPlaylistError401.kt
+public data class RemoveTracksPlaylistError401(
+# com/example/api/models/RemoveTracksPlaylistError403.kt
+public data class RemoveTracksPlaylistError403(
+# com/example/api/models/RemoveTracksPlaylistError429.kt
+public data class RemoveTracksPlaylistError429(
 # com/example/api/models/RemoveTracksPlaylistResponse.kt
 public data class RemoveTracksPlaylistResponse(
 # com/example/api/models/RemoveTracksUserBody.kt
 public data class RemoveTracksUserBody(
+# com/example/api/models/RemoveTracksUserError401.kt
+public data class RemoveTracksUserError401(
+# com/example/api/models/RemoveTracksUserError403.kt
+public data class RemoveTracksUserError403(
+# com/example/api/models/RemoveTracksUserError429.kt
+public data class RemoveTracksUserError429(
 # com/example/api/models/ReorderOrReplacePlaylistsTracksBody.kt
 public data class ReorderOrReplacePlaylistsTracksBody(
+# com/example/api/models/ReorderOrReplacePlaylistsTracksError401.kt
+public data class ReorderOrReplacePlaylistsTracksError401(
+# com/example/api/models/ReorderOrReplacePlaylistsTracksError403.kt
+public data class ReorderOrReplacePlaylistsTracksError403(
+# com/example/api/models/ReorderOrReplacePlaylistsTracksError429.kt
+public data class ReorderOrReplacePlaylistsTracksError429(
 # com/example/api/models/ReorderOrReplacePlaylistsTracksResponse.kt
 public data class ReorderOrReplacePlaylistsTracksResponse(
 # com/example/api/models/ResumePointObject.kt
 public data class ResumePointObject(
 # com/example/api/models/SaveAlbumsUserBody.kt
 public data class SaveAlbumsUserBody(
+# com/example/api/models/SaveAlbumsUserError401.kt
+public data class SaveAlbumsUserError401(
+# com/example/api/models/SaveAlbumsUserError403.kt
+public data class SaveAlbumsUserError403(
+# com/example/api/models/SaveAlbumsUserError429.kt
+public data class SaveAlbumsUserError429(
+# com/example/api/models/SaveAudiobooksUserError401.kt
+public data class SaveAudiobooksUserError401(
+# com/example/api/models/SaveAudiobooksUserError403.kt
+public data class SaveAudiobooksUserError403(
+# com/example/api/models/SaveAudiobooksUserError429.kt
+public data class SaveAudiobooksUserError429(
 # com/example/api/models/SaveEpisodesUserBody.kt
 public data class SaveEpisodesUserBody(
+# com/example/api/models/SaveEpisodesUserError401.kt
+public data class SaveEpisodesUserError401(
+# com/example/api/models/SaveEpisodesUserError403.kt
+public data class SaveEpisodesUserError403(
+# com/example/api/models/SaveEpisodesUserError429.kt
+public data class SaveEpisodesUserError429(
+# com/example/api/models/SaveShowsUserError401.kt
+public data class SaveShowsUserError401(
+# com/example/api/models/SaveShowsUserError403.kt
+public data class SaveShowsUserError403(
+# com/example/api/models/SaveShowsUserError429.kt
+public data class SaveShowsUserError429(
 # com/example/api/models/SaveTracksUserBody.kt
 public data class SaveTracksUserBody(
+# com/example/api/models/SaveTracksUserError401.kt
+public data class SaveTracksUserError401(
+# com/example/api/models/SaveTracksUserError403.kt
+public data class SaveTracksUserError403(
+# com/example/api/models/SaveTracksUserError429.kt
+public data class SaveTracksUserError429(
 # com/example/api/models/SavedAlbumObject.kt
 public data class SavedAlbumObject(
 # com/example/api/models/SavedEpisodeObject.kt
@@ -512,6 +985,12 @@ public data class SavedEpisodeObject(
 public data class SavedShowObject(
 # com/example/api/models/SavedTrackObject.kt
 public data class SavedTrackObject(
+# com/example/api/models/SearchError401.kt
+public data class SearchError401(
+# com/example/api/models/SearchError403.kt
+public data class SearchError403(
+# com/example/api/models/SearchError429.kt
+public data class SearchError429(
 # com/example/api/models/SearchParamIncludeExternal.kt
 public enum class SearchParamIncludeExternal(
 # com/example/api/models/SearchParamType.kt
@@ -522,8 +1001,26 @@ public data class SearchResponse(
 public data class SectionObject(
 # com/example/api/models/SectionObjectMode.kt
 public typealias SectionObjectMode = Int
+# com/example/api/models/SeekToPositionInCurrentlyPlayingTrackError401.kt
+public data class SeekToPositionInCurrentlyPlayingTrackError401(
+# com/example/api/models/SeekToPositionInCurrentlyPlayingTrackError403.kt
+public data class SeekToPositionInCurrentlyPlayingTrackError403(
+# com/example/api/models/SeekToPositionInCurrentlyPlayingTrackError429.kt
+public data class SeekToPositionInCurrentlyPlayingTrackError429(
 # com/example/api/models/SegmentObject.kt
 public data class SegmentObject(
+# com/example/api/models/SetRepeatModeOnUsersPlaybackError401.kt
+public data class SetRepeatModeOnUsersPlaybackError401(
+# com/example/api/models/SetRepeatModeOnUsersPlaybackError403.kt
+public data class SetRepeatModeOnUsersPlaybackError403(
+# com/example/api/models/SetRepeatModeOnUsersPlaybackError429.kt
+public data class SetRepeatModeOnUsersPlaybackError429(
+# com/example/api/models/SetVolumeForUsersPlaybackError401.kt
+public data class SetVolumeForUsersPlaybackError401(
+# com/example/api/models/SetVolumeForUsersPlaybackError403.kt
+public data class SetVolumeForUsersPlaybackError403(
+# com/example/api/models/SetVolumeForUsersPlaybackError429.kt
+public data class SetVolumeForUsersPlaybackError429(
 # com/example/api/models/ShowBase.kt
 public data class ShowBase(
 # com/example/api/models/ShowBaseType.kt
@@ -548,14 +1045,38 @@ public data class SimplifiedPlaylistObject(
 public typealias SimplifiedShowObject = JsonElement
 # com/example/api/models/SimplifiedTrackObject.kt
 public data class SimplifiedTrackObject(
+# com/example/api/models/SkipUsersPlaybackToNextTrackError401.kt
+public data class SkipUsersPlaybackToNextTrackError401(
+# com/example/api/models/SkipUsersPlaybackToNextTrackError403.kt
+public data class SkipUsersPlaybackToNextTrackError403(
+# com/example/api/models/SkipUsersPlaybackToNextTrackError429.kt
+public data class SkipUsersPlaybackToNextTrackError429(
+# com/example/api/models/SkipUsersPlaybackToPreviousTrackError401.kt
+public data class SkipUsersPlaybackToPreviousTrackError401(
+# com/example/api/models/SkipUsersPlaybackToPreviousTrackError403.kt
+public data class SkipUsersPlaybackToPreviousTrackError403(
+# com/example/api/models/SkipUsersPlaybackToPreviousTrackError429.kt
+public data class SkipUsersPlaybackToPreviousTrackError429(
 # com/example/api/models/StartAUsersPlaybackBody.kt
 public data class StartAUsersPlaybackBody(
+# com/example/api/models/StartAUsersPlaybackError401.kt
+public data class StartAUsersPlaybackError401(
+# com/example/api/models/StartAUsersPlaybackError403.kt
+public data class StartAUsersPlaybackError403(
+# com/example/api/models/StartAUsersPlaybackError429.kt
+public data class StartAUsersPlaybackError429(
 # com/example/api/models/Tempo.kt
 public typealias Tempo = Float
 # com/example/api/models/TimeIntervalObject.kt
 public data class TimeIntervalObject(
 # com/example/api/models/TimeSignature.kt
 public typealias TimeSignature = Int
+# com/example/api/models/ToggleShuffleForUsersPlaybackError401.kt
+public data class ToggleShuffleForUsersPlaybackError401(
+# com/example/api/models/ToggleShuffleForUsersPlaybackError403.kt
+public data class ToggleShuffleForUsersPlaybackError403(
+# com/example/api/models/ToggleShuffleForUsersPlaybackError429.kt
+public data class ToggleShuffleForUsersPlaybackError429(
 # com/example/api/models/TrackObject.kt
 public data class TrackObject(
 # com/example/api/models/TrackObjectType.kt
@@ -564,9 +1085,33 @@ public enum class TrackObjectType(
 public data class TrackRestrictionObject(
 # com/example/api/models/TransferAUsersPlaybackBody.kt
 public data class TransferAUsersPlaybackBody(
+# com/example/api/models/TransferAUsersPlaybackError401.kt
+public data class TransferAUsersPlaybackError401(
+# com/example/api/models/TransferAUsersPlaybackError403.kt
+public data class TransferAUsersPlaybackError403(
+# com/example/api/models/TransferAUsersPlaybackError429.kt
+public data class TransferAUsersPlaybackError429(
 # com/example/api/models/TuneableTrackObject.kt
 public data class TuneableTrackObject(
 # com/example/api/models/UnfollowArtistsUsersBody.kt
 public data class UnfollowArtistsUsersBody(
+# com/example/api/models/UnfollowArtistsUsersError401.kt
+public data class UnfollowArtistsUsersError401(
+# com/example/api/models/UnfollowArtistsUsersError403.kt
+public data class UnfollowArtistsUsersError403(
+# com/example/api/models/UnfollowArtistsUsersError429.kt
+public data class UnfollowArtistsUsersError429(
 # com/example/api/models/UnfollowArtistsUsersParamType.kt
 public enum class UnfollowArtistsUsersParamType(
+# com/example/api/models/UnfollowPlaylistError401.kt
+public data class UnfollowPlaylistError401(
+# com/example/api/models/UnfollowPlaylistError403.kt
+public data class UnfollowPlaylistError403(
+# com/example/api/models/UnfollowPlaylistError429.kt
+public data class UnfollowPlaylistError429(
+# com/example/api/models/UploadCustomPlaylistCoverError401.kt
+public data class UploadCustomPlaylistCoverError401(
+# com/example/api/models/UploadCustomPlaylistCoverError403.kt
+public data class UploadCustomPlaylistCoverError403(
+# com/example/api/models/UploadCustomPlaylistCoverError429.kt
+public data class UploadCustomPlaylistCoverError429(

@@ -10,7 +10,7 @@ extension PetAPI {
   }
 
   /// POST /pet
-  public func addPetWithResponse(body: Pet) async throws -> (Pet, HTTPURLResponse) {
+  public func addPetWithResponse(body: Pet) async throws -> APIResult<Pet> {
     return try await self.addPetWithResponse(body: body, options: RequestOptions())
   }
 
@@ -20,7 +20,7 @@ extension PetAPI {
   }
 
   /// PUT /pet
-  public func updatePetWithResponse(body: Pet) async throws -> (Pet, HTTPURLResponse) {
+  public func updatePetWithResponse(body: Pet) async throws -> APIResult<Pet> {
     return try await self.updatePetWithResponse(body: body, options: RequestOptions())
   }
 
@@ -32,7 +32,7 @@ extension PetAPI {
   /// GET /pet/findByStatus
   public func findPetsByStatusWithResponse(
     status: FindPetsByStatusParamStatus
-  ) async throws -> ([Pet], HTTPURLResponse) {
+  ) async throws -> APIResult<[Pet]> {
     return try await self.findPetsByStatusWithResponse(status: status, options: RequestOptions())
   }
 
@@ -42,7 +42,7 @@ extension PetAPI {
   }
 
   /// GET /pet/findByTags
-  public func findPetsByTagsWithResponse(tags: [String]) async throws -> ([Pet], HTTPURLResponse) {
+  public func findPetsByTagsWithResponse(tags: [String]) async throws -> APIResult<[Pet]> {
     return try await self.findPetsByTagsWithResponse(tags: tags, options: RequestOptions())
   }
 
@@ -52,7 +52,7 @@ extension PetAPI {
   }
 
   /// GET /pet/{petId}
-  public func getPetByIdWithResponse(petId: Int64) async throws -> (Pet, HTTPURLResponse) {
+  public func getPetByIdWithResponse(petId: Int64) async throws -> APIResult<Pet> {
     return try await self.getPetByIdWithResponse(petId: petId, options: RequestOptions())
   }
 
@@ -71,7 +71,7 @@ extension PetAPI {
     petId: Int64,
     name: String? = nil,
     status: String? = nil
-  ) async throws -> (Pet, HTTPURLResponse) {
+  ) async throws -> APIResult<Pet> {
     return try await self.updatePetWithFormWithResponse(
       petId: petId, name: name, status: status, options: RequestOptions())
   }
@@ -105,7 +105,7 @@ extension PetAPI {
     petId: Int64,
     additionalMetadata: String? = nil,
     body: Data
-  ) async throws -> (ApiResponse, HTTPURLResponse) {
+  ) async throws -> APIResult<ApiResponse> {
     return try await self.uploadFileWithResponse(
       petId: petId, additionalMetadata: additionalMetadata, body: body, options: RequestOptions())
   }
@@ -127,7 +127,7 @@ extension PetAPI {
     file: Data,
     title: String? = nil,
     description: String? = nil
-  ) async throws -> (ApiResponse, HTTPURLResponse) {
+  ) async throws -> APIResult<ApiResponse> {
     return try await self.uploadPetDocumentWithResponse(
       petId: petId, file: file, title: title, description: description, options: RequestOptions())
   }
@@ -140,7 +140,7 @@ extension PetAPI {
   /// POST /tags
   public func submitTagsWithResponse(
     body: SubmitTagsBody
-  ) async throws -> (SubmitTagsResponse, HTTPURLResponse) {
+  ) async throws -> APIResult<SubmitTagsResponse> {
     return try await self.submitTagsWithResponse(body: body, options: RequestOptions())
   }
 }

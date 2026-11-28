@@ -17,6 +17,9 @@ func (e *APIError) Unwrap() error { return e.Cause }
 func Wrap(kind APIErrorKind, cause error) *APIError {
 func HTTPError(statusCode int, body []byte) *APIError {
 func Unexpected(statusCode int, body []byte) *APIError {
+type errorDecoders map[string]func([]byte) (any, error)
+func decodeAs[T any](body []byte) (any, error) {
+func (d errorDecoders) decode(statusCode int, body []byte) any {
 # api_key_location.go
 type APIKeyLocation int
 const (
@@ -39,6 +42,7 @@ const (
 # request_options.go
 type RequestOptions struct {
 func (opts RequestOptions) applyTimeout(ctx context.Context) (context.Context, context.CancelFunc) {
+func optionsOf(options []RequestOptions) RequestOptions {
 # url_encoding.go
 var URLEncoding = urlEncoding{}
 type urlEncoding struct{}

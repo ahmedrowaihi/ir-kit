@@ -1,3 +1,3 @@
 rootProject.name = "petstore"
 
-include(":sdk", ":example")
+include(":example")

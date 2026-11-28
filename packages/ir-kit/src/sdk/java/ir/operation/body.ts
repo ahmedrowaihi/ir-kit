@@ -24,7 +24,6 @@ export function buildBodyParams(
       return flatParams(schema, ctx, true);
     case "form-urlencoded-object":
       return flatParams(schema, ctx, false);
-    case "json-opaque":
     case "opaque":
       return [jParam("body", jBytes)];
   }

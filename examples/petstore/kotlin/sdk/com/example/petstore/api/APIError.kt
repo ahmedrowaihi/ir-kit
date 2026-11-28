@@ -10,8 +10,8 @@ package com.example.petstore.api
  *  - `Transport(cause)`                  — OkHttp / network-layer failure
  *
  * Consumers `catch` and pattern-match. Bodies are surfaced as raw
- * `ByteArray` so callers can decode error envelopes themselves with the
- * codec they prefer.
+ * `ByteArray`; `payload` holds the body decoded as the type the spec
+ * declares for that status (e.g. `Error`), or null when it declares none.
  */
 public sealed class APIError(
     message: String? = null,
@@ -20,16 +20,19 @@ public sealed class APIError(
     public class ClientError(
         public val statusCode: Int,
         public val body: ByteArray,
+        public val payload: Any? = null,
     ) : APIError("Client error: $statusCode")
 
     public class ServerError(
         public val statusCode: Int,
         public val body: ByteArray,
+        public val payload: Any? = null,
     ) : APIError("Server error: $statusCode")
 
     public class UnexpectedStatus(
         public val statusCode: Int,
         public val body: ByteArray,
+        public val payload: Any? = null,
     ) : APIError("Unexpected status: $statusCode")
 
     public class DecodingFailed(

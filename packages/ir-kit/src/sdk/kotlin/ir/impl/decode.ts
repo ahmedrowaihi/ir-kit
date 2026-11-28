@@ -5,12 +5,14 @@ import {
   type KtStmt,
   type KtType,
   ktArg,
+  ktBinOp,
   ktCall,
   ktExprStmt,
   ktIdent,
   ktIntLit,
   ktMember,
   ktReturn,
+  ktStr,
   ktThrow,
   ktVal,
   ktWhen,
@@ -31,7 +33,7 @@ import { type SerializerAliases, serializerFor } from "./serializer.js";
  *  - Single 2xx, `Unit`               → `client.executeUnit(builder.build(), …)`
  *  - Single 2xx, `T`                  → `return client.execute(builder.build(), <ser>, …)`
  *  - Single 2xx, `Response`           → `return client.executeUnitWithResponse(builder.build(), …)`
- *  - Single 2xx, `Pair<T, Response>`  → `return client.executeWithResponse(builder.build(), <ser>, …)`
+ *  - Single 2xx, `APIResult<T>`  → `return client.executeWithResponse(builder.build(), <ser>, …)`
  *  - Multi 2xx (sealed-class)         → `client.executeRaw(...)` + `when (response.code)` switch, decode each case
  */
 export function buildSendAndDecodeStmts(
@@ -40,16 +42,28 @@ export function buildSendAndDecodeStmts(
 ): ReadonlyArray<KtStmt> {
   if (sig.responseCases.length > 0)
     return buildMultiResponseStmts(aliases, sig);
-  return buildSingleResponseStmts(sig.returnType, aliases);
+  return buildSingleResponseStmts(sig, aliases);
+}
+
+/** `errorTypes = mapOf("404" to Error.serializer(), …)`, when any. */
+function errorTypesArg(
+  sig: OperationSignature,
+  aliases: SerializerAliases,
+): KtCallArg[] {
+  if (sig.errorTypes.length === 0) return [];
+  const pairs = sig.errorTypes.map(({ status, type }) =>
+    ktArg(ktBinOp("to", ktStr(status), serializerFor(type, aliases))),
+  );
+  return [ktArg(ktCall(ktIdent("mapOf"), pairs), "errorTypes")];
 }
 
 // MARK: single-2xx
 
 function buildSingleResponseStmts(
-  returnType: KtType,
+  sig: OperationSignature,
   aliases: SerializerAliases,
 ): ReadonlyArray<KtStmt> {
-  const dispatch = classifyReturn(returnType);
+  const dispatch = classifyReturn(sig.returnType);
   const callee = ktMember(ktIdent("client"), dispatch.method);
   const args: KtCallArg[] = [
     ktArg(ktCall(ktMember(ktIdent("builder"), "build"), [])),
@@ -76,6 +90,7 @@ function buildSingleResponseStmts(
       ),
     );
   }
+  args.push(...errorTypesArg(sig, aliases));
   const call = ktCall(callee, args);
   return dispatch.discardResult ? [ktExprStmt(call)] : [ktReturn(call)];
 }
@@ -106,7 +121,7 @@ function classifyReturn(t: KtType): DispatchShape {
       discardResult: false,
     };
   }
-  if (typeName(t) === "Pair" && typeArgs(t).length > 0) {
+  if (typeName(t) === "APIResult" && typeArgs(t).length > 0) {
     return {
       method: "executeWithResponse",
       deserializerType: typeArgs(t)[0],
@@ -128,7 +143,7 @@ function buildMultiResponseStmts(
   aliases: SerializerAliases,
   sig: OperationSignature,
 ): ReadonlyArray<KtStmt> {
-  const wrapWithResponse = typeName(sig.returnType) === "Pair";
+  const wrapWithResponse = typeName(sig.returnType) === "APIResult";
   const sealedName = sig.sealedName ?? sig.ownerName;
   const args: KtCallArg[] = [
     ktArg(ktCall(ktMember(ktIdent("builder"), "build"), [])),
@@ -145,6 +160,7 @@ function buildMultiResponseStmts(
       ktMember(ktIdent("options"), "responseTransformer"),
       "responseTransformer",
     ),
+    ...errorTypesArg(sig, aliases),
   ];
   return [
     ktVal("raw", ktCall(ktMember(ktIdent("client"), "executeRaw"), args)),
@@ -205,5 +221,8 @@ function caseBody(
 
 function wrapResult(value: KtExpr, withResponse: boolean): KtExpr {
   if (!withResponse) return value;
-  return ktCall(ktIdent("Pair"), [ktArg(value), ktArg(ktIdent("response"))]);
+  return ktCall(ktIdent("APIResult"), [
+    ktArg(value),
+    ktArg(ktIdent("response")),
+  ]);
 }

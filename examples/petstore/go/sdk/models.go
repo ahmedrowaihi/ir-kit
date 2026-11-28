@@ -2,6 +2,11 @@ package petstore
 
 import "time"
 
+type Error struct {
+	Code    int32  `json:"code"`
+	Message string `json:"message"`
+}
+
 type CircleKind string
 
 const CircleKindCircle CircleKind = "circle"
@@ -105,6 +110,20 @@ type UpdateProfileBody struct {
 
 type UpdateProfileResponse struct {
 	Ok *bool `json:"ok,omitempty"`
+}
+
+// CreateShapeBody holds exactly one of: Circle, Rect. Set one field.
+type CreateShapeBody struct {
+	Circle *Circle
+	Rect   *Rect
+}
+
+func (u CreateShapeBody) MarshalJSON() ([]byte, error) {
+	return marshalOneOf(u.Circle, u.Rect)
+}
+
+func (u *CreateShapeBody) UnmarshalJSON(data []byte) error {
+	return unmarshalOneOf(data, "kind", []oneOfVariant{{Tag: "circle", Target: &u.Circle}, {Tag: "rect", Target: &u.Rect}})
 }
 
 type CreateShapeResponse struct {

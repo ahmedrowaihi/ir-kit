@@ -74,6 +74,10 @@ paths:
           description: Validation exception
         default:
           description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
       security:
         - petstore_auth:
             - write:pets
@@ -113,6 +117,10 @@ paths:
           description: Validation exception
         default:
           description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
       security:
         - petstore_auth:
             - write:pets
@@ -155,6 +163,10 @@ paths:
           description: Invalid status value
         default:
           description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
       security:
         - petstore_auth:
             - write:pets
@@ -194,6 +206,10 @@ paths:
           description: Invalid tag value
         default:
           description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
       security:
         - petstore_auth:
             - write:pets
@@ -229,6 +245,10 @@ paths:
           description: Pet not found
         default:
           description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
       security:
         - api_key: []
         - petstore_auth:
@@ -272,6 +292,10 @@ paths:
           description: Invalid input
         default:
           description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
       security:
         - petstore_auth:
             - write:pets
@@ -303,6 +327,10 @@ paths:
           description: Invalid pet value
         default:
           description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
       security:
         - petstore_auth:
             - write:pets
@@ -347,6 +375,10 @@ paths:
           description: Pet not found
         default:
           description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
       security:
         - petstore_auth:
             - write:pets
@@ -416,6 +448,10 @@ paths:
                   format: int32
         default:
           description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
       security:
         - api_key: []
   /store/order:
@@ -450,6 +486,10 @@ paths:
           description: Validation exception
         default:
           description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
   /store/order/{orderId}:
     get:
       tags:
@@ -482,6 +522,10 @@ paths:
           description: Order not found
         default:
           description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
     delete:
       tags:
         - store
@@ -506,6 +550,10 @@ paths:
           description: Order not found
         default:
           description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
   /user:
     post:
       tags:
@@ -538,6 +586,10 @@ paths:
                 $ref: '#/components/schemas/User'
         default:
           description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
   /user/createWithList:
     post:
       tags:
@@ -565,6 +617,10 @@ paths:
                 $ref: '#/components/schemas/User'
         default:
           description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
   /user/login:
     get:
       tags:
@@ -610,6 +666,10 @@ paths:
           description: Invalid username/password supplied
         default:
           description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
   /user/logout:
     get:
       tags:
@@ -623,6 +683,10 @@ paths:
           description: successful operation
         default:
           description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
   /user/{username}:
     get:
       tags:
@@ -653,6 +717,10 @@ paths:
           description: User not found
         default:
           description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
     put:
       tags:
         - user
@@ -688,6 +756,10 @@ paths:
           description: user not found
         default:
           description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
     delete:
       tags:
         - user
@@ -710,6 +782,10 @@ paths:
           description: User not found
         default:
           description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
   /tags:
     post:
       tags:
@@ -829,6 +905,17 @@ paths:
           description: OK
 components:
   schemas:
+    Error:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: integer
+          format: int32
+        message:
+          type: string
     Circle:
       type: object
       required: [kind, radius]

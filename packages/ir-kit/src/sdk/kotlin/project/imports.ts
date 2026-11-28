@@ -47,6 +47,8 @@ export function importsFor(
     declared: ReadonlyMap<string, string>;
     rootPkg: string;
     subPkg: string;
+    /** Package of the runtime helpers. */
+    runtimePkg?: string;
   },
 ): ReadonlyArray<string> {
   const set = new Set<string>();
@@ -66,10 +68,14 @@ export function importsFor(
   );
   when("nullable", "kotlinx.serialization.builtins.nullable");
   when("JsonElement", "kotlinx.serialization.json.JsonElement");
+  // `String.serializer()` etc.
+  when("serializer", "kotlinx.serialization.builtins.serializer");
+  if (ctx.runtimePkg && ctx.runtimePkg !== ctx.subPkg) {
+    when("OneOfSerializer", `${ctx.runtimePkg}.OneOfSerializer`);
+    when("oneOfVariant", `${ctx.runtimePkg}.oneOfVariant`);
+  }
 
   if (ctx.isApiSurface) {
-    // `String.serializer()` etc.; model files use generated companions.
-    when("serializer", "kotlinx.serialization.builtins.serializer");
     when("HttpUrl", "okhttp3.HttpUrl");
     when("Request", "okhttp3.Request");
     when("Response", "okhttp3.Response");

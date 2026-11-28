@@ -28,7 +28,7 @@ import {
 export interface OperationsOptions {
   /** Default: `"Default"`. */
   defaultTag?: string;
-  /** Default: `(tag) => `${PascalCase(tag)}Api``. */
+  /** Default: `(tag) => `${PascalCase(tag)}API``. */
   interfaceName?: (tag: string) => string;
   /** Default: `(interfaceName) => `OkHttp${interfaceName}``. */
   clientClassName?: (interfaceName: string) => string;
@@ -69,7 +69,7 @@ export function operationsToDecls(
 ): OperationsResult {
   const defaultTag = opts.defaultTag ?? "Default";
   const interfaceName =
-    opts.interfaceName ?? ((tag: string) => kotlinTypeIdent(`${tag} Api`));
+    opts.interfaceName ?? ((tag: string) => `${kotlinTypeIdent(tag)}API`);
   const clientClassName = opts.clientClassName ?? ((p: string) => `OkHttp${p}`);
 
   const decls: KtDecl[] = [];
@@ -133,7 +133,7 @@ function withResponseSignature(sig: OperationSignature): OperationSignature {
 
 function withResponseReturnType(t: KtType): KtType {
   const unit = isUnit(t);
-  return unit ? ktRef("Response") : ktRef("Pair", [t, ktRef("Response")]);
+  return unit ? ktRef("Response") : ktRef("APIResult", [t]);
 }
 
 function hasSecurity(sig: OperationSignature): boolean {
@@ -166,7 +166,7 @@ function signatureToInterfaceFun(sig: OperationSignature): KtFun {
  *
  * @example
  * ```kotlin
- * public suspend fun PetApi.getPetById(petId: Long): Pet {
+ * public suspend fun PetAPI.getPetById(petId: Long): Pet {
  *     return getPetById(petId = petId, options = RequestOptions())
  * }
  * ```
@@ -176,11 +176,7 @@ function signatureToConvenienceFun(
   receiverName: string,
 ): KtFun {
   // Drop the trailing options param — that's the whole point of the overload.
-  const baseParams = sig.params.slice(0, -1).map((p) =>
-    // The convenience overload also drops defaults — when callers reach
-    // for it, they already opted into the no-options shape.
-    p.default === undefined ? p : { ...p, default: undefined },
-  );
+  const baseParams = sig.params.slice(0, -1);
   const callArgs = baseParams.map((p) => ktArg(ktIdent(p.name), p.name));
   callArgs.push(ktArg(ktCall(ktIdent("RequestOptions"), []), "options"));
   const forwarded = ktCall(ktMember(ktIdent("this"), sig.name), callArgs);

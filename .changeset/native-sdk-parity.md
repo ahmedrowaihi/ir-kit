@@ -1,0 +1,5 @@
+---
+"@ir-kit/kit": minor
+---
+
+Go, Kotlin, Swift and Java SDKs: `oneOf`/`anyOf` bodies and models are typed unions instead of raw bytes, HTTP errors carry the spec's error schema decoded as `payload`, optional parameters can be left out at the call site (Kotlin defaults, Java overloads, Go `options ...RequestOptions`), and the Swift target takes a `swiftPackageName`. All four SDKs now use the same names: `APIClient`, `APIError`, `APIResult`, `APIInterceptors`, `APIKeyLocation`, `URLEncoding`, `<Tag>API` interfaces, and `NetHTTP`/`OkHttp`/`URLSession`/`HttpClient<Tag>API` implementations, and a schema named `Error` keeps that name in Swift. Breaking: Java renames `ApiClient`, `ApiException`, `ApiResult`, `ApiInterceptors`, `ApiKeyLocation`, `UrlEncoding`, `<Tag>Api` and `Http<Tag>Api`; Kotlin renames `<Tag>Api` and `OkHttp<Tag>Api`; Kotlin and Swift `*WithResponse` return `APIResult<T>` (`body`, `response`) instead of a pair/tuple; Swift `APIError.clientError`/`serverError`/`unexpectedStatus` gain a third `payload` value.

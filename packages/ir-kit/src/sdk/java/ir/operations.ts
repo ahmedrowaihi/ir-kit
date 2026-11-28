@@ -41,8 +41,8 @@ export function operationsToDecls(
 ): OperationsResult {
   const defaultTag = opts.defaultTag ?? "Default";
   const interfaceName =
-    opts.interfaceName ?? ((tag) => javaTypeIdent(`${tag} Api`));
-  const clientClassName = opts.clientClassName ?? ((i) => `Http${i}`);
+    opts.interfaceName ?? ((tag) => `${javaTypeIdent(tag)}API`);
+  const clientClassName = opts.clientClassName ?? ((i) => `HttpClient${i}`);
   const names = opts.names ?? newTypeNames();
   const decls: JEmitted[] = [];
   const emit = (d: JEmitted) => decls.push(d);
@@ -93,7 +93,7 @@ function interfaceMethods(
     ...sig.params.map((p) => jIdent(p.name)),
     jMethodCall(jIdent("RequestOptions"), "defaults"),
   ]);
-  return [
+  const methods = [
     jMethod({
       name,
       params: [...sig.params, optionsParam()],
@@ -108,4 +108,24 @@ function interfaceMethods(
       body: [isVoid(returnType) ? jExprStmt(forwarded) : jReturn(forwarded)],
     }),
   ];
+  if (sig.optionalParams.length === 0) return methods;
+  // `deletePet(petId)` for `deletePet(petId, apiKey)`: optional params
+  // forwarded as null.
+  const optional = new Set(sig.optionalParams);
+  const required = jMethodCall(jIdent("this"), name, [
+    ...sig.params.map((p) =>
+      optional.has(p.name) ? jIdent("null") : jIdent(p.name),
+    ),
+    jMethodCall(jIdent("RequestOptions"), "defaults"),
+  ]);
+  methods.push(
+    jMethod({
+      name,
+      params: sig.params.filter((p) => !optional.has(p.name)),
+      returnType,
+      modifiers: ["default"],
+      body: [isVoid(returnType) ? jExprStmt(required) : jReturn(required)],
+    }),
+  );
+  return methods;
 }

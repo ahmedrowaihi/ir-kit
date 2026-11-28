@@ -1,6 +1,6 @@
 import type { Namespace } from "../../../codegen/index.js";
 import type { IR } from "../../../ir/index.js";
-import { classifyComponents } from "../../../openapi/index.js";
+import { classifyComponents, unionDecl } from "../../../openapi/index.js";
 import type { SwDecl } from "../ast/index.js";
 import {
   swDict,
@@ -11,6 +11,7 @@ import {
 } from "../ast/index.js";
 import { newTypeNames } from "./identifiers.js";
 import { buildEnumFromIR, buildStruct, schemaToType } from "./type/index.js";
+import { swOps } from "./type-ops.js";
 
 /**
  * Translate `IR.Model.components.schemas` into Swift decls.
@@ -49,6 +50,9 @@ export function schemasToDecls(
             ),
           }),
         );
+        break;
+      case "union":
+        unionDecl(name, schema, ctx(), swOps);
         break;
       case "type":
         decls.push(swTypeAlias({ name, type: schemaToType(schema, ctx()) }));

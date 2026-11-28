@@ -10,6 +10,7 @@ import { newTypeNames } from "./ir/identifiers.js";
 import { type OperationsOptions, operationsToDecls } from "./ir/operations.js";
 import { buildRuntimeFiles } from "./ir/runtime/index.js";
 import { schemasToDecls } from "./ir/schema.js";
+import { finalizeOneOfs } from "./ir/type/one-of.js";
 import {
   type BuildOptions,
   type BuiltFile,
@@ -44,16 +45,17 @@ export async function generate(opts: GenerateOptions): Promise<GenerateResult> {
   );
   const names = newTypeNames();
   for (const runtime of [
-    "ApiClient",
-    "ApiException",
-    "ApiInterceptors",
-    "ApiKeyLocation",
-    "ApiResult",
+    "APIClient",
+    "APIError",
+    "APIInterceptors",
+    "APIKeyLocation",
+    "APIResult",
     "Auth",
     "MultipartFormBody",
+    "OneOf",
     "QueryStyle",
     "RequestOptions",
-    "UrlEncoding",
+    "URLEncoding",
   ]) {
     names.claim(`runtime:${runtime}`, runtime);
   }
@@ -66,17 +68,21 @@ export async function generate(opts: GenerateOptions): Promise<GenerateResult> {
     interfaceOnly: opts.interfaceOnly,
     names,
   });
-  const decls = resolveAliases([...schemaDecls, ...ops.decls]);
+  const decls = resolveAliases(finalizeOneOfs([...schemaDecls, ...ops.decls]));
   const pkg = opts.packageName ?? DEFAULT_PACKAGE;
   const runtimePkg = subPackage(pkg, opts.layout, "runtime");
   const files: BuiltFile[] = [
     ...buildJavaProject(decls, opts),
-    ...buildRuntimeFiles({ hasMultipart: ops.needsMultipart }, runtimePkg).map(
-      (rf) => ({
-        path: `${runtimePkg.replace(/\./g, "/")}/${rf.name}`,
-        content: rf.content,
-      }),
-    ),
+    ...buildRuntimeFiles(
+      {
+        hasMultipart: ops.needsMultipart,
+        hasOneOf: decls.some((d) => d.oneOf?.variants.some((v) => !v.record)),
+      },
+      runtimePkg,
+    ).map((rf) => ({
+      path: `${runtimePkg.replace(/\./g, "/")}/${rf.name}`,
+      content: rf.content,
+    })),
   ];
 
   const out = resolve(opts.output);

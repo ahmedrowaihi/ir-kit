@@ -76,6 +76,28 @@ export interface SchemaToTypeOps<T, D> {
     ctx: TypeCtx<D>,
     dispatch: (s: Schema, c: TypeCtx<D>) => T,
   ): T;
+  /** Unions with 2+ non-null branches, as a named sum type: emit the
+   *  declaration for `union`. Used when `multiUnion` is absent. */
+  emitUnion?(union: UnionDecl<T>, ctx: TypeCtx<D>): void;
+}
+
+/** One branch of a `oneOf` / `anyOf`. */
+export interface UnionVariant<T> {
+  /** PascalCase, unique within the union: the `$ref`'s type name, or
+   *  `String` / `Integer` / `Number` / `Boolean` / `<Item>List` /
+   *  `Object` for inline branches. */
+  name: string;
+  /** Discriminator value selecting this branch, when the union has one. */
+  tag?: string;
+  type: T;
+  schema: Schema;
+}
+
+export interface UnionDecl<T> {
+  name: string;
+  /** JSON property naming the branch (`discriminator.propertyName`). */
+  discriminator?: string;
+  variants: ReadonlyArray<UnionVariant<T>>;
 }
 
 export function unionToType<T, D>(
@@ -93,10 +115,114 @@ export function unionToType<T, D>(
     case "single":
       return ops.wrapForUnionSingle(dispatch(shape.inner, ctx), shape.nullable);
     case "multi":
-      return ops.multiUnion
-        ? ops.multiUnion(schema, ctx, dispatch)
-        : ops.unionFallback(shape.nullable);
+      if (ops.multiUnion) return ops.multiUnion(schema, ctx, dispatch);
+      if (ops.emitUnion) {
+        const name = synthTypeName(ctx, ops);
+        emitUnionDecl(name, schema, ctx, ops, dispatch);
+        return ops.wrapForUnionSingle(ops.refType(name), shape.nullable);
+      }
+      return ops.unionFallback(shape.nullable);
   }
+}
+
+/**
+ * Emit `schema` (a `oneOf` / `anyOf` with 2+ non-null branches) as the
+ * named sum type `name` through `ops.emitUnion`.
+ */
+export function unionDecl<T, D>(
+  name: string,
+  schema: Schema,
+  ctx: TypeCtx<D>,
+  ops: SchemaToTypeOps<T, D>,
+): T {
+  emitUnionDecl(name, schema, ctx, ops, (s, c) => schemaToType(s, c, ops));
+  return ops.refType(name);
+}
+
+function emitUnionDecl<T, D>(
+  name: string,
+  schema: Schema,
+  ctx: TypeCtx<D>,
+  ops: SchemaToTypeOps<T, D>,
+  dispatch: (s: Schema, c: TypeCtx<D>) => T,
+): void {
+  const branches = unionBranches(schema);
+  const tags = new Map<string, string>();
+  const mapping = schema.discriminator?.mapping ?? {};
+  // Mapping values may be refs or bare schema names; key both by schema name.
+  for (const [tag, ref] of Object.entries(mapping)) {
+    if (!tags.has(refName(ref))) tags.set(refName(ref), tag);
+  }
+  // A schema name is only its implicit tag when no mapping claims that value.
+  const implicitTag = (ref: string) => {
+    const tag = refName(ref);
+    return Object.hasOwn(mapping, tag) ? undefined : tag;
+  };
+  const taken = new Set<string>();
+  const variants = branches.map((branch) => {
+    const base = variantBaseName(branch, ctx.names);
+    let variantName = base;
+    for (let n = 2; taken.has(variantName); n++) variantName = `${base}${n}`;
+    taken.add(variantName);
+    const tag =
+      schema.discriminator && branch.$ref
+        ? (tags.get(refName(branch.$ref)) ?? implicitTag(branch.$ref))
+        : undefined;
+    const type = dispatch(branch, {
+      ...ctx,
+      ownerName: name,
+      propPath: [variantName],
+    });
+    return { name: variantName, tag, type, schema: branch };
+  });
+  ops.emitUnion!(
+    {
+      name,
+      discriminator: schema.discriminator?.propertyName,
+      variants,
+    },
+    ctx,
+  );
+}
+
+/** The non-null branches of a `oneOf` / `anyOf` / array-form `type`. */
+function unionBranches(schema: Schema): Schema[] {
+  const branches = schema.oneOf ?? schema.anyOf;
+  if (branches?.length) {
+    return branches
+      .filter(isSchemaObject)
+      .map((b) => b as Schema)
+      .filter((b) => b.type !== "null");
+  }
+  const types = Array.isArray(schema.type) ? schema.type : [];
+  return types
+    .filter((t) => t !== "null")
+    .map((t) => ({ ...schema, type: t }) as Schema);
+}
+
+const PRIMITIVE_VARIANT: Readonly<Record<string, string>> = {
+  string: "String",
+  integer: "Integer",
+  number: "Number",
+  boolean: "Boolean",
+  object: "Object",
+};
+
+function variantBaseName(schema: Schema, names: Namespace): string {
+  if (schema.$ref) return schemaTypeName(names, refName(schema.$ref));
+  const t = Array.isArray(schema.type) ? schema.type[0] : schema.type;
+  if (t === "array") {
+    const items = schema.items;
+    const item =
+      items && isSchemaObject(items)
+        ? variantBaseName(items as Schema, names)
+        : "";
+    return `${item === "Object" ? "" : item}List`;
+  }
+  if (typeof t === "string" && PRIMITIVE_VARIANT[t])
+    return PRIMITIVE_VARIANT[t];
+  if (schema.properties) return "Object";
+  return "Value";
 }
 
 export function inlineObjectType<T, D>(

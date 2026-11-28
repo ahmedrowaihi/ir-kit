@@ -4,19 +4,32 @@ import { type Schema, type SchemaToTypeOps } from "../../../openapi/index.js";
 import type { GoDecl } from "../ast/index.js";
 import {
   type GoType,
+  goAddr,
   goAny,
+  goBytes,
+  goCall,
   goConstBlock,
   goConstEntry,
+  goError,
   goField,
+  goFuncDecl,
+  goFuncParam,
+  goFuncResult,
+  goIdent,
   goInt,
   goIntLit,
   goMap,
   goPtr,
+  goReceiver,
   goRef,
+  goReturn,
+  goSelector,
   goSlice,
+  goSliceLit,
   goStr,
   goString,
   goStruct,
+  goStructLit,
   goTypeAlias,
   isNilable,
 } from "../ast/index.js";
@@ -44,6 +57,70 @@ export const goOps: SchemaToTypeOps<GoType, GoDecl> = {
   wrapForUnionSingle: (inner, nullable) =>
     nullable && !isNilable(inner) ? goPtr(inner) : inner,
   unionFallback: () => goAny,
+  emitUnion: ({ name, discriminator, variants }, ctx) => {
+    const fieldNames = new Namespace({ normalize: exportedIdent });
+    const fields = variants.map((v) => ({
+      ...v,
+      field: fieldNames.claim(v.name),
+      type: isNilable(v.type) ? v.type : goPtr(v.type),
+    }));
+    const recv = goIdent("u");
+    ctx.emit({
+      ...goStruct({
+        name,
+        doc: `${name} holds exactly one of: ${fields.map((f) => f.field).join(", ")}. Set one field.`,
+        fields: fields.map((f) => goField(f.field, f.type)),
+      }),
+      oneOf: true,
+    });
+    ctx.emit(
+      goFuncDecl({
+        name: "MarshalJSON",
+        receiver: goReceiver("u", goRef(name)),
+        results: [goFuncResult(goBytes()), goFuncResult(goError)],
+        body: [
+          goReturn([
+            goCall(
+              goIdent("marshalOneOf"),
+              fields.map((f) => ({ expr: goSelector(recv, f.field) })),
+            ),
+          ]),
+        ],
+      }),
+    );
+    ctx.emit(
+      goFuncDecl({
+        name: "UnmarshalJSON",
+        receiver: goReceiver("u", goPtr(goRef(name))),
+        params: [goFuncParam("data", goBytes())],
+        results: [goFuncResult(goError)],
+        body: [
+          goReturn([
+            goCall(goIdent("unmarshalOneOf"), [
+              { expr: goIdent("data") },
+              { expr: goStr(discriminator ?? "") },
+              {
+                expr: goSliceLit(
+                  goRef("oneOfVariant"),
+                  fields.map((f) =>
+                    goStructLit(undefined, [
+                      ...(f.tag === undefined
+                        ? []
+                        : [{ name: "Tag", value: goStr(f.tag) }]),
+                      {
+                        name: "Target",
+                        value: goAddr(goSelector(recv, f.field)),
+                      },
+                    ]),
+                  ),
+                ),
+              },
+            ]),
+          ]),
+        ],
+      }),
+    );
+  },
   primitiveType: typeForPrimitive,
   synthName,
   buildStructDecl: (name, properties, ctx, dispatch) => {

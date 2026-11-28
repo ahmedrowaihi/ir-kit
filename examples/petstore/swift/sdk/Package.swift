@@ -4,14 +4,14 @@
 import PackageDescription
 
 let package = Package(
-  name: "Sdk",
+  name: "PetstoreSDK",
   platforms: [.iOS(.v15), .macOS(.v13)],
   products: [
-    .library(name: "Sdk", targets: ["Sdk"])
+    .library(name: "PetstoreSDK", targets: ["PetstoreSDK"])
   ],
   targets: [
     .target(
-      name: "Sdk",
+      name: "PetstoreSDK",
       path: ".",
       exclude: ["Package.swift"],
       sources: ["API", "Models"]

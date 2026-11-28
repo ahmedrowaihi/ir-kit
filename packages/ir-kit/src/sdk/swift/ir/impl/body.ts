@@ -59,13 +59,6 @@ export interface BodyResult {
 export function buildBodyStmts(body: IR.Body): BodyResult {
   const { shape, schema } = classifyBody(body);
   switch (shape.kind) {
-    case "json-opaque":
-      return {
-        stmts: rawBinaryBody("application/json"),
-        terminates: false,
-        needsErrorEnum: false,
-        needsMultipart: false,
-      };
     case "json-typed":
       return {
         stmts: jsonBody(),

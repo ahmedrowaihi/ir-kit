@@ -2,22 +2,22 @@
 type AlbumsAPI interface {
 type NetHTTPAlbumsAPI struct {
 func NewNetHTTPAlbumsAPI(client *APIClient) *NetHTTPAlbumsAPI {
-func (a *NetHTTPAlbumsAPI) GetMultipleAlbums(ctx context.Context, ids string, market *string, opts RequestOptions) (result *GetMultipleAlbumsResponse, err error) {
-func (a *NetHTTPAlbumsAPI) GetMultipleAlbumsWithResponse(ctx context.Context, ids string, market *string, opts RequestOptions) (result *GetMultipleAlbumsResponse, resp *http.Response, err error) {
-func (a *NetHTTPAlbumsAPI) GetAnAlbum(ctx context.Context, id string, market *string, opts RequestOptions) (result *AlbumObject, err error) {
-func (a *NetHTTPAlbumsAPI) GetAnAlbumWithResponse(ctx context.Context, id string, market *string, opts RequestOptions) (result *AlbumObject, resp *http.Response, err error) {
-func (a *NetHTTPAlbumsAPI) GetAnAlbumsTracks(ctx context.Context, id string, market *string, limit *int, offset *int, opts RequestOptions) (result *PagingSimplifiedTrackObject, err error) {
-func (a *NetHTTPAlbumsAPI) GetAnAlbumsTracksWithResponse(ctx context.Context, id string, market *string, limit *int, offset *int, opts RequestOptions) (result *PagingSimplifiedTrackObject, resp *http.Response, err error) {
-func (a *NetHTTPAlbumsAPI) GetNewReleases(ctx context.Context, country *string, limit *int, offset *int, opts RequestOptions) (result *GetNewReleasesResponse, err error) {
-func (a *NetHTTPAlbumsAPI) GetNewReleasesWithResponse(ctx context.Context, country *string, limit *int, offset *int, opts RequestOptions) (result *GetNewReleasesResponse, resp *http.Response, err error) {
-func (a *NetHTTPAlbumsAPI) GetUsersSavedAlbums(ctx context.Context, limit *int, offset *int, market *string, opts RequestOptions) (result *PagingSavedAlbumObject, err error) {
-func (a *NetHTTPAlbumsAPI) GetUsersSavedAlbumsWithResponse(ctx context.Context, limit *int, offset *int, market *string, opts RequestOptions) (result *PagingSavedAlbumObject, resp *http.Response, err error) {
-func (a *NetHTTPAlbumsAPI) SaveAlbumsUser(ctx context.Context, ids string, body *SaveAlbumsUserBody, opts RequestOptions) (err error) {
-func (a *NetHTTPAlbumsAPI) SaveAlbumsUserWithResponse(ctx context.Context, ids string, body *SaveAlbumsUserBody, opts RequestOptions) (resp *http.Response, err error) {
-func (a *NetHTTPAlbumsAPI) RemoveAlbumsUser(ctx context.Context, ids string, body *RemoveAlbumsUserBody, opts RequestOptions) (err error) {
-func (a *NetHTTPAlbumsAPI) RemoveAlbumsUserWithResponse(ctx context.Context, ids string, body *RemoveAlbumsUserBody, opts RequestOptions) (resp *http.Response, err error) {
-func (a *NetHTTPAlbumsAPI) CheckUsersSavedAlbums(ctx context.Context, ids string, opts RequestOptions) (result []bool, err error) {
-func (a *NetHTTPAlbumsAPI) CheckUsersSavedAlbumsWithResponse(ctx context.Context, ids string, opts RequestOptions) (result []bool, resp *http.Response, err error) {
+func (a *NetHTTPAlbumsAPI) GetMultipleAlbums(ctx context.Context, ids string, market *string, options ...RequestOptions) (result *GetMultipleAlbumsResponse, err error) {
+func (a *NetHTTPAlbumsAPI) GetMultipleAlbumsWithResponse(ctx context.Context, ids string, market *string, options ...RequestOptions) (result *GetMultipleAlbumsResponse, resp *http.Response, err error) {
+func (a *NetHTTPAlbumsAPI) GetAnAlbum(ctx context.Context, id string, market *string, options ...RequestOptions) (result *AlbumObject, err error) {
+func (a *NetHTTPAlbumsAPI) GetAnAlbumWithResponse(ctx context.Context, id string, market *string, options ...RequestOptions) (result *AlbumObject, resp *http.Response, err error) {
+func (a *NetHTTPAlbumsAPI) GetAnAlbumsTracks(ctx context.Context, id string, market *string, limit *int, offset *int, options ...RequestOptions) (result *PagingSimplifiedTrackObject, err error) {
+func (a *NetHTTPAlbumsAPI) GetAnAlbumsTracksWithResponse(ctx context.Context, id string, market *string, limit *int, offset *int, options ...RequestOptions) (result *PagingSimplifiedTrackObject, resp *http.Response, err error) {
+func (a *NetHTTPAlbumsAPI) GetNewReleases(ctx context.Context, country *string, limit *int, offset *int, options ...RequestOptions) (result *GetNewReleasesResponse, err error) {
+func (a *NetHTTPAlbumsAPI) GetNewReleasesWithResponse(ctx context.Context, country *string, limit *int, offset *int, options ...RequestOptions) (result *GetNewReleasesResponse, resp *http.Response, err error) {
+func (a *NetHTTPAlbumsAPI) GetUsersSavedAlbums(ctx context.Context, limit *int, offset *int, market *string, options ...RequestOptions) (result *PagingSavedAlbumObject, err error) {
+func (a *NetHTTPAlbumsAPI) GetUsersSavedAlbumsWithResponse(ctx context.Context, limit *int, offset *int, market *string, options ...RequestOptions) (result *PagingSavedAlbumObject, resp *http.Response, err error) {
+func (a *NetHTTPAlbumsAPI) SaveAlbumsUser(ctx context.Context, ids string, body *SaveAlbumsUserBody, options ...RequestOptions) (err error) {
+func (a *NetHTTPAlbumsAPI) SaveAlbumsUserWithResponse(ctx context.Context, ids string, body *SaveAlbumsUserBody, options ...RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPAlbumsAPI) RemoveAlbumsUser(ctx context.Context, ids string, body *RemoveAlbumsUserBody, options ...RequestOptions) (err error) {
+func (a *NetHTTPAlbumsAPI) RemoveAlbumsUserWithResponse(ctx context.Context, ids string, body *RemoveAlbumsUserBody, options ...RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPAlbumsAPI) CheckUsersSavedAlbums(ctx context.Context, ids string, options ...RequestOptions) (result []bool, err error) {
+func (a *NetHTTPAlbumsAPI) CheckUsersSavedAlbumsWithResponse(ctx context.Context, ids string, options ...RequestOptions) (result []bool, resp *http.Response, err error) {
 # api_client.go
 type APIClient struct {
 func NewAPIClient(baseURL string) *APIClient {
@@ -37,6 +37,9 @@ func (e *APIError) Unwrap() error { return e.Cause }
 func Wrap(kind APIErrorKind, cause error) *APIError {
 func HTTPError(statusCode int, body []byte) *APIError {
 func Unexpected(statusCode int, body []byte) *APIError {
+type errorDecoders map[string]func([]byte) (any, error)
+func decodeAs[T any](body []byte) (any, error) {
+func (d errorDecoders) decode(statusCode int, body []byte) any {
 # api_key_location.go
 type APIKeyLocation int
 const (
@@ -44,34 +47,34 @@ const (
 type ArtistsAPI interface {
 type NetHTTPArtistsAPI struct {
 func NewNetHTTPArtistsAPI(client *APIClient) *NetHTTPArtistsAPI {
-func (a *NetHTTPArtistsAPI) GetMultipleArtists(ctx context.Context, ids string, opts RequestOptions) (result *GetMultipleArtistsResponse, err error) {
-func (a *NetHTTPArtistsAPI) GetMultipleArtistsWithResponse(ctx context.Context, ids string, opts RequestOptions) (result *GetMultipleArtistsResponse, resp *http.Response, err error) {
-func (a *NetHTTPArtistsAPI) GetAnArtist(ctx context.Context, id string, opts RequestOptions) (result *ArtistObject, err error) {
-func (a *NetHTTPArtistsAPI) GetAnArtistWithResponse(ctx context.Context, id string, opts RequestOptions) (result *ArtistObject, resp *http.Response, err error) {
-func (a *NetHTTPArtistsAPI) GetAnArtistsAlbums(ctx context.Context, id string, includeGroups *string, market *string, limit *int, offset *int, opts RequestOptions) (result *PagingSimplifiedAlbumObject, err error) {
-func (a *NetHTTPArtistsAPI) GetAnArtistsAlbumsWithResponse(ctx context.Context, id string, includeGroups *string, market *string, limit *int, offset *int, opts RequestOptions) (result *PagingSimplifiedAlbumObject, resp *http.Response, err error) {
-func (a *NetHTTPArtistsAPI) GetAnArtistsRelatedArtists(ctx context.Context, id string, opts RequestOptions) (result *GetAnArtistsRelatedArtistsResponse, err error) {
-func (a *NetHTTPArtistsAPI) GetAnArtistsRelatedArtistsWithResponse(ctx context.Context, id string, opts RequestOptions) (result *GetAnArtistsRelatedArtistsResponse, resp *http.Response, err error) {
-func (a *NetHTTPArtistsAPI) GetAnArtistsTopTracks(ctx context.Context, id string, market *string, opts RequestOptions) (result *GetAnArtistsTopTracksResponse, err error) {
-func (a *NetHTTPArtistsAPI) GetAnArtistsTopTracksWithResponse(ctx context.Context, id string, market *string, opts RequestOptions) (result *GetAnArtistsTopTracksResponse, resp *http.Response, err error) {
+func (a *NetHTTPArtistsAPI) GetMultipleArtists(ctx context.Context, ids string, options ...RequestOptions) (result *GetMultipleArtistsResponse, err error) {
+func (a *NetHTTPArtistsAPI) GetMultipleArtistsWithResponse(ctx context.Context, ids string, options ...RequestOptions) (result *GetMultipleArtistsResponse, resp *http.Response, err error) {
+func (a *NetHTTPArtistsAPI) GetAnArtist(ctx context.Context, id string, options ...RequestOptions) (result *ArtistObject, err error) {
+func (a *NetHTTPArtistsAPI) GetAnArtistWithResponse(ctx context.Context, id string, options ...RequestOptions) (result *ArtistObject, resp *http.Response, err error) {
+func (a *NetHTTPArtistsAPI) GetAnArtistsAlbums(ctx context.Context, id string, includeGroups *string, market *string, limit *int, offset *int, options ...RequestOptions) (result *PagingSimplifiedAlbumObject, err error) {
+func (a *NetHTTPArtistsAPI) GetAnArtistsAlbumsWithResponse(ctx context.Context, id string, includeGroups *string, market *string, limit *int, offset *int, options ...RequestOptions) (result *PagingSimplifiedAlbumObject, resp *http.Response, err error) {
+func (a *NetHTTPArtistsAPI) GetAnArtistsRelatedArtists(ctx context.Context, id string, options ...RequestOptions) (result *GetAnArtistsRelatedArtistsResponse, err error) {
+func (a *NetHTTPArtistsAPI) GetAnArtistsRelatedArtistsWithResponse(ctx context.Context, id string, options ...RequestOptions) (result *GetAnArtistsRelatedArtistsResponse, resp *http.Response, err error) {
+func (a *NetHTTPArtistsAPI) GetAnArtistsTopTracks(ctx context.Context, id string, market *string, options ...RequestOptions) (result *GetAnArtistsTopTracksResponse, err error) {
+func (a *NetHTTPArtistsAPI) GetAnArtistsTopTracksWithResponse(ctx context.Context, id string, market *string, options ...RequestOptions) (result *GetAnArtistsTopTracksResponse, resp *http.Response, err error) {
 # audiobooks.go
 type AudiobooksAPI interface {
 type NetHTTPAudiobooksAPI struct {
 func NewNetHTTPAudiobooksAPI(client *APIClient) *NetHTTPAudiobooksAPI {
-func (a *NetHTTPAudiobooksAPI) GetMultipleAudiobooks(ctx context.Context, ids string, market *string, opts RequestOptions) (result *GetMultipleAudiobooksResponse, err error) {
-func (a *NetHTTPAudiobooksAPI) GetMultipleAudiobooksWithResponse(ctx context.Context, ids string, market *string, opts RequestOptions) (result *GetMultipleAudiobooksResponse, resp *http.Response, err error) {
-func (a *NetHTTPAudiobooksAPI) GetAnAudiobook(ctx context.Context, id string, market *string, opts RequestOptions) (result *AudiobookObject, err error) {
-func (a *NetHTTPAudiobooksAPI) GetAnAudiobookWithResponse(ctx context.Context, id string, market *string, opts RequestOptions) (result *AudiobookObject, resp *http.Response, err error) {
-func (a *NetHTTPAudiobooksAPI) GetAudiobookChapters(ctx context.Context, id string, market *string, limit *int, offset *int, opts RequestOptions) (result *PagingSimplifiedChapterObject, err error) {
-func (a *NetHTTPAudiobooksAPI) GetAudiobookChaptersWithResponse(ctx context.Context, id string, market *string, limit *int, offset *int, opts RequestOptions) (result *PagingSimplifiedChapterObject, resp *http.Response, err error) {
-func (a *NetHTTPAudiobooksAPI) GetUsersSavedAudiobooks(ctx context.Context, limit *int, offset *int, opts RequestOptions) (result *PagingSimplifiedAudiobookObject, err error) {
-func (a *NetHTTPAudiobooksAPI) GetUsersSavedAudiobooksWithResponse(ctx context.Context, limit *int, offset *int, opts RequestOptions) (result *PagingSimplifiedAudiobookObject, resp *http.Response, err error) {
-func (a *NetHTTPAudiobooksAPI) SaveAudiobooksUser(ctx context.Context, ids string, opts RequestOptions) (err error) {
-func (a *NetHTTPAudiobooksAPI) SaveAudiobooksUserWithResponse(ctx context.Context, ids string, opts RequestOptions) (resp *http.Response, err error) {
-func (a *NetHTTPAudiobooksAPI) RemoveAudiobooksUser(ctx context.Context, ids string, opts RequestOptions) (err error) {
-func (a *NetHTTPAudiobooksAPI) RemoveAudiobooksUserWithResponse(ctx context.Context, ids string, opts RequestOptions) (resp *http.Response, err error) {
-func (a *NetHTTPAudiobooksAPI) CheckUsersSavedAudiobooks(ctx context.Context, ids string, opts RequestOptions) (result []bool, err error) {
-func (a *NetHTTPAudiobooksAPI) CheckUsersSavedAudiobooksWithResponse(ctx context.Context, ids string, opts RequestOptions) (result []bool, resp *http.Response, err error) {
+func (a *NetHTTPAudiobooksAPI) GetMultipleAudiobooks(ctx context.Context, ids string, market *string, options ...RequestOptions) (result *GetMultipleAudiobooksResponse, err error) {
+func (a *NetHTTPAudiobooksAPI) GetMultipleAudiobooksWithResponse(ctx context.Context, ids string, market *string, options ...RequestOptions) (result *GetMultipleAudiobooksResponse, resp *http.Response, err error) {
+func (a *NetHTTPAudiobooksAPI) GetAnAudiobook(ctx context.Context, id string, market *string, options ...RequestOptions) (result *AudiobookObject, err error) {
+func (a *NetHTTPAudiobooksAPI) GetAnAudiobookWithResponse(ctx context.Context, id string, market *string, options ...RequestOptions) (result *AudiobookObject, resp *http.Response, err error) {
+func (a *NetHTTPAudiobooksAPI) GetAudiobookChapters(ctx context.Context, id string, market *string, limit *int, offset *int, options ...RequestOptions) (result *PagingSimplifiedChapterObject, err error) {
+func (a *NetHTTPAudiobooksAPI) GetAudiobookChaptersWithResponse(ctx context.Context, id string, market *string, limit *int, offset *int, options ...RequestOptions) (result *PagingSimplifiedChapterObject, resp *http.Response, err error) {
+func (a *NetHTTPAudiobooksAPI) GetUsersSavedAudiobooks(ctx context.Context, limit *int, offset *int, options ...RequestOptions) (result *PagingSimplifiedAudiobookObject, err error) {
+func (a *NetHTTPAudiobooksAPI) GetUsersSavedAudiobooksWithResponse(ctx context.Context, limit *int, offset *int, options ...RequestOptions) (result *PagingSimplifiedAudiobookObject, resp *http.Response, err error) {
+func (a *NetHTTPAudiobooksAPI) SaveAudiobooksUser(ctx context.Context, ids string, options ...RequestOptions) (err error) {
+func (a *NetHTTPAudiobooksAPI) SaveAudiobooksUserWithResponse(ctx context.Context, ids string, options ...RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPAudiobooksAPI) RemoveAudiobooksUser(ctx context.Context, ids string, options ...RequestOptions) (err error) {
+func (a *NetHTTPAudiobooksAPI) RemoveAudiobooksUserWithResponse(ctx context.Context, ids string, options ...RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPAudiobooksAPI) CheckUsersSavedAudiobooks(ctx context.Context, ids string, options ...RequestOptions) (result []bool, err error) {
+func (a *NetHTTPAudiobooksAPI) CheckUsersSavedAudiobooksWithResponse(ctx context.Context, ids string, options ...RequestOptions) (result []bool, resp *http.Response, err error) {
 # auth.go
 type Auth interface {
 type BearerAuth struct{ Token string }
@@ -84,46 +87,46 @@ func (a BasicAuth) Apply(req *http.Request, u *url.URL) *url.URL {
 type CategoriesAPI interface {
 type NetHTTPCategoriesAPI struct {
 func NewNetHTTPCategoriesAPI(client *APIClient) *NetHTTPCategoriesAPI {
-func (a *NetHTTPCategoriesAPI) GetCategories(ctx context.Context, country *string, locale *string, limit *int, offset *int, opts RequestOptions) (result *GetCategoriesResponse, err error) {
-func (a *NetHTTPCategoriesAPI) GetCategoriesWithResponse(ctx context.Context, country *string, locale *string, limit *int, offset *int, opts RequestOptions) (result *GetCategoriesResponse, resp *http.Response, err error) {
-func (a *NetHTTPCategoriesAPI) GetACategory(ctx context.Context, categoryId string, country *string, locale *string, opts RequestOptions) (result *CategoryObject, err error) {
-func (a *NetHTTPCategoriesAPI) GetACategoryWithResponse(ctx context.Context, categoryId string, country *string, locale *string, opts RequestOptions) (result *CategoryObject, resp *http.Response, err error) {
+func (a *NetHTTPCategoriesAPI) GetCategories(ctx context.Context, country *string, locale *string, limit *int, offset *int, options ...RequestOptions) (result *GetCategoriesResponse, err error) {
+func (a *NetHTTPCategoriesAPI) GetCategoriesWithResponse(ctx context.Context, country *string, locale *string, limit *int, offset *int, options ...RequestOptions) (result *GetCategoriesResponse, resp *http.Response, err error) {
+func (a *NetHTTPCategoriesAPI) GetACategory(ctx context.Context, categoryId string, country *string, locale *string, options ...RequestOptions) (result *CategoryObject, err error) {
+func (a *NetHTTPCategoriesAPI) GetACategoryWithResponse(ctx context.Context, categoryId string, country *string, locale *string, options ...RequestOptions) (result *CategoryObject, resp *http.Response, err error) {
 # chapters.go
 type ChaptersAPI interface {
 type NetHTTPChaptersAPI struct {
 func NewNetHTTPChaptersAPI(client *APIClient) *NetHTTPChaptersAPI {
-func (a *NetHTTPChaptersAPI) GetSeveralChapters(ctx context.Context, ids string, market *string, opts RequestOptions) (result *GetSeveralChaptersResponse, err error) {
-func (a *NetHTTPChaptersAPI) GetSeveralChaptersWithResponse(ctx context.Context, ids string, market *string, opts RequestOptions) (result *GetSeveralChaptersResponse, resp *http.Response, err error) {
-func (a *NetHTTPChaptersAPI) GetAChapter(ctx context.Context, id string, market *string, opts RequestOptions) (result *ChapterObject, err error) {
-func (a *NetHTTPChaptersAPI) GetAChapterWithResponse(ctx context.Context, id string, market *string, opts RequestOptions) (result *ChapterObject, resp *http.Response, err error) {
+func (a *NetHTTPChaptersAPI) GetSeveralChapters(ctx context.Context, ids string, market *string, options ...RequestOptions) (result *GetSeveralChaptersResponse, err error) {
+func (a *NetHTTPChaptersAPI) GetSeveralChaptersWithResponse(ctx context.Context, ids string, market *string, options ...RequestOptions) (result *GetSeveralChaptersResponse, resp *http.Response, err error) {
+func (a *NetHTTPChaptersAPI) GetAChapter(ctx context.Context, id string, market *string, options ...RequestOptions) (result *ChapterObject, err error) {
+func (a *NetHTTPChaptersAPI) GetAChapterWithResponse(ctx context.Context, id string, market *string, options ...RequestOptions) (result *ChapterObject, resp *http.Response, err error) {
 # episodes.go
 type EpisodesAPI interface {
 type NetHTTPEpisodesAPI struct {
 func NewNetHTTPEpisodesAPI(client *APIClient) *NetHTTPEpisodesAPI {
-func (a *NetHTTPEpisodesAPI) GetMultipleEpisodes(ctx context.Context, ids string, market *string, opts RequestOptions) (result *GetMultipleEpisodesResponse, err error) {
-func (a *NetHTTPEpisodesAPI) GetMultipleEpisodesWithResponse(ctx context.Context, ids string, market *string, opts RequestOptions) (result *GetMultipleEpisodesResponse, resp *http.Response, err error) {
-func (a *NetHTTPEpisodesAPI) GetAnEpisode(ctx context.Context, id string, market *string, opts RequestOptions) (result *EpisodeObject, err error) {
-func (a *NetHTTPEpisodesAPI) GetAnEpisodeWithResponse(ctx context.Context, id string, market *string, opts RequestOptions) (result *EpisodeObject, resp *http.Response, err error) {
-func (a *NetHTTPEpisodesAPI) GetUsersSavedEpisodes(ctx context.Context, market *string, limit *int, offset *int, opts RequestOptions) (result *PagingSavedEpisodeObject, err error) {
-func (a *NetHTTPEpisodesAPI) GetUsersSavedEpisodesWithResponse(ctx context.Context, market *string, limit *int, offset *int, opts RequestOptions) (result *PagingSavedEpisodeObject, resp *http.Response, err error) {
-func (a *NetHTTPEpisodesAPI) SaveEpisodesUser(ctx context.Context, ids string, body *SaveEpisodesUserBody, opts RequestOptions) (err error) {
-func (a *NetHTTPEpisodesAPI) SaveEpisodesUserWithResponse(ctx context.Context, ids string, body *SaveEpisodesUserBody, opts RequestOptions) (resp *http.Response, err error) {
-func (a *NetHTTPEpisodesAPI) RemoveEpisodesUser(ctx context.Context, ids string, body *RemoveEpisodesUserBody, opts RequestOptions) (err error) {
-func (a *NetHTTPEpisodesAPI) RemoveEpisodesUserWithResponse(ctx context.Context, ids string, body *RemoveEpisodesUserBody, opts RequestOptions) (resp *http.Response, err error) {
-func (a *NetHTTPEpisodesAPI) CheckUsersSavedEpisodes(ctx context.Context, ids string, opts RequestOptions) (result []bool, err error) {
-func (a *NetHTTPEpisodesAPI) CheckUsersSavedEpisodesWithResponse(ctx context.Context, ids string, opts RequestOptions) (result []bool, resp *http.Response, err error) {
+func (a *NetHTTPEpisodesAPI) GetMultipleEpisodes(ctx context.Context, ids string, market *string, options ...RequestOptions) (result *GetMultipleEpisodesResponse, err error) {
+func (a *NetHTTPEpisodesAPI) GetMultipleEpisodesWithResponse(ctx context.Context, ids string, market *string, options ...RequestOptions) (result *GetMultipleEpisodesResponse, resp *http.Response, err error) {
+func (a *NetHTTPEpisodesAPI) GetAnEpisode(ctx context.Context, id string, market *string, options ...RequestOptions) (result *EpisodeObject, err error) {
+func (a *NetHTTPEpisodesAPI) GetAnEpisodeWithResponse(ctx context.Context, id string, market *string, options ...RequestOptions) (result *EpisodeObject, resp *http.Response, err error) {
+func (a *NetHTTPEpisodesAPI) GetUsersSavedEpisodes(ctx context.Context, market *string, limit *int, offset *int, options ...RequestOptions) (result *PagingSavedEpisodeObject, err error) {
+func (a *NetHTTPEpisodesAPI) GetUsersSavedEpisodesWithResponse(ctx context.Context, market *string, limit *int, offset *int, options ...RequestOptions) (result *PagingSavedEpisodeObject, resp *http.Response, err error) {
+func (a *NetHTTPEpisodesAPI) SaveEpisodesUser(ctx context.Context, ids string, body *SaveEpisodesUserBody, options ...RequestOptions) (err error) {
+func (a *NetHTTPEpisodesAPI) SaveEpisodesUserWithResponse(ctx context.Context, ids string, body *SaveEpisodesUserBody, options ...RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPEpisodesAPI) RemoveEpisodesUser(ctx context.Context, ids string, body *RemoveEpisodesUserBody, options ...RequestOptions) (err error) {
+func (a *NetHTTPEpisodesAPI) RemoveEpisodesUserWithResponse(ctx context.Context, ids string, body *RemoveEpisodesUserBody, options ...RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPEpisodesAPI) CheckUsersSavedEpisodes(ctx context.Context, ids string, options ...RequestOptions) (result []bool, err error) {
+func (a *NetHTTPEpisodesAPI) CheckUsersSavedEpisodesWithResponse(ctx context.Context, ids string, options ...RequestOptions) (result []bool, resp *http.Response, err error) {
 # genres.go
 type GenresAPI interface {
 type NetHTTPGenresAPI struct {
 func NewNetHTTPGenresAPI(client *APIClient) *NetHTTPGenresAPI {
-func (a *NetHTTPGenresAPI) GetRecommendationGenres(ctx context.Context, opts RequestOptions) (result *GetRecommendationGenresResponse, err error) {
-func (a *NetHTTPGenresAPI) GetRecommendationGenresWithResponse(ctx context.Context, opts RequestOptions) (result *GetRecommendationGenresResponse, resp *http.Response, err error) {
+func (a *NetHTTPGenresAPI) GetRecommendationGenres(ctx context.Context, options ...RequestOptions) (result *GetRecommendationGenresResponse, err error) {
+func (a *NetHTTPGenresAPI) GetRecommendationGenresWithResponse(ctx context.Context, options ...RequestOptions) (result *GetRecommendationGenresResponse, resp *http.Response, err error) {
 # markets.go
 type MarketsAPI interface {
 type NetHTTPMarketsAPI struct {
 func NewNetHTTPMarketsAPI(client *APIClient) *NetHTTPMarketsAPI {
-func (a *NetHTTPMarketsAPI) GetAvailableMarkets(ctx context.Context, opts RequestOptions) (result *GetAvailableMarketsResponse, err error) {
-func (a *NetHTTPMarketsAPI) GetAvailableMarketsWithResponse(ctx context.Context, opts RequestOptions) (result *GetAvailableMarketsResponse, resp *http.Response, err error) {
+func (a *NetHTTPMarketsAPI) GetAvailableMarkets(ctx context.Context, options ...RequestOptions) (result *GetAvailableMarketsResponse, err error) {
+func (a *NetHTTPMarketsAPI) GetAvailableMarketsWithResponse(ctx context.Context, options ...RequestOptions) (result *GetAvailableMarketsResponse, resp *http.Response, err error) {
 # models.go
 type AlbumBaseAlbumType string
 const (
@@ -160,7 +163,13 @@ type ChapterObject any
 type ChapterRestrictionObject struct {
 type ContextObject struct {
 type CopyrightObject struct {
+type CurrentlyPlayingContextObjectItem struct {
+func (u CurrentlyPlayingContextObjectItem) MarshalJSON() ([]byte, error) {
+func (u *CurrentlyPlayingContextObjectItem) UnmarshalJSON(data []byte) error {
 type CurrentlyPlayingContextObject struct {
+type CurrentlyPlayingObjectItem struct {
+func (u CurrentlyPlayingObjectItem) MarshalJSON() ([]byte, error) {
+func (u *CurrentlyPlayingObjectItem) UnmarshalJSON(data []byte) error {
 type CurrentlyPlayingObject struct {
 type CursorObject struct {
 type CursorPagingObject struct {
@@ -210,6 +219,9 @@ type PlayerErrorReasons string
 const (
 type PlaylistObject struct {
 type PlaylistOwnerObject any
+type PlaylistTrackObjectTrack struct {
+func (u PlaylistTrackObjectTrack) MarshalJSON() ([]byte, error) {
+func (u *PlaylistTrackObjectTrack) UnmarshalJSON(data []byte) error {
 type PlaylistTrackObject struct {
 type PlaylistTracksRefObject struct {
 type PlaylistUserObjectType string
@@ -219,6 +231,12 @@ type PrivateUserObject struct {
 type PublicUserObjectType string
 const PublicUserObjectTypeUser PublicUserObjectType = "user"
 type PublicUserObject struct {
+type QueueObjectCurrentlyPlaying struct {
+func (u QueueObjectCurrentlyPlaying) MarshalJSON() ([]byte, error) {
+func (u *QueueObjectCurrentlyPlaying) UnmarshalJSON(data []byte) error {
+type QueueObjectQueue struct {
+func (u QueueObjectQueue) MarshalJSON() ([]byte, error) {
+func (u *QueueObjectQueue) UnmarshalJSON(data []byte) error {
 type QueueObject struct {
 type RecommendationSeedObject struct {
 type RecommendationsObject struct {
@@ -254,179 +272,450 @@ type TrackObject struct {
 type TrackRestrictionObject struct {
 type TuneableTrackObject struct {
 type GetMultipleAlbumsResponse struct {
+type GetMultipleAlbumsError401 struct {
+type GetMultipleAlbumsError403 struct {
+type GetMultipleAlbumsError429 struct {
+type GetAnAlbumError401 struct {
+type GetAnAlbumError403 struct {
+type GetAnAlbumError429 struct {
+type GetAnAlbumsTracksError401 struct {
+type GetAnAlbumsTracksError403 struct {
+type GetAnAlbumsTracksError429 struct {
 type GetMultipleArtistsResponse struct {
+type GetMultipleArtistsError401 struct {
+type GetMultipleArtistsError403 struct {
+type GetMultipleArtistsError429 struct {
+type GetAnArtistError401 struct {
+type GetAnArtistError403 struct {
+type GetAnArtistError429 struct {
+type GetAnArtistsAlbumsError401 struct {
+type GetAnArtistsAlbumsError403 struct {
+type GetAnArtistsAlbumsError429 struct {
 type GetAnArtistsRelatedArtistsResponse struct {
+type GetAnArtistsRelatedArtistsError401 struct {
+type GetAnArtistsRelatedArtistsError403 struct {
+type GetAnArtistsRelatedArtistsError429 struct {
 type GetAnArtistsTopTracksResponse struct {
+type GetAnArtistsTopTracksError401 struct {
+type GetAnArtistsTopTracksError403 struct {
+type GetAnArtistsTopTracksError429 struct {
+type GetAudioAnalysisError401 struct {
+type GetAudioAnalysisError403 struct {
+type GetAudioAnalysisError429 struct {
 type GetSeveralAudioFeaturesResponse struct {
+type GetSeveralAudioFeaturesError401 struct {
+type GetSeveralAudioFeaturesError403 struct {
+type GetSeveralAudioFeaturesError429 struct {
+type GetAudioFeaturesError401 struct {
+type GetAudioFeaturesError403 struct {
+type GetAudioFeaturesError429 struct {
 type GetMultipleAudiobooksResponse struct {
+type GetMultipleAudiobooksError401 struct {
+type GetMultipleAudiobooksError403 struct {
+type GetMultipleAudiobooksError429 struct {
+type GetAnAudiobookError401 struct {
+type GetAnAudiobookError403 struct {
+type GetAnAudiobookError429 struct {
+type GetAudiobookChaptersError401 struct {
+type GetAudiobookChaptersError403 struct {
+type GetAudiobookChaptersError429 struct {
 type GetCategoriesResponse struct {
+type GetCategoriesError401 struct {
+type GetCategoriesError403 struct {
+type GetCategoriesError429 struct {
+type GetACategoryError401 struct {
+type GetACategoryError403 struct {
+type GetACategoryError429 struct {
+type GetACategoriesPlaylistsError401 struct {
+type GetACategoriesPlaylistsError403 struct {
+type GetACategoriesPlaylistsError429 struct {
+type GetFeaturedPlaylistsError401 struct {
+type GetFeaturedPlaylistsError403 struct {
+type GetFeaturedPlaylistsError429 struct {
 type GetNewReleasesResponse struct {
+type GetNewReleasesError401 struct {
+type GetNewReleasesError403 struct {
+type GetNewReleasesError429 struct {
 type GetSeveralChaptersResponse struct {
+type GetSeveralChaptersError401 struct {
+type GetSeveralChaptersError403 struct {
+type GetSeveralChaptersError429 struct {
+type GetAChapterError401 struct {
+type GetAChapterError403 struct {
+type GetAChapterError429 struct {
 type GetMultipleEpisodesResponse struct {
+type GetMultipleEpisodesError401 struct {
+type GetMultipleEpisodesError403 struct {
+type GetMultipleEpisodesError429 struct {
+type GetAnEpisodeError401 struct {
+type GetAnEpisodeError403 struct {
+type GetAnEpisodeError429 struct {
 type GetAvailableMarketsResponse struct {
+type GetAvailableMarketsError401 struct {
+type GetAvailableMarketsError403 struct {
+type GetAvailableMarketsError429 struct {
+type GetCurrentUsersProfileError401 struct {
+type GetCurrentUsersProfileError403 struct {
+type GetCurrentUsersProfileError429 struct {
+type GetUsersSavedAlbumsError401 struct {
+type GetUsersSavedAlbumsError403 struct {
+type GetUsersSavedAlbumsError429 struct {
 type SaveAlbumsUserBody struct {
+type SaveAlbumsUserError401 struct {
+type SaveAlbumsUserError403 struct {
+type SaveAlbumsUserError429 struct {
 type RemoveAlbumsUserBody struct {
+type RemoveAlbumsUserError401 struct {
+type RemoveAlbumsUserError403 struct {
+type RemoveAlbumsUserError429 struct {
+type CheckUsersSavedAlbumsError401 struct {
+type CheckUsersSavedAlbumsError403 struct {
+type CheckUsersSavedAlbumsError429 struct {
+type GetUsersSavedAudiobooksError401 struct {
+type GetUsersSavedAudiobooksError403 struct {
+type GetUsersSavedAudiobooksError429 struct {
+type SaveAudiobooksUserError401 struct {
+type SaveAudiobooksUserError403 struct {
+type SaveAudiobooksUserError429 struct {
+type RemoveAudiobooksUserError401 struct {
+type RemoveAudiobooksUserError403 struct {
+type RemoveAudiobooksUserError429 struct {
+type CheckUsersSavedAudiobooksError401 struct {
+type CheckUsersSavedAudiobooksError403 struct {
+type CheckUsersSavedAudiobooksError429 struct {
+type GetUsersSavedEpisodesError401 struct {
+type GetUsersSavedEpisodesError403 struct {
+type GetUsersSavedEpisodesError429 struct {
 type SaveEpisodesUserBody struct {
+type SaveEpisodesUserError401 struct {
+type SaveEpisodesUserError403 struct {
+type SaveEpisodesUserError429 struct {
 type RemoveEpisodesUserBody struct {
+type RemoveEpisodesUserError401 struct {
+type RemoveEpisodesUserError403 struct {
+type RemoveEpisodesUserError429 struct {
+type CheckUsersSavedEpisodesError401 struct {
+type CheckUsersSavedEpisodesError403 struct {
+type CheckUsersSavedEpisodesError429 struct {
 type GetFollowedParamType string
 const GetFollowedParamTypeArtist GetFollowedParamType = "artist"
 type GetFollowedResponse struct {
+type GetFollowedError401 struct {
+type GetFollowedError403 struct {
+type GetFollowedError429 struct {
 type FollowArtistsUsersParamType string
 const (
 type FollowArtistsUsersBody struct {
+type FollowArtistsUsersError401 struct {
+type FollowArtistsUsersError403 struct {
+type FollowArtistsUsersError429 struct {
 type UnfollowArtistsUsersParamType string
 const (
 type UnfollowArtistsUsersBody struct {
+type UnfollowArtistsUsersError401 struct {
+type UnfollowArtistsUsersError403 struct {
+type UnfollowArtistsUsersError429 struct {
 type CheckCurrentUserFollowsParamType string
 const (
+type CheckCurrentUserFollowsError401 struct {
+type CheckCurrentUserFollowsError403 struct {
+type CheckCurrentUserFollowsError429 struct {
 type GetInformationAboutTheUsersCurrentPlaybackResponse interface {
 type GetInformationAboutTheUsersCurrentPlaybackResponseStatus200 struct {
 func (GetInformationAboutTheUsersCurrentPlaybackResponseStatus200) isGetInformationAboutTheUsersCurrentPlaybackResponse() {
 type GetInformationAboutTheUsersCurrentPlaybackResponseStatus204 struct{}
 func (GetInformationAboutTheUsersCurrentPlaybackResponseStatus204) isGetInformationAboutTheUsersCurrentPlaybackResponse() {
+type GetInformationAboutTheUsersCurrentPlaybackError401 struct {
+type GetInformationAboutTheUsersCurrentPlaybackError403 struct {
+type GetInformationAboutTheUsersCurrentPlaybackError429 struct {
 type TransferAUsersPlaybackBody struct {
+type TransferAUsersPlaybackError401 struct {
+type TransferAUsersPlaybackError403 struct {
+type TransferAUsersPlaybackError429 struct {
+type GetTheUsersCurrentlyPlayingTrackError401 struct {
+type GetTheUsersCurrentlyPlayingTrackError403 struct {
+type GetTheUsersCurrentlyPlayingTrackError429 struct {
 type GetAUsersAvailableDevicesResponse struct {
+type GetAUsersAvailableDevicesError401 struct {
+type GetAUsersAvailableDevicesError403 struct {
+type GetAUsersAvailableDevicesError429 struct {
+type SkipUsersPlaybackToNextTrackError401 struct {
+type SkipUsersPlaybackToNextTrackError403 struct {
+type SkipUsersPlaybackToNextTrackError429 struct {
+type PauseAUsersPlaybackError401 struct {
+type PauseAUsersPlaybackError403 struct {
+type PauseAUsersPlaybackError429 struct {
 type StartAUsersPlaybackBody struct {
+type StartAUsersPlaybackError401 struct {
+type StartAUsersPlaybackError403 struct {
+type StartAUsersPlaybackError429 struct {
+type SkipUsersPlaybackToPreviousTrackError401 struct {
+type SkipUsersPlaybackToPreviousTrackError403 struct {
+type SkipUsersPlaybackToPreviousTrackError429 struct {
+type GetQueueError401 struct {
+type GetQueueError403 struct {
+type GetQueueError429 struct {
+type AddToQueueError401 struct {
+type AddToQueueError403 struct {
+type AddToQueueError429 struct {
+type GetRecentlyPlayedError401 struct {
+type GetRecentlyPlayedError403 struct {
+type GetRecentlyPlayedError429 struct {
+type SetRepeatModeOnUsersPlaybackError401 struct {
+type SetRepeatModeOnUsersPlaybackError403 struct {
+type SetRepeatModeOnUsersPlaybackError429 struct {
+type SeekToPositionInCurrentlyPlayingTrackError401 struct {
+type SeekToPositionInCurrentlyPlayingTrackError403 struct {
+type SeekToPositionInCurrentlyPlayingTrackError429 struct {
+type ToggleShuffleForUsersPlaybackError401 struct {
+type ToggleShuffleForUsersPlaybackError403 struct {
+type ToggleShuffleForUsersPlaybackError429 struct {
+type SetVolumeForUsersPlaybackError401 struct {
+type SetVolumeForUsersPlaybackError403 struct {
+type SetVolumeForUsersPlaybackError429 struct {
+type GetAListOfCurrentUsersPlaylistsError401 struct {
+type GetAListOfCurrentUsersPlaylistsError403 struct {
+type GetAListOfCurrentUsersPlaylistsError429 struct {
+type GetUsersSavedShowsError401 struct {
+type GetUsersSavedShowsError403 struct {
+type GetUsersSavedShowsError429 struct {
+type SaveShowsUserError401 struct {
+type SaveShowsUserError403 struct {
+type SaveShowsUserError429 struct {
+type RemoveShowsUserError401 struct {
+type RemoveShowsUserError403 struct {
+type RemoveShowsUserError429 struct {
+type CheckUsersSavedShowsError401 struct {
+type CheckUsersSavedShowsError403 struct {
+type CheckUsersSavedShowsError429 struct {
 type GetUsersTopArtistsAndTracksParamType string
 const (
+type GetUsersTopArtistsAndTracksError401 struct {
+type GetUsersTopArtistsAndTracksError403 struct {
+type GetUsersTopArtistsAndTracksError429 struct {
+type GetUsersSavedTracksError401 struct {
+type GetUsersSavedTracksError403 struct {
+type GetUsersSavedTracksError429 struct {
 type SaveTracksUserBody struct {
+type SaveTracksUserError401 struct {
+type SaveTracksUserError403 struct {
+type SaveTracksUserError429 struct {
 type RemoveTracksUserBody struct {
+type RemoveTracksUserError401 struct {
+type RemoveTracksUserError403 struct {
+type RemoveTracksUserError429 struct {
+type CheckUsersSavedTracksError401 struct {
+type CheckUsersSavedTracksError403 struct {
+type CheckUsersSavedTracksError429 struct {
+type GetPlaylistError401 struct {
+type GetPlaylistError403 struct {
+type GetPlaylistError429 struct {
 type ChangePlaylistDetailsBody struct {
+type ChangePlaylistDetailsError401 struct {
+type ChangePlaylistDetailsError403 struct {
+type ChangePlaylistDetailsError429 struct {
 type FollowPlaylistBody struct {
+type FollowPlaylistError401 struct {
+type FollowPlaylistError403 struct {
+type FollowPlaylistError429 struct {
+type UnfollowPlaylistError401 struct {
+type UnfollowPlaylistError403 struct {
+type UnfollowPlaylistError429 struct {
+type CheckIfUserFollowsPlaylistError401 struct {
+type CheckIfUserFollowsPlaylistError403 struct {
+type CheckIfUserFollowsPlaylistError429 struct {
+type GetPlaylistCoverError401 struct {
+type GetPlaylistCoverError403 struct {
+type GetPlaylistCoverError429 struct {
+type UploadCustomPlaylistCoverError401 struct {
+type UploadCustomPlaylistCoverError403 struct {
+type UploadCustomPlaylistCoverError429 struct {
+type GetPlaylistsTracksError401 struct {
+type GetPlaylistsTracksError403 struct {
+type GetPlaylistsTracksError429 struct {
 type AddTracksToPlaylistBody struct {
 type AddTracksToPlaylistResponse struct {
+type AddTracksToPlaylistError401 struct {
+type AddTracksToPlaylistError403 struct {
+type AddTracksToPlaylistError429 struct {
 type ReorderOrReplacePlaylistsTracksBody struct {
 type ReorderOrReplacePlaylistsTracksResponse struct {
+type ReorderOrReplacePlaylistsTracksError401 struct {
+type ReorderOrReplacePlaylistsTracksError403 struct {
+type ReorderOrReplacePlaylistsTracksError429 struct {
 type RemoveTracksPlaylistBodyTracks struct {
 type RemoveTracksPlaylistBody struct {
 type RemoveTracksPlaylistResponse struct {
+type RemoveTracksPlaylistError401 struct {
+type RemoveTracksPlaylistError403 struct {
+type RemoveTracksPlaylistError429 struct {
+type GetRecommendationsError401 struct {
+type GetRecommendationsError403 struct {
+type GetRecommendationsError429 struct {
 type GetRecommendationGenresResponse struct {
+type GetRecommendationGenresError401 struct {
+type GetRecommendationGenresError403 struct {
+type GetRecommendationGenresError429 struct {
 type SearchParamType string
 const (
 type SearchParamIncludeExternal string
 const SearchParamIncludeExternalAudio SearchParamIncludeExternal = "audio"
 type SearchResponse struct {
+type SearchError401 struct {
+type SearchError403 struct {
+type SearchError429 struct {
 type GetMultipleShowsResponse struct {
+type GetMultipleShowsError401 struct {
+type GetMultipleShowsError403 struct {
+type GetMultipleShowsError429 struct {
+type GetAShowError401 struct {
+type GetAShowError403 struct {
+type GetAShowError429 struct {
+type GetAShowsEpisodesError401 struct {
+type GetAShowsEpisodesError403 struct {
+type GetAShowsEpisodesError429 struct {
 type GetSeveralTracksResponse struct {
+type GetSeveralTracksError401 struct {
+type GetSeveralTracksError403 struct {
+type GetSeveralTracksError429 struct {
+type GetTrackError401 struct {
+type GetTrackError403 struct {
+type GetTrackError429 struct {
+type GetUsersProfileError401 struct {
+type GetUsersProfileError403 struct {
+type GetUsersProfileError429 struct {
+type GetListUsersPlaylistsError401 struct {
+type GetListUsersPlaylistsError403 struct {
+type GetListUsersPlaylistsError429 struct {
 type CreatePlaylistBody struct {
+type CreatePlaylistError401 struct {
+type CreatePlaylistError403 struct {
+type CreatePlaylistError429 struct {
+# one_of.go
+type oneOfVariant struct {
+func marshalOneOf(branches ...any) ([]byte, error) {
+func unmarshalOneOf(data []byte, discriminator string, variants []oneOfVariant) error {
+func hasRequiredFields(probe map[string]json.RawMessage, target any) bool {
+func decodeOneOfBranch(data []byte, target any) error {
 # player.go
 type PlayerAPI interface {
 type NetHTTPPlayerAPI struct {
 func NewNetHTTPPlayerAPI(client *APIClient) *NetHTTPPlayerAPI {
-func (a *NetHTTPPlayerAPI) GetInformationAboutTheUsersCurrentPlayback(ctx context.Context, market *string, additionalTypes *string, opts RequestOptions) (result GetInformationAboutTheUsersCurrentPlaybackResponse, err error) {
-func (a *NetHTTPPlayerAPI) GetInformationAboutTheUsersCurrentPlaybackWithResponse(ctx context.Context, market *string, additionalTypes *string, opts RequestOptions) (result GetInformationAboutTheUsersCurrentPlaybackResponse, resp *http.Response, err error) {
-func (a *NetHTTPPlayerAPI) TransferAUsersPlayback(ctx context.Context, body *TransferAUsersPlaybackBody, opts RequestOptions) (err error) {
-func (a *NetHTTPPlayerAPI) TransferAUsersPlaybackWithResponse(ctx context.Context, body *TransferAUsersPlaybackBody, opts RequestOptions) (resp *http.Response, err error) {
-func (a *NetHTTPPlayerAPI) GetTheUsersCurrentlyPlayingTrack(ctx context.Context, market *string, additionalTypes *string, opts RequestOptions) (result *CurrentlyPlayingContextObject, err error) {
-func (a *NetHTTPPlayerAPI) GetTheUsersCurrentlyPlayingTrackWithResponse(ctx context.Context, market *string, additionalTypes *string, opts RequestOptions) (result *CurrentlyPlayingContextObject, resp *http.Response, err error) {
-func (a *NetHTTPPlayerAPI) GetAUsersAvailableDevices(ctx context.Context, opts RequestOptions) (result *GetAUsersAvailableDevicesResponse, err error) {
-func (a *NetHTTPPlayerAPI) GetAUsersAvailableDevicesWithResponse(ctx context.Context, opts RequestOptions) (result *GetAUsersAvailableDevicesResponse, resp *http.Response, err error) {
-func (a *NetHTTPPlayerAPI) SkipUsersPlaybackToNextTrack(ctx context.Context, deviceId *string, opts RequestOptions) (err error) {
-func (a *NetHTTPPlayerAPI) SkipUsersPlaybackToNextTrackWithResponse(ctx context.Context, deviceId *string, opts RequestOptions) (resp *http.Response, err error) {
-func (a *NetHTTPPlayerAPI) PauseAUsersPlayback(ctx context.Context, deviceId *string, opts RequestOptions) (err error) {
-func (a *NetHTTPPlayerAPI) PauseAUsersPlaybackWithResponse(ctx context.Context, deviceId *string, opts RequestOptions) (resp *http.Response, err error) {
-func (a *NetHTTPPlayerAPI) StartAUsersPlayback(ctx context.Context, deviceId *string, body *StartAUsersPlaybackBody, opts RequestOptions) (err error) {
-func (a *NetHTTPPlayerAPI) StartAUsersPlaybackWithResponse(ctx context.Context, deviceId *string, body *StartAUsersPlaybackBody, opts RequestOptions) (resp *http.Response, err error) {
-func (a *NetHTTPPlayerAPI) SkipUsersPlaybackToPreviousTrack(ctx context.Context, deviceId *string, opts RequestOptions) (err error) {
-func (a *NetHTTPPlayerAPI) SkipUsersPlaybackToPreviousTrackWithResponse(ctx context.Context, deviceId *string, opts RequestOptions) (resp *http.Response, err error) {
-func (a *NetHTTPPlayerAPI) GetQueue(ctx context.Context, opts RequestOptions) (result *QueueObject, err error) {
-func (a *NetHTTPPlayerAPI) GetQueueWithResponse(ctx context.Context, opts RequestOptions) (result *QueueObject, resp *http.Response, err error) {
-func (a *NetHTTPPlayerAPI) AddToQueue(ctx context.Context, uri string, deviceId *string, opts RequestOptions) (err error) {
-func (a *NetHTTPPlayerAPI) AddToQueueWithResponse(ctx context.Context, uri string, deviceId *string, opts RequestOptions) (resp *http.Response, err error) {
-func (a *NetHTTPPlayerAPI) GetRecentlyPlayed(ctx context.Context, limit *int, after *int, before *int, opts RequestOptions) (result *CursorPagingPlayHistoryObject, err error) {
-func (a *NetHTTPPlayerAPI) GetRecentlyPlayedWithResponse(ctx context.Context, limit *int, after *int, before *int, opts RequestOptions) (result *CursorPagingPlayHistoryObject, resp *http.Response, err error) {
-func (a *NetHTTPPlayerAPI) SetRepeatModeOnUsersPlayback(ctx context.Context, state string, deviceId *string, opts RequestOptions) (err error) {
-func (a *NetHTTPPlayerAPI) SetRepeatModeOnUsersPlaybackWithResponse(ctx context.Context, state string, deviceId *string, opts RequestOptions) (resp *http.Response, err error) {
-func (a *NetHTTPPlayerAPI) SeekToPositionInCurrentlyPlayingTrack(ctx context.Context, positionMs int, deviceId *string, opts RequestOptions) (err error) {
-func (a *NetHTTPPlayerAPI) SeekToPositionInCurrentlyPlayingTrackWithResponse(ctx context.Context, positionMs int, deviceId *string, opts RequestOptions) (resp *http.Response, err error) {
-func (a *NetHTTPPlayerAPI) ToggleShuffleForUsersPlayback(ctx context.Context, state bool, deviceId *string, opts RequestOptions) (err error) {
-func (a *NetHTTPPlayerAPI) ToggleShuffleForUsersPlaybackWithResponse(ctx context.Context, state bool, deviceId *string, opts RequestOptions) (resp *http.Response, err error) {
-func (a *NetHTTPPlayerAPI) SetVolumeForUsersPlayback(ctx context.Context, volumePercent int, deviceId *string, opts RequestOptions) (err error) {
-func (a *NetHTTPPlayerAPI) SetVolumeForUsersPlaybackWithResponse(ctx context.Context, volumePercent int, deviceId *string, opts RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPPlayerAPI) GetInformationAboutTheUsersCurrentPlayback(ctx context.Context, market *string, additionalTypes *string, options ...RequestOptions) (result GetInformationAboutTheUsersCurrentPlaybackResponse, err error) {
+func (a *NetHTTPPlayerAPI) GetInformationAboutTheUsersCurrentPlaybackWithResponse(ctx context.Context, market *string, additionalTypes *string, options ...RequestOptions) (result GetInformationAboutTheUsersCurrentPlaybackResponse, resp *http.Response, err error) {
+func (a *NetHTTPPlayerAPI) TransferAUsersPlayback(ctx context.Context, body *TransferAUsersPlaybackBody, options ...RequestOptions) (err error) {
+func (a *NetHTTPPlayerAPI) TransferAUsersPlaybackWithResponse(ctx context.Context, body *TransferAUsersPlaybackBody, options ...RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPPlayerAPI) GetTheUsersCurrentlyPlayingTrack(ctx context.Context, market *string, additionalTypes *string, options ...RequestOptions) (result *CurrentlyPlayingContextObject, err error) {
+func (a *NetHTTPPlayerAPI) GetTheUsersCurrentlyPlayingTrackWithResponse(ctx context.Context, market *string, additionalTypes *string, options ...RequestOptions) (result *CurrentlyPlayingContextObject, resp *http.Response, err error) {
+func (a *NetHTTPPlayerAPI) GetAUsersAvailableDevices(ctx context.Context, options ...RequestOptions) (result *GetAUsersAvailableDevicesResponse, err error) {
+func (a *NetHTTPPlayerAPI) GetAUsersAvailableDevicesWithResponse(ctx context.Context, options ...RequestOptions) (result *GetAUsersAvailableDevicesResponse, resp *http.Response, err error) {
+func (a *NetHTTPPlayerAPI) SkipUsersPlaybackToNextTrack(ctx context.Context, deviceId *string, options ...RequestOptions) (err error) {
+func (a *NetHTTPPlayerAPI) SkipUsersPlaybackToNextTrackWithResponse(ctx context.Context, deviceId *string, options ...RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPPlayerAPI) PauseAUsersPlayback(ctx context.Context, deviceId *string, options ...RequestOptions) (err error) {
+func (a *NetHTTPPlayerAPI) PauseAUsersPlaybackWithResponse(ctx context.Context, deviceId *string, options ...RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPPlayerAPI) StartAUsersPlayback(ctx context.Context, deviceId *string, body *StartAUsersPlaybackBody, options ...RequestOptions) (err error) {
+func (a *NetHTTPPlayerAPI) StartAUsersPlaybackWithResponse(ctx context.Context, deviceId *string, body *StartAUsersPlaybackBody, options ...RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPPlayerAPI) SkipUsersPlaybackToPreviousTrack(ctx context.Context, deviceId *string, options ...RequestOptions) (err error) {
+func (a *NetHTTPPlayerAPI) SkipUsersPlaybackToPreviousTrackWithResponse(ctx context.Context, deviceId *string, options ...RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPPlayerAPI) GetQueue(ctx context.Context, options ...RequestOptions) (result *QueueObject, err error) {
+func (a *NetHTTPPlayerAPI) GetQueueWithResponse(ctx context.Context, options ...RequestOptions) (result *QueueObject, resp *http.Response, err error) {
+func (a *NetHTTPPlayerAPI) AddToQueue(ctx context.Context, uri string, deviceId *string, options ...RequestOptions) (err error) {
+func (a *NetHTTPPlayerAPI) AddToQueueWithResponse(ctx context.Context, uri string, deviceId *string, options ...RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPPlayerAPI) GetRecentlyPlayed(ctx context.Context, limit *int, after *int, before *int, options ...RequestOptions) (result *CursorPagingPlayHistoryObject, err error) {
+func (a *NetHTTPPlayerAPI) GetRecentlyPlayedWithResponse(ctx context.Context, limit *int, after *int, before *int, options ...RequestOptions) (result *CursorPagingPlayHistoryObject, resp *http.Response, err error) {
+func (a *NetHTTPPlayerAPI) SetRepeatModeOnUsersPlayback(ctx context.Context, state string, deviceId *string, options ...RequestOptions) (err error) {
+func (a *NetHTTPPlayerAPI) SetRepeatModeOnUsersPlaybackWithResponse(ctx context.Context, state string, deviceId *string, options ...RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPPlayerAPI) SeekToPositionInCurrentlyPlayingTrack(ctx context.Context, positionMs int, deviceId *string, options ...RequestOptions) (err error) {
+func (a *NetHTTPPlayerAPI) SeekToPositionInCurrentlyPlayingTrackWithResponse(ctx context.Context, positionMs int, deviceId *string, options ...RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPPlayerAPI) ToggleShuffleForUsersPlayback(ctx context.Context, state bool, deviceId *string, options ...RequestOptions) (err error) {
+func (a *NetHTTPPlayerAPI) ToggleShuffleForUsersPlaybackWithResponse(ctx context.Context, state bool, deviceId *string, options ...RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPPlayerAPI) SetVolumeForUsersPlayback(ctx context.Context, volumePercent int, deviceId *string, options ...RequestOptions) (err error) {
+func (a *NetHTTPPlayerAPI) SetVolumeForUsersPlaybackWithResponse(ctx context.Context, volumePercent int, deviceId *string, options ...RequestOptions) (resp *http.Response, err error) {
 # playlists.go
 type PlaylistsAPI interface {
 type NetHTTPPlaylistsAPI struct {
 func NewNetHTTPPlaylistsAPI(client *APIClient) *NetHTTPPlaylistsAPI {
-func (a *NetHTTPPlaylistsAPI) GetACategoriesPlaylists(ctx context.Context, categoryId string, country *string, limit *int, offset *int, opts RequestOptions) (result *PagingFeaturedPlaylistObject, err error) {
-func (a *NetHTTPPlaylistsAPI) GetACategoriesPlaylistsWithResponse(ctx context.Context, categoryId string, country *string, limit *int, offset *int, opts RequestOptions) (result *PagingFeaturedPlaylistObject, resp *http.Response, err error) {
-func (a *NetHTTPPlaylistsAPI) GetFeaturedPlaylists(ctx context.Context, country *string, locale *string, timestamp *string, limit *int, offset *int, opts RequestOptions) (result *PagingFeaturedPlaylistObject, err error) {
-func (a *NetHTTPPlaylistsAPI) GetFeaturedPlaylistsWithResponse(ctx context.Context, country *string, locale *string, timestamp *string, limit *int, offset *int, opts RequestOptions) (result *PagingFeaturedPlaylistObject, resp *http.Response, err error) {
-func (a *NetHTTPPlaylistsAPI) GetAListOfCurrentUsersPlaylists(ctx context.Context, limit *int, offset *int, opts RequestOptions) (result *PagingPlaylistObject, err error) {
-func (a *NetHTTPPlaylistsAPI) GetAListOfCurrentUsersPlaylistsWithResponse(ctx context.Context, limit *int, offset *int, opts RequestOptions) (result *PagingPlaylistObject, resp *http.Response, err error) {
-func (a *NetHTTPPlaylistsAPI) GetPlaylist(ctx context.Context, playlistId string, market *string, fields *string, additionalTypes *string, opts RequestOptions) (result *PlaylistObject, err error) {
-func (a *NetHTTPPlaylistsAPI) GetPlaylistWithResponse(ctx context.Context, playlistId string, market *string, fields *string, additionalTypes *string, opts RequestOptions) (result *PlaylistObject, resp *http.Response, err error) {
-func (a *NetHTTPPlaylistsAPI) ChangePlaylistDetails(ctx context.Context, playlistId string, body *ChangePlaylistDetailsBody, opts RequestOptions) (err error) {
-func (a *NetHTTPPlaylistsAPI) ChangePlaylistDetailsWithResponse(ctx context.Context, playlistId string, body *ChangePlaylistDetailsBody, opts RequestOptions) (resp *http.Response, err error) {
-func (a *NetHTTPPlaylistsAPI) GetPlaylistCover(ctx context.Context, playlistId string, opts RequestOptions) (result []ImageObject, err error) {
-func (a *NetHTTPPlaylistsAPI) GetPlaylistCoverWithResponse(ctx context.Context, playlistId string, opts RequestOptions) (result []ImageObject, resp *http.Response, err error) {
-func (a *NetHTTPPlaylistsAPI) UploadCustomPlaylistCover(ctx context.Context, playlistId string, opts RequestOptions) (err error) {
-func (a *NetHTTPPlaylistsAPI) UploadCustomPlaylistCoverWithResponse(ctx context.Context, playlistId string, opts RequestOptions) (resp *http.Response, err error) {
-func (a *NetHTTPPlaylistsAPI) GetPlaylistsTracks(ctx context.Context, playlistId string, market *string, fields *string, limit *int, offset *int, additionalTypes *string, opts RequestOptions) (result *PagingPlaylistTrackObject, err error) {
-func (a *NetHTTPPlaylistsAPI) GetPlaylistsTracksWithResponse(ctx context.Context, playlistId string, market *string, fields *string, limit *int, offset *int, additionalTypes *string, opts RequestOptions) (result *PagingPlaylistTrackObject, resp *http.Response, err error) {
-func (a *NetHTTPPlaylistsAPI) AddTracksToPlaylist(ctx context.Context, playlistId string, position *int, uris *string, body *AddTracksToPlaylistBody, opts RequestOptions) (result *AddTracksToPlaylistResponse, err error) {
-func (a *NetHTTPPlaylistsAPI) AddTracksToPlaylistWithResponse(ctx context.Context, playlistId string, position *int, uris *string, body *AddTracksToPlaylistBody, opts RequestOptions) (result *AddTracksToPlaylistResponse, resp *http.Response, err error) {
-func (a *NetHTTPPlaylistsAPI) ReorderOrReplacePlaylistsTracks(ctx context.Context, playlistId string, uris *string, body *ReorderOrReplacePlaylistsTracksBody, opts RequestOptions) (result *ReorderOrReplacePlaylistsTracksResponse, err error) {
-func (a *NetHTTPPlaylistsAPI) ReorderOrReplacePlaylistsTracksWithResponse(ctx context.Context, playlistId string, uris *string, body *ReorderOrReplacePlaylistsTracksBody, opts RequestOptions) (result *ReorderOrReplacePlaylistsTracksResponse, resp *http.Response, err error) {
-func (a *NetHTTPPlaylistsAPI) RemoveTracksPlaylist(ctx context.Context, playlistId string, body *RemoveTracksPlaylistBody, opts RequestOptions) (result *RemoveTracksPlaylistResponse, err error) {
-func (a *NetHTTPPlaylistsAPI) RemoveTracksPlaylistWithResponse(ctx context.Context, playlistId string, body *RemoveTracksPlaylistBody, opts RequestOptions) (result *RemoveTracksPlaylistResponse, resp *http.Response, err error) {
-func (a *NetHTTPPlaylistsAPI) GetListUsersPlaylists(ctx context.Context, userId string, limit *int, offset *int, opts RequestOptions) (result *PagingPlaylistObject, err error) {
-func (a *NetHTTPPlaylistsAPI) GetListUsersPlaylistsWithResponse(ctx context.Context, userId string, limit *int, offset *int, opts RequestOptions) (result *PagingPlaylistObject, resp *http.Response, err error) {
-func (a *NetHTTPPlaylistsAPI) CreatePlaylist(ctx context.Context, userId string, body *CreatePlaylistBody, opts RequestOptions) (result *PlaylistObject, err error) {
-func (a *NetHTTPPlaylistsAPI) CreatePlaylistWithResponse(ctx context.Context, userId string, body *CreatePlaylistBody, opts RequestOptions) (result *PlaylistObject, resp *http.Response, err error) {
+func (a *NetHTTPPlaylistsAPI) GetACategoriesPlaylists(ctx context.Context, categoryId string, country *string, limit *int, offset *int, options ...RequestOptions) (result *PagingFeaturedPlaylistObject, err error) {
+func (a *NetHTTPPlaylistsAPI) GetACategoriesPlaylistsWithResponse(ctx context.Context, categoryId string, country *string, limit *int, offset *int, options ...RequestOptions) (result *PagingFeaturedPlaylistObject, resp *http.Response, err error) {
+func (a *NetHTTPPlaylistsAPI) GetFeaturedPlaylists(ctx context.Context, country *string, locale *string, timestamp *string, limit *int, offset *int, options ...RequestOptions) (result *PagingFeaturedPlaylistObject, err error) {
+func (a *NetHTTPPlaylistsAPI) GetFeaturedPlaylistsWithResponse(ctx context.Context, country *string, locale *string, timestamp *string, limit *int, offset *int, options ...RequestOptions) (result *PagingFeaturedPlaylistObject, resp *http.Response, err error) {
+func (a *NetHTTPPlaylistsAPI) GetAListOfCurrentUsersPlaylists(ctx context.Context, limit *int, offset *int, options ...RequestOptions) (result *PagingPlaylistObject, err error) {
+func (a *NetHTTPPlaylistsAPI) GetAListOfCurrentUsersPlaylistsWithResponse(ctx context.Context, limit *int, offset *int, options ...RequestOptions) (result *PagingPlaylistObject, resp *http.Response, err error) {
+func (a *NetHTTPPlaylistsAPI) GetPlaylist(ctx context.Context, playlistId string, market *string, fields *string, additionalTypes *string, options ...RequestOptions) (result *PlaylistObject, err error) {
+func (a *NetHTTPPlaylistsAPI) GetPlaylistWithResponse(ctx context.Context, playlistId string, market *string, fields *string, additionalTypes *string, options ...RequestOptions) (result *PlaylistObject, resp *http.Response, err error) {
+func (a *NetHTTPPlaylistsAPI) ChangePlaylistDetails(ctx context.Context, playlistId string, body *ChangePlaylistDetailsBody, options ...RequestOptions) (err error) {
+func (a *NetHTTPPlaylistsAPI) ChangePlaylistDetailsWithResponse(ctx context.Context, playlistId string, body *ChangePlaylistDetailsBody, options ...RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPPlaylistsAPI) GetPlaylistCover(ctx context.Context, playlistId string, options ...RequestOptions) (result []ImageObject, err error) {
+func (a *NetHTTPPlaylistsAPI) GetPlaylistCoverWithResponse(ctx context.Context, playlistId string, options ...RequestOptions) (result []ImageObject, resp *http.Response, err error) {
+func (a *NetHTTPPlaylistsAPI) UploadCustomPlaylistCover(ctx context.Context, playlistId string, options ...RequestOptions) (err error) {
+func (a *NetHTTPPlaylistsAPI) UploadCustomPlaylistCoverWithResponse(ctx context.Context, playlistId string, options ...RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPPlaylistsAPI) GetPlaylistsTracks(ctx context.Context, playlistId string, market *string, fields *string, limit *int, offset *int, additionalTypes *string, options ...RequestOptions) (result *PagingPlaylistTrackObject, err error) {
+func (a *NetHTTPPlaylistsAPI) GetPlaylistsTracksWithResponse(ctx context.Context, playlistId string, market *string, fields *string, limit *int, offset *int, additionalTypes *string, options ...RequestOptions) (result *PagingPlaylistTrackObject, resp *http.Response, err error) {
+func (a *NetHTTPPlaylistsAPI) AddTracksToPlaylist(ctx context.Context, playlistId string, position *int, uris *string, body *AddTracksToPlaylistBody, options ...RequestOptions) (result *AddTracksToPlaylistResponse, err error) {
+func (a *NetHTTPPlaylistsAPI) AddTracksToPlaylistWithResponse(ctx context.Context, playlistId string, position *int, uris *string, body *AddTracksToPlaylistBody, options ...RequestOptions) (result *AddTracksToPlaylistResponse, resp *http.Response, err error) {
+func (a *NetHTTPPlaylistsAPI) ReorderOrReplacePlaylistsTracks(ctx context.Context, playlistId string, uris *string, body *ReorderOrReplacePlaylistsTracksBody, options ...RequestOptions) (result *ReorderOrReplacePlaylistsTracksResponse, err error) {
+func (a *NetHTTPPlaylistsAPI) ReorderOrReplacePlaylistsTracksWithResponse(ctx context.Context, playlistId string, uris *string, body *ReorderOrReplacePlaylistsTracksBody, options ...RequestOptions) (result *ReorderOrReplacePlaylistsTracksResponse, resp *http.Response, err error) {
+func (a *NetHTTPPlaylistsAPI) RemoveTracksPlaylist(ctx context.Context, playlistId string, body *RemoveTracksPlaylistBody, options ...RequestOptions) (result *RemoveTracksPlaylistResponse, err error) {
+func (a *NetHTTPPlaylistsAPI) RemoveTracksPlaylistWithResponse(ctx context.Context, playlistId string, body *RemoveTracksPlaylistBody, options ...RequestOptions) (result *RemoveTracksPlaylistResponse, resp *http.Response, err error) {
+func (a *NetHTTPPlaylistsAPI) GetListUsersPlaylists(ctx context.Context, userId string, limit *int, offset *int, options ...RequestOptions) (result *PagingPlaylistObject, err error) {
+func (a *NetHTTPPlaylistsAPI) GetListUsersPlaylistsWithResponse(ctx context.Context, userId string, limit *int, offset *int, options ...RequestOptions) (result *PagingPlaylistObject, resp *http.Response, err error) {
+func (a *NetHTTPPlaylistsAPI) CreatePlaylist(ctx context.Context, userId string, body *CreatePlaylistBody, options ...RequestOptions) (result *PlaylistObject, err error) {
+func (a *NetHTTPPlaylistsAPI) CreatePlaylistWithResponse(ctx context.Context, userId string, body *CreatePlaylistBody, options ...RequestOptions) (result *PlaylistObject, resp *http.Response, err error) {
 # query_style.go
 type QueryStyle int
 const (
 # request_options.go
 type RequestOptions struct {
 func (opts RequestOptions) applyTimeout(ctx context.Context) (context.Context, context.CancelFunc) {
+func optionsOf(options []RequestOptions) RequestOptions {
 # search.go
 type SearchAPI interface {
 type NetHTTPSearchAPI struct {
 func NewNetHTTPSearchAPI(client *APIClient) *NetHTTPSearchAPI {
-func (a *NetHTTPSearchAPI) Search(ctx context.Context, q_ string, type_ []SearchParamType, market *string, limit *int, offset *int, includeExternal *SearchParamIncludeExternal, opts RequestOptions) (result *SearchResponse, err error) {
-func (a *NetHTTPSearchAPI) SearchWithResponse(ctx context.Context, q_ string, type_ []SearchParamType, market *string, limit *int, offset *int, includeExternal *SearchParamIncludeExternal, opts RequestOptions) (result *SearchResponse, resp *http.Response, err error) {
+func (a *NetHTTPSearchAPI) Search(ctx context.Context, q_ string, type_ []SearchParamType, market *string, limit *int, offset *int, includeExternal *SearchParamIncludeExternal, options ...RequestOptions) (result *SearchResponse, err error) {
+func (a *NetHTTPSearchAPI) SearchWithResponse(ctx context.Context, q_ string, type_ []SearchParamType, market *string, limit *int, offset *int, includeExternal *SearchParamIncludeExternal, options ...RequestOptions) (result *SearchResponse, resp *http.Response, err error) {
 # shows.go
 type ShowsAPI interface {
 type NetHTTPShowsAPI struct {
 func NewNetHTTPShowsAPI(client *APIClient) *NetHTTPShowsAPI {
-func (a *NetHTTPShowsAPI) GetUsersSavedShows(ctx context.Context, limit *int, offset *int, opts RequestOptions) (result *PagingSavedShowObject, err error) {
-func (a *NetHTTPShowsAPI) GetUsersSavedShowsWithResponse(ctx context.Context, limit *int, offset *int, opts RequestOptions) (result *PagingSavedShowObject, resp *http.Response, err error) {
-func (a *NetHTTPShowsAPI) SaveShowsUser(ctx context.Context, ids string, opts RequestOptions) (err error) {
-func (a *NetHTTPShowsAPI) SaveShowsUserWithResponse(ctx context.Context, ids string, opts RequestOptions) (resp *http.Response, err error) {
-func (a *NetHTTPShowsAPI) RemoveShowsUser(ctx context.Context, ids string, market *string, opts RequestOptions) (err error) {
-func (a *NetHTTPShowsAPI) RemoveShowsUserWithResponse(ctx context.Context, ids string, market *string, opts RequestOptions) (resp *http.Response, err error) {
-func (a *NetHTTPShowsAPI) CheckUsersSavedShows(ctx context.Context, ids string, opts RequestOptions) (result []bool, err error) {
-func (a *NetHTTPShowsAPI) CheckUsersSavedShowsWithResponse(ctx context.Context, ids string, opts RequestOptions) (result []bool, resp *http.Response, err error) {
-func (a *NetHTTPShowsAPI) GetMultipleShows(ctx context.Context, ids string, market *string, opts RequestOptions) (result *GetMultipleShowsResponse, err error) {
-func (a *NetHTTPShowsAPI) GetMultipleShowsWithResponse(ctx context.Context, ids string, market *string, opts RequestOptions) (result *GetMultipleShowsResponse, resp *http.Response, err error) {
-func (a *NetHTTPShowsAPI) GetAShow(ctx context.Context, id string, market *string, opts RequestOptions) (result *ShowObject, err error) {
-func (a *NetHTTPShowsAPI) GetAShowWithResponse(ctx context.Context, id string, market *string, opts RequestOptions) (result *ShowObject, resp *http.Response, err error) {
-func (a *NetHTTPShowsAPI) GetAShowsEpisodes(ctx context.Context, id string, market *string, limit *int, offset *int, opts RequestOptions) (result *PagingSimplifiedEpisodeObject, err error) {
-func (a *NetHTTPShowsAPI) GetAShowsEpisodesWithResponse(ctx context.Context, id string, market *string, limit *int, offset *int, opts RequestOptions) (result *PagingSimplifiedEpisodeObject, resp *http.Response, err error) {
+func (a *NetHTTPShowsAPI) GetUsersSavedShows(ctx context.Context, limit *int, offset *int, options ...RequestOptions) (result *PagingSavedShowObject, err error) {
+func (a *NetHTTPShowsAPI) GetUsersSavedShowsWithResponse(ctx context.Context, limit *int, offset *int, options ...RequestOptions) (result *PagingSavedShowObject, resp *http.Response, err error) {
+func (a *NetHTTPShowsAPI) SaveShowsUser(ctx context.Context, ids string, options ...RequestOptions) (err error) {
+func (a *NetHTTPShowsAPI) SaveShowsUserWithResponse(ctx context.Context, ids string, options ...RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPShowsAPI) RemoveShowsUser(ctx context.Context, ids string, market *string, options ...RequestOptions) (err error) {
+func (a *NetHTTPShowsAPI) RemoveShowsUserWithResponse(ctx context.Context, ids string, market *string, options ...RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPShowsAPI) CheckUsersSavedShows(ctx context.Context, ids string, options ...RequestOptions) (result []bool, err error) {
+func (a *NetHTTPShowsAPI) CheckUsersSavedShowsWithResponse(ctx context.Context, ids string, options ...RequestOptions) (result []bool, resp *http.Response, err error) {
+func (a *NetHTTPShowsAPI) GetMultipleShows(ctx context.Context, ids string, market *string, options ...RequestOptions) (result *GetMultipleShowsResponse, err error) {
+func (a *NetHTTPShowsAPI) GetMultipleShowsWithResponse(ctx context.Context, ids string, market *string, options ...RequestOptions) (result *GetMultipleShowsResponse, resp *http.Response, err error) {
+func (a *NetHTTPShowsAPI) GetAShow(ctx context.Context, id string, market *string, options ...RequestOptions) (result *ShowObject, err error) {
+func (a *NetHTTPShowsAPI) GetAShowWithResponse(ctx context.Context, id string, market *string, options ...RequestOptions) (result *ShowObject, resp *http.Response, err error) {
+func (a *NetHTTPShowsAPI) GetAShowsEpisodes(ctx context.Context, id string, market *string, limit *int, offset *int, options ...RequestOptions) (result *PagingSimplifiedEpisodeObject, err error) {
+func (a *NetHTTPShowsAPI) GetAShowsEpisodesWithResponse(ctx context.Context, id string, market *string, limit *int, offset *int, options ...RequestOptions) (result *PagingSimplifiedEpisodeObject, resp *http.Response, err error) {
 # tracks.go
 type TracksAPI interface {
 type NetHTTPTracksAPI struct {
 func NewNetHTTPTracksAPI(client *APIClient) *NetHTTPTracksAPI {
-func (a *NetHTTPTracksAPI) GetAudioAnalysis(ctx context.Context, id string, opts RequestOptions) (result *AudioAnalysisObject, err error) {
-func (a *NetHTTPTracksAPI) GetAudioAnalysisWithResponse(ctx context.Context, id string, opts RequestOptions) (result *AudioAnalysisObject, resp *http.Response, err error) {
-func (a *NetHTTPTracksAPI) GetSeveralAudioFeatures(ctx context.Context, ids string, opts RequestOptions) (result *GetSeveralAudioFeaturesResponse, err error) {
-func (a *NetHTTPTracksAPI) GetSeveralAudioFeaturesWithResponse(ctx context.Context, ids string, opts RequestOptions) (result *GetSeveralAudioFeaturesResponse, resp *http.Response, err error) {
-func (a *NetHTTPTracksAPI) GetAudioFeatures(ctx context.Context, id string, opts RequestOptions) (result *AudioFeaturesObject, err error) {
-func (a *NetHTTPTracksAPI) GetAudioFeaturesWithResponse(ctx context.Context, id string, opts RequestOptions) (result *AudioFeaturesObject, resp *http.Response, err error) {
-func (a *NetHTTPTracksAPI) GetUsersSavedTracks(ctx context.Context, market *string, limit *int, offset *int, opts RequestOptions) (result *PagingSavedTrackObject, err error) {
-func (a *NetHTTPTracksAPI) GetUsersSavedTracksWithResponse(ctx context.Context, market *string, limit *int, offset *int, opts RequestOptions) (result *PagingSavedTrackObject, resp *http.Response, err error) {
-func (a *NetHTTPTracksAPI) SaveTracksUser(ctx context.Context, ids string, body *SaveTracksUserBody, opts RequestOptions) (err error) {
-func (a *NetHTTPTracksAPI) SaveTracksUserWithResponse(ctx context.Context, ids string, body *SaveTracksUserBody, opts RequestOptions) (resp *http.Response, err error) {
-func (a *NetHTTPTracksAPI) RemoveTracksUser(ctx context.Context, ids string, body *RemoveTracksUserBody, opts RequestOptions) (err error) {
-func (a *NetHTTPTracksAPI) RemoveTracksUserWithResponse(ctx context.Context, ids string, body *RemoveTracksUserBody, opts RequestOptions) (resp *http.Response, err error) {
-func (a *NetHTTPTracksAPI) CheckUsersSavedTracks(ctx context.Context, ids string, opts RequestOptions) (result []bool, err error) {
-func (a *NetHTTPTracksAPI) CheckUsersSavedTracksWithResponse(ctx context.Context, ids string, opts RequestOptions) (result []bool, resp *http.Response, err error) {
-func (a *NetHTTPTracksAPI) GetRecommendations(ctx context.Context, seedArtists string, seedGenres string, seedTracks string, limit *int, market *string, minAcousticness *float64, maxAcousticness *float64, targetAcousticness *float64, minDanceability *float64, maxDanceability *float64, targetDanceability *float64, minDurationMs *int, maxDurationMs *int, targetDurationMs *int, minEnergy *float64, maxEnergy *float64, targetEnergy *float64, minInstrumentalness *float64, maxInstrumentalness *float64, targetInstrumentalness *float64, minKey *int, maxKey *int, targetKey *int, minLiveness *float64, maxLiveness *float64, targetLiveness *float64, minLoudness *float64, maxLoudness *float64, targetLoudness *float64, minMode *int, maxMode *int, targetMode *int, minPopularity *int, maxPopularity *int, targetPopularity *int, minSpeechiness *float64, maxSpeechiness *float64, targetSpeechiness *float64, minTempo *float64, maxTempo *float64, targetTempo *float64, minTimeSignature *int, maxTimeSignature *int, targetTimeSignature *int, minValence *float64, maxValence *float64, targetValence *float64, opts RequestOptions) (result *RecommendationsObject, err error) {
-func (a *NetHTTPTracksAPI) GetRecommendationsWithResponse(ctx context.Context, seedArtists string, seedGenres string, seedTracks string, limit *int, market *string, minAcousticness *float64, maxAcousticness *float64, targetAcousticness *float64, minDanceability *float64, maxDanceability *float64, targetDanceability *float64, minDurationMs *int, maxDurationMs *int, targetDurationMs *int, minEnergy *float64, maxEnergy *float64, targetEnergy *float64, minInstrumentalness *float64, maxInstrumentalness *float64, targetInstrumentalness *float64, minKey *int, maxKey *int, targetKey *int, minLiveness *float64, maxLiveness *float64, targetLiveness *float64, minLoudness *float64, maxLoudness *float64, targetLoudness *float64, minMode *int, maxMode *int, targetMode *int, minPopularity *int, maxPopularity *int, targetPopularity *int, minSpeechiness *float64, maxSpeechiness *float64, targetSpeechiness *float64, minTempo *float64, maxTempo *float64, targetTempo *float64, minTimeSignature *int, maxTimeSignature *int, targetTimeSignature *int, minValence *float64, maxValence *float64, targetValence *float64, opts RequestOptions) (result *RecommendationsObject, resp *http.Response, err error) {
-func (a *NetHTTPTracksAPI) GetSeveralTracks(ctx context.Context, ids string, market *string, opts RequestOptions) (result *GetSeveralTracksResponse, err error) {
-func (a *NetHTTPTracksAPI) GetSeveralTracksWithResponse(ctx context.Context, ids string, market *string, opts RequestOptions) (result *GetSeveralTracksResponse, resp *http.Response, err error) {
-func (a *NetHTTPTracksAPI) GetTrack(ctx context.Context, id string, market *string, opts RequestOptions) (result *TrackObject, err error) {
-func (a *NetHTTPTracksAPI) GetTrackWithResponse(ctx context.Context, id string, market *string, opts RequestOptions) (result *TrackObject, resp *http.Response, err error) {
+func (a *NetHTTPTracksAPI) GetAudioAnalysis(ctx context.Context, id string, options ...RequestOptions) (result *AudioAnalysisObject, err error) {
+func (a *NetHTTPTracksAPI) GetAudioAnalysisWithResponse(ctx context.Context, id string, options ...RequestOptions) (result *AudioAnalysisObject, resp *http.Response, err error) {
+func (a *NetHTTPTracksAPI) GetSeveralAudioFeatures(ctx context.Context, ids string, options ...RequestOptions) (result *GetSeveralAudioFeaturesResponse, err error) {
+func (a *NetHTTPTracksAPI) GetSeveralAudioFeaturesWithResponse(ctx context.Context, ids string, options ...RequestOptions) (result *GetSeveralAudioFeaturesResponse, resp *http.Response, err error) {
+func (a *NetHTTPTracksAPI) GetAudioFeatures(ctx context.Context, id string, options ...RequestOptions) (result *AudioFeaturesObject, err error) {
+func (a *NetHTTPTracksAPI) GetAudioFeaturesWithResponse(ctx context.Context, id string, options ...RequestOptions) (result *AudioFeaturesObject, resp *http.Response, err error) {
+func (a *NetHTTPTracksAPI) GetUsersSavedTracks(ctx context.Context, market *string, limit *int, offset *int, options ...RequestOptions) (result *PagingSavedTrackObject, err error) {
+func (a *NetHTTPTracksAPI) GetUsersSavedTracksWithResponse(ctx context.Context, market *string, limit *int, offset *int, options ...RequestOptions) (result *PagingSavedTrackObject, resp *http.Response, err error) {
+func (a *NetHTTPTracksAPI) SaveTracksUser(ctx context.Context, ids string, body *SaveTracksUserBody, options ...RequestOptions) (err error) {
+func (a *NetHTTPTracksAPI) SaveTracksUserWithResponse(ctx context.Context, ids string, body *SaveTracksUserBody, options ...RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPTracksAPI) RemoveTracksUser(ctx context.Context, ids string, body *RemoveTracksUserBody, options ...RequestOptions) (err error) {
+func (a *NetHTTPTracksAPI) RemoveTracksUserWithResponse(ctx context.Context, ids string, body *RemoveTracksUserBody, options ...RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPTracksAPI) CheckUsersSavedTracks(ctx context.Context, ids string, options ...RequestOptions) (result []bool, err error) {
+func (a *NetHTTPTracksAPI) CheckUsersSavedTracksWithResponse(ctx context.Context, ids string, options ...RequestOptions) (result []bool, resp *http.Response, err error) {
+func (a *NetHTTPTracksAPI) GetRecommendations(ctx context.Context, seedArtists string, seedGenres string, seedTracks string, limit *int, market *string, minAcousticness *float64, maxAcousticness *float64, targetAcousticness *float64, minDanceability *float64, maxDanceability *float64, targetDanceability *float64, minDurationMs *int, maxDurationMs *int, targetDurationMs *int, minEnergy *float64, maxEnergy *float64, targetEnergy *float64, minInstrumentalness *float64, maxInstrumentalness *float64, targetInstrumentalness *float64, minKey *int, maxKey *int, targetKey *int, minLiveness *float64, maxLiveness *float64, targetLiveness *float64, minLoudness *float64, maxLoudness *float64, targetLoudness *float64, minMode *int, maxMode *int, targetMode *int, minPopularity *int, maxPopularity *int, targetPopularity *int, minSpeechiness *float64, maxSpeechiness *float64, targetSpeechiness *float64, minTempo *float64, maxTempo *float64, targetTempo *float64, minTimeSignature *int, maxTimeSignature *int, targetTimeSignature *int, minValence *float64, maxValence *float64, targetValence *float64, options ...RequestOptions) (result *RecommendationsObject, err error) {
+func (a *NetHTTPTracksAPI) GetRecommendationsWithResponse(ctx context.Context, seedArtists string, seedGenres string, seedTracks string, limit *int, market *string, minAcousticness *float64, maxAcousticness *float64, targetAcousticness *float64, minDanceability *float64, maxDanceability *float64, targetDanceability *float64, minDurationMs *int, maxDurationMs *int, targetDurationMs *int, minEnergy *float64, maxEnergy *float64, targetEnergy *float64, minInstrumentalness *float64, maxInstrumentalness *float64, targetInstrumentalness *float64, minKey *int, maxKey *int, targetKey *int, minLiveness *float64, maxLiveness *float64, targetLiveness *float64, minLoudness *float64, maxLoudness *float64, targetLoudness *float64, minMode *int, maxMode *int, targetMode *int, minPopularity *int, maxPopularity *int, targetPopularity *int, minSpeechiness *float64, maxSpeechiness *float64, targetSpeechiness *float64, minTempo *float64, maxTempo *float64, targetTempo *float64, minTimeSignature *int, maxTimeSignature *int, targetTimeSignature *int, minValence *float64, maxValence *float64, targetValence *float64, options ...RequestOptions) (result *RecommendationsObject, resp *http.Response, err error) {
+func (a *NetHTTPTracksAPI) GetSeveralTracks(ctx context.Context, ids string, market *string, options ...RequestOptions) (result *GetSeveralTracksResponse, err error) {
+func (a *NetHTTPTracksAPI) GetSeveralTracksWithResponse(ctx context.Context, ids string, market *string, options ...RequestOptions) (result *GetSeveralTracksResponse, resp *http.Response, err error) {
+func (a *NetHTTPTracksAPI) GetTrack(ctx context.Context, id string, market *string, options ...RequestOptions) (result *TrackObject, err error) {
+func (a *NetHTTPTracksAPI) GetTrackWithResponse(ctx context.Context, id string, market *string, options ...RequestOptions) (result *TrackObject, resp *http.Response, err error) {
 # url_encoding.go
 var URLEncoding = urlEncoding{}
 type urlEncoding struct{}
@@ -436,23 +725,23 @@ func (urlEncoding) AddArray(q url.Values, name string, values any, style QuerySt
 type UsersAPI interface {
 type NetHTTPUsersAPI struct {
 func NewNetHTTPUsersAPI(client *APIClient) *NetHTTPUsersAPI {
-func (a *NetHTTPUsersAPI) GetCurrentUsersProfile(ctx context.Context, opts RequestOptions) (result *PrivateUserObject, err error) {
-func (a *NetHTTPUsersAPI) GetCurrentUsersProfileWithResponse(ctx context.Context, opts RequestOptions) (result *PrivateUserObject, resp *http.Response, err error) {
-func (a *NetHTTPUsersAPI) GetFollowed(ctx context.Context, type_ GetFollowedParamType, after *string, limit *int, opts RequestOptions) (result *GetFollowedResponse, err error) {
-func (a *NetHTTPUsersAPI) GetFollowedWithResponse(ctx context.Context, type_ GetFollowedParamType, after *string, limit *int, opts RequestOptions) (result *GetFollowedResponse, resp *http.Response, err error) {
-func (a *NetHTTPUsersAPI) FollowArtistsUsers(ctx context.Context, type_ FollowArtistsUsersParamType, ids string, body *FollowArtistsUsersBody, opts RequestOptions) (err error) {
-func (a *NetHTTPUsersAPI) FollowArtistsUsersWithResponse(ctx context.Context, type_ FollowArtistsUsersParamType, ids string, body *FollowArtistsUsersBody, opts RequestOptions) (resp *http.Response, err error) {
-func (a *NetHTTPUsersAPI) UnfollowArtistsUsers(ctx context.Context, type_ UnfollowArtistsUsersParamType, ids string, body *UnfollowArtistsUsersBody, opts RequestOptions) (err error) {
-func (a *NetHTTPUsersAPI) UnfollowArtistsUsersWithResponse(ctx context.Context, type_ UnfollowArtistsUsersParamType, ids string, body *UnfollowArtistsUsersBody, opts RequestOptions) (resp *http.Response, err error) {
-func (a *NetHTTPUsersAPI) CheckCurrentUserFollows(ctx context.Context, type_ CheckCurrentUserFollowsParamType, ids string, opts RequestOptions) (result []bool, err error) {
-func (a *NetHTTPUsersAPI) CheckCurrentUserFollowsWithResponse(ctx context.Context, type_ CheckCurrentUserFollowsParamType, ids string, opts RequestOptions) (result []bool, resp *http.Response, err error) {
-func (a *NetHTTPUsersAPI) GetUsersTopArtistsAndTracks(ctx context.Context, type_ GetUsersTopArtistsAndTracksParamType, timeRange *string, limit *int, offset *int, opts RequestOptions) (result any, err error) {
-func (a *NetHTTPUsersAPI) GetUsersTopArtistsAndTracksWithResponse(ctx context.Context, type_ GetUsersTopArtistsAndTracksParamType, timeRange *string, limit *int, offset *int, opts RequestOptions) (result any, resp *http.Response, err error) {
-func (a *NetHTTPUsersAPI) FollowPlaylist(ctx context.Context, playlistId string, body *FollowPlaylistBody, opts RequestOptions) (err error) {
-func (a *NetHTTPUsersAPI) FollowPlaylistWithResponse(ctx context.Context, playlistId string, body *FollowPlaylistBody, opts RequestOptions) (resp *http.Response, err error) {
-func (a *NetHTTPUsersAPI) UnfollowPlaylist(ctx context.Context, playlistId string, opts RequestOptions) (err error) {
-func (a *NetHTTPUsersAPI) UnfollowPlaylistWithResponse(ctx context.Context, playlistId string, opts RequestOptions) (resp *http.Response, err error) {
-func (a *NetHTTPUsersAPI) CheckIfUserFollowsPlaylist(ctx context.Context, playlistId string, ids string, opts RequestOptions) (result []bool, err error) {
-func (a *NetHTTPUsersAPI) CheckIfUserFollowsPlaylistWithResponse(ctx context.Context, playlistId string, ids string, opts RequestOptions) (result []bool, resp *http.Response, err error) {
-func (a *NetHTTPUsersAPI) GetUsersProfile(ctx context.Context, userId string, opts RequestOptions) (result *PublicUserObject, err error) {
-func (a *NetHTTPUsersAPI) GetUsersProfileWithResponse(ctx context.Context, userId string, opts RequestOptions) (result *PublicUserObject, resp *http.Response, err error) {
+func (a *NetHTTPUsersAPI) GetCurrentUsersProfile(ctx context.Context, options ...RequestOptions) (result *PrivateUserObject, err error) {
+func (a *NetHTTPUsersAPI) GetCurrentUsersProfileWithResponse(ctx context.Context, options ...RequestOptions) (result *PrivateUserObject, resp *http.Response, err error) {
+func (a *NetHTTPUsersAPI) GetFollowed(ctx context.Context, type_ GetFollowedParamType, after *string, limit *int, options ...RequestOptions) (result *GetFollowedResponse, err error) {
+func (a *NetHTTPUsersAPI) GetFollowedWithResponse(ctx context.Context, type_ GetFollowedParamType, after *string, limit *int, options ...RequestOptions) (result *GetFollowedResponse, resp *http.Response, err error) {
+func (a *NetHTTPUsersAPI) FollowArtistsUsers(ctx context.Context, type_ FollowArtistsUsersParamType, ids string, body *FollowArtistsUsersBody, options ...RequestOptions) (err error) {
+func (a *NetHTTPUsersAPI) FollowArtistsUsersWithResponse(ctx context.Context, type_ FollowArtistsUsersParamType, ids string, body *FollowArtistsUsersBody, options ...RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPUsersAPI) UnfollowArtistsUsers(ctx context.Context, type_ UnfollowArtistsUsersParamType, ids string, body *UnfollowArtistsUsersBody, options ...RequestOptions) (err error) {
+func (a *NetHTTPUsersAPI) UnfollowArtistsUsersWithResponse(ctx context.Context, type_ UnfollowArtistsUsersParamType, ids string, body *UnfollowArtistsUsersBody, options ...RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPUsersAPI) CheckCurrentUserFollows(ctx context.Context, type_ CheckCurrentUserFollowsParamType, ids string, options ...RequestOptions) (result []bool, err error) {
+func (a *NetHTTPUsersAPI) CheckCurrentUserFollowsWithResponse(ctx context.Context, type_ CheckCurrentUserFollowsParamType, ids string, options ...RequestOptions) (result []bool, resp *http.Response, err error) {
+func (a *NetHTTPUsersAPI) GetUsersTopArtistsAndTracks(ctx context.Context, type_ GetUsersTopArtistsAndTracksParamType, timeRange *string, limit *int, offset *int, options ...RequestOptions) (result any, err error) {
+func (a *NetHTTPUsersAPI) GetUsersTopArtistsAndTracksWithResponse(ctx context.Context, type_ GetUsersTopArtistsAndTracksParamType, timeRange *string, limit *int, offset *int, options ...RequestOptions) (result any, resp *http.Response, err error) {
+func (a *NetHTTPUsersAPI) FollowPlaylist(ctx context.Context, playlistId string, body *FollowPlaylistBody, options ...RequestOptions) (err error) {
+func (a *NetHTTPUsersAPI) FollowPlaylistWithResponse(ctx context.Context, playlistId string, body *FollowPlaylistBody, options ...RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPUsersAPI) UnfollowPlaylist(ctx context.Context, playlistId string, options ...RequestOptions) (err error) {
+func (a *NetHTTPUsersAPI) UnfollowPlaylistWithResponse(ctx context.Context, playlistId string, options ...RequestOptions) (resp *http.Response, err error) {
+func (a *NetHTTPUsersAPI) CheckIfUserFollowsPlaylist(ctx context.Context, playlistId string, ids string, options ...RequestOptions) (result []bool, err error) {
+func (a *NetHTTPUsersAPI) CheckIfUserFollowsPlaylistWithResponse(ctx context.Context, playlistId string, ids string, options ...RequestOptions) (result []bool, resp *http.Response, err error) {
+func (a *NetHTTPUsersAPI) GetUsersProfile(ctx context.Context, userId string, options ...RequestOptions) (result *PublicUserObject, err error) {
+func (a *NetHTTPUsersAPI) GetUsersProfileWithResponse(ctx context.Context, userId string, options ...RequestOptions) (result *PublicUserObject, resp *http.Response, err error) {

@@ -81,7 +81,7 @@ export function buildClientClass(
   }
   const ctor = java.factory.createMethodDeclaration(
     className,
-    [jParam("client", jRef("ApiClient"))],
+    [jParam("client", jRef("APIClient"))],
     undefined,
     [
       jAssign(
@@ -95,14 +95,14 @@ export function buildClientClass(
     class: jClass({
       name: className,
       implements: [interfaceName],
-      members: [jField("client", jRef("ApiClient")), ctor, ...methods],
+      members: [jField("client", jRef("APIClient")), ctor, ...methods],
     }),
     needsMultipart,
   };
 }
 
 export function withResponseType(t: JType): JType {
-  return jRef("ApiResult", [t]);
+  return jRef("APIResult", [t]);
 }
 
 function implMethod(
@@ -201,7 +201,7 @@ function urlStmts(sig: OperationSignature): JStmt[] {
   const segments = splitPathSegments(sig.pathStr).map((seg) =>
     segmentExpr(seg, pathParams),
   );
-  const path = jMethodCall(ident("UrlEncoding"), "path", [
+  const path = jMethodCall(ident("URLEncoding"), "path", [
     ident("baseUri"),
     ...segments,
   ]);
@@ -211,7 +211,7 @@ function urlStmts(sig: OperationSignature): JStmt[] {
     ...queryParams.map(queryStmt),
     jLocal(
       "url",
-      jMethodCall(ident("UrlEncoding"), "withQuery", [path, ident("query")]),
+      jMethodCall(ident("URLEncoding"), "withQuery", [path, ident("query")]),
     ),
   ];
 }
@@ -245,7 +245,7 @@ function queryStmt(p: IR.Parameter): JStmt {
     );
   }
   return jExprStmt(
-    jMethodCall(ident("UrlEncoding"), isArray ? "addArray" : "addScalar", args),
+    jMethodCall(ident("URLEncoding"), isArray ? "addArray" : "addScalar", args),
   );
 }
 
@@ -300,7 +300,6 @@ function bodyStmts(
         ],
         multipart: false,
       };
-    case "json-opaque":
     case "opaque":
       return {
         stmts: [
@@ -316,7 +315,7 @@ function bodyStmts(
           jLocal("form", jNew(jRef("ArrayList", [jString]))),
           ...props.map(({ jsonKey }) =>
             jExprStmt(
-              jMethodCall(ident("UrlEncoding"), "addScalar", [
+              jMethodCall(ident("URLEncoding"), "addScalar", [
                 ident("form"),
                 str(jsonKey),
                 ident(operationParamIdent(jsonKey)),
@@ -364,9 +363,24 @@ function bodyStmts(
   }
 }
 
+/** `Map.of("404", new TypeReference<Error>() {}, …)`, when any. */
+function errorTypesArg(sig: OperationSignature): JExpr[] {
+  if (sig.errorTypes.length === 0) return [];
+  return [
+    jMethodCall(
+      ident("Map"),
+      "of",
+      sig.errorTypes.flatMap(({ status, type }) => [
+        jLit(status),
+        typeRef(type),
+      ]),
+    ),
+  ];
+}
+
 function decodeStmts(sig: OperationSignature, withResponse: boolean): JStmt[] {
   const client = ident("client");
-  const args = [ident("builder"), ident("options")];
+  const args = [ident("builder"), ident("options"), ...errorTypesArg(sig)];
   if (sig.responseCases.length > 0) return multiDecodeStmts(sig, withResponse);
   if (isVoid(sig.returnType)) {
     const call = jMethodCall(
@@ -382,6 +396,7 @@ function decodeStmts(sig: OperationSignature, withResponse: boolean): JStmt[] {
         ident("builder"),
         typeRef(sig.returnType),
         ident("options"),
+        ...errorTypesArg(sig),
       ]),
     ),
   ];
@@ -395,7 +410,7 @@ function multiDecodeStmts(
   const status = jMethodCall(jMethodCall(raw, "response"), "statusCode");
   const wrap = (value: JExpr) =>
     withResponse
-      ? jNew(jDiamond("ApiResult"), [value, jMethodCall(raw, "response")])
+      ? jNew(jDiamond("APIResult"), [value, jMethodCall(raw, "response")])
       : value;
   return [
     jLocal(
@@ -403,6 +418,7 @@ function multiDecodeStmts(
       jMethodCall(ident("client"), "executeRaw", [
         ident("builder"),
         ident("options"),
+        ...errorTypesArg(sig),
       ]),
     ),
     ...sig.responseCases.map((c) =>
@@ -425,7 +441,7 @@ function multiDecodeStmts(
       ]),
     ),
     jThrow(
-      jMethodCall(ident("ApiException"), "forStatus", [
+      jMethodCall(ident("APIError"), "forStatus", [
         status,
         jMethodCall(raw, "body"),
       ]),

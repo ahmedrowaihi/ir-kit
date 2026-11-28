@@ -169,12 +169,23 @@ export function createPrinter(options?: KotlinPrinterOptions) {
 
   function printSuperTypes(
     superTypes: ReadonlyArray<KotlinSuperType> | undefined,
+    wrapArgs = false,
   ): string {
     if (!superTypes?.length) return "";
     const entries = superTypes.map((superType) => {
-      const args = superType.arguments
-        ? `(${printValueArguments(superType.arguments)})`
-        : "";
+      const args = !superType.arguments
+        ? ""
+        : wrapArgs && superType.arguments.length
+          ? `(\n${nested(() =>
+              superType
+                .arguments!.map((a) => {
+                  const prefix = `${a.spread ? "*" : ""}${a.name ? `${a.name} = ` : ""}`;
+                  const at = depth * INDENT.length + prefix.length;
+                  return `${prefix}${printAt(at, a.expression)},`;
+                })
+                .join("\n"),
+            )}\n)`
+          : `(${printValueArguments(superType.arguments)})`;
       const delegate = superType.delegate
         ? ` by ${printNode(superType.delegate)}`
         : "";
@@ -554,7 +565,15 @@ export function createPrinter(options?: KotlinPrinterOptions) {
       case KotlinNodeKind.ObjectDeclaration: {
         const keyword = node.isCompanion ? "companion object" : "object";
         const name = node.name ? ` ${node.name}` : "";
-        const header = `${printPrefix(node.annotations, node.modifiers)}${keyword}${name}${printSuperTypes(node.superTypes)}`;
+        const head = `${printPrefix(node.annotations, node.modifiers)}${keyword}${name}`;
+        let header = `${head}${printSuperTypes(node.superTypes)}`;
+        if (
+          !fits(
+            depth * INDENT.length,
+            header.slice(header.lastIndexOf("\n") + 1),
+          )
+        )
+          header = `${head}${printSuperTypes(node.superTypes, true)}`;
         return node.members?.length
           ? `${header}${printBody(node.members)}`
           : header;

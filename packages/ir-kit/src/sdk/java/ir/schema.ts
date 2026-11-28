@@ -1,10 +1,11 @@
 import type { Namespace } from "../../../codegen/index.js";
 import type { IR } from "../../../ir/index.js";
-import { classifyComponents } from "../../../openapi/index.js";
+import { classifyComponents, unionDecl } from "../../../openapi/index.js";
 
 import { type JEmitted, jMap, jObject, jRef } from "../ast/index.js";
 import { newTypeNames } from "./identifiers.js";
 import { buildEnumFromIR, buildStruct, schemaToType } from "./type/index.js";
+import { javaOps } from "./type-ops.js";
 
 export function schemasToDecls(
   schemas: Record<string, IR.Schema>,
@@ -32,6 +33,9 @@ export function schemasToDecls(
             shape.value ? schemaToType(shape.value, ctx()) : jObject,
           ),
         });
+        break;
+      case "union":
+        unionDecl(name, schema, ctx(), javaOps);
         break;
       case "type":
         emit({ kind: "alias", name, target: schemaToType(schema, ctx()) });

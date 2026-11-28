@@ -194,7 +194,7 @@ describe("operations", () => {
   };
 
   it("declares abstract methods plus option-less default overloads", () => {
-    const api = build(fragment)["com/acme/api/PetsApi.java"];
+    const api = build(fragment)["com/acme/api/PetsAPI.java"];
     expect(api).toContain(
       "  String getPet(Integer petId, List<String> fields, String XTrace, RequestOptions options);",
     );
@@ -202,18 +202,20 @@ describe("operations", () => {
       "  default void deletePet(Integer petId) {\n    this.deletePet(petId, RequestOptions.defaults());\n  }",
     );
     expect(api).toContain(
-      "  ApiResult<Void> deletePetWithResponse(Integer petId, RequestOptions options);",
+      "  APIResult<Void> deletePetWithResponse(Integer petId, RequestOptions options);",
     );
   });
 
   it("builds the request from path, query, header and auth", () => {
-    const impl = build(fragment)["com/acme/api/HttpPetsApi.java"];
-    expect(impl).toContain("public class HttpPetsApi implements PetsApi {");
+    const impl = build(fragment)["com/acme/api/HttpClientPetsAPI.java"];
     expect(impl).toContain(
-      'UrlEncoding.addArray(query, "fields", fields, QueryStyle.FORM, true);',
+      "public class HttpClientPetsAPI implements PetsAPI {",
     );
     expect(impl).toContain(
-      'UrlEncoding.path(baseUri, "pets", String.valueOf(petId))',
+      'URLEncoding.addArray(query, "fields", fields, QueryStyle.FORM, true);',
+    );
+    expect(impl).toContain(
+      'URLEncoding.path(baseUri, "pets", String.valueOf(petId))',
     );
     expect(impl).toContain(
       'if (XTrace != null) {\n      builder.header("X-Trace", String.valueOf(XTrace));',

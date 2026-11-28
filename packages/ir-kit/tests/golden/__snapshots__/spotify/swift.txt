@@ -3,13 +3,17 @@
 #endif
 public final class APIClient {
 # API/APIError.swift
-public enum APIError: Error {
+public enum APIError: Swift.Error {
 # API/APIInterceptors.swift
 #if canImport(FoundationNetworking)
 #endif
 public final class APIInterceptors {
 # API/APIKeyLocation.swift
 public enum APIKeyLocation {
+# API/APIResult.swift
+#if canImport(FoundationNetworking)
+#endif
+public struct APIResult<T> {
 # API/AlbumsAPI+Defaults.swift
 #if canImport(FoundationNetworking)
 #endif
@@ -19,12 +23,8 @@ extension AlbumsAPI {
 #endif
 public protocol AlbumsAPI {
 # API/ArtistsAPI+Defaults.swift
-#if canImport(FoundationNetworking)
-#endif
 extension ArtistsAPI {
 # API/ArtistsAPI.swift
-#if canImport(FoundationNetworking)
-#endif
 public protocol ArtistsAPI {
 # API/AudiobooksAPI+Defaults.swift
 #if canImport(FoundationNetworking)
@@ -39,20 +39,12 @@ public protocol AudiobooksAPI {
 #endif
 public enum Auth {
 # API/CategoriesAPI+Defaults.swift
-#if canImport(FoundationNetworking)
-#endif
 extension CategoriesAPI {
 # API/CategoriesAPI.swift
-#if canImport(FoundationNetworking)
-#endif
 public protocol CategoriesAPI {
 # API/ChaptersAPI+Defaults.swift
-#if canImport(FoundationNetworking)
-#endif
 extension ChaptersAPI {
 # API/ChaptersAPI.swift
-#if canImport(FoundationNetworking)
-#endif
 public protocol ChaptersAPI {
 # API/EpisodesAPI+Defaults.swift
 #if canImport(FoundationNetworking)
@@ -63,20 +55,12 @@ extension EpisodesAPI {
 #endif
 public protocol EpisodesAPI {
 # API/GenresAPI+Defaults.swift
-#if canImport(FoundationNetworking)
-#endif
 extension GenresAPI {
 # API/GenresAPI.swift
-#if canImport(FoundationNetworking)
-#endif
 public protocol GenresAPI {
 # API/MarketsAPI+Defaults.swift
-#if canImport(FoundationNetworking)
-#endif
 extension MarketsAPI {
 # API/MarketsAPI.swift
-#if canImport(FoundationNetworking)
-#endif
 public protocol MarketsAPI {
 # API/PlayerAPI+Defaults.swift
 #if canImport(FoundationNetworking)
@@ -101,12 +85,8 @@ public enum QueryStyle {
 #endif
 public struct RequestOptions {
 # API/SearchAPI+Defaults.swift
-#if canImport(FoundationNetworking)
-#endif
 extension SearchAPI {
 # API/SearchAPI.swift
-#if canImport(FoundationNetworking)
-#endif
 public protocol SearchAPI {
 # API/ShowsAPI+Defaults.swift
 #if canImport(FoundationNetworking)
@@ -190,8 +170,20 @@ extension UsersAPI {
 #if canImport(FoundationNetworking)
 #endif
 public protocol UsersAPI {
+# Models/AddToQueueError401.swift
+public struct AddToQueueError401: Codable {
+# Models/AddToQueueError403.swift
+public struct AddToQueueError403: Codable {
+# Models/AddToQueueError429.swift
+public struct AddToQueueError429: Codable {
 # Models/AddTracksToPlaylistBody.swift
 public struct AddTracksToPlaylistBody: Codable {
+# Models/AddTracksToPlaylistError401.swift
+public struct AddTracksToPlaylistError401: Codable {
+# Models/AddTracksToPlaylistError403.swift
+public struct AddTracksToPlaylistError403: Codable {
+# Models/AddTracksToPlaylistError429.swift
+public struct AddTracksToPlaylistError429: Codable {
 # Models/AddTracksToPlaylistResponse.swift
 public struct AddTracksToPlaylistResponse: Codable {
 # Models/AlbumBase.swift
@@ -234,6 +226,12 @@ public struct AuthorObject: Codable {
 public struct CategoryObject: Codable {
 # Models/ChangePlaylistDetailsBody.swift
 public struct ChangePlaylistDetailsBody: Codable {
+# Models/ChangePlaylistDetailsError401.swift
+public struct ChangePlaylistDetailsError401: Codable {
+# Models/ChangePlaylistDetailsError403.swift
+public struct ChangePlaylistDetailsError403: Codable {
+# Models/ChangePlaylistDetailsError429.swift
+public struct ChangePlaylistDetailsError429: Codable {
 # Models/ChapterBase.swift
 public struct ChapterBase: Codable {
 # Models/ChapterBaseReleaseDatePrecision.swift
@@ -244,18 +242,70 @@ public enum ChapterBaseType: String, Codable {
 public typealias ChapterObject = JSONValue
 # Models/ChapterRestrictionObject.swift
 public struct ChapterRestrictionObject: Codable {
+# Models/CheckCurrentUserFollowsError401.swift
+public struct CheckCurrentUserFollowsError401: Codable {
+# Models/CheckCurrentUserFollowsError403.swift
+public struct CheckCurrentUserFollowsError403: Codable {
+# Models/CheckCurrentUserFollowsError429.swift
+public struct CheckCurrentUserFollowsError429: Codable {
 # Models/CheckCurrentUserFollowsParamType.swift
 public enum CheckCurrentUserFollowsParamType: String, Codable {
+# Models/CheckIfUserFollowsPlaylistError401.swift
+public struct CheckIfUserFollowsPlaylistError401: Codable {
+# Models/CheckIfUserFollowsPlaylistError403.swift
+public struct CheckIfUserFollowsPlaylistError403: Codable {
+# Models/CheckIfUserFollowsPlaylistError429.swift
+public struct CheckIfUserFollowsPlaylistError429: Codable {
+# Models/CheckUsersSavedAlbumsError401.swift
+public struct CheckUsersSavedAlbumsError401: Codable {
+# Models/CheckUsersSavedAlbumsError403.swift
+public struct CheckUsersSavedAlbumsError403: Codable {
+# Models/CheckUsersSavedAlbumsError429.swift
+public struct CheckUsersSavedAlbumsError429: Codable {
+# Models/CheckUsersSavedAudiobooksError401.swift
+public struct CheckUsersSavedAudiobooksError401: Codable {
+# Models/CheckUsersSavedAudiobooksError403.swift
+public struct CheckUsersSavedAudiobooksError403: Codable {
+# Models/CheckUsersSavedAudiobooksError429.swift
+public struct CheckUsersSavedAudiobooksError429: Codable {
+# Models/CheckUsersSavedEpisodesError401.swift
+public struct CheckUsersSavedEpisodesError401: Codable {
+# Models/CheckUsersSavedEpisodesError403.swift
+public struct CheckUsersSavedEpisodesError403: Codable {
+# Models/CheckUsersSavedEpisodesError429.swift
+public struct CheckUsersSavedEpisodesError429: Codable {
+# Models/CheckUsersSavedShowsError401.swift
+public struct CheckUsersSavedShowsError401: Codable {
+# Models/CheckUsersSavedShowsError403.swift
+public struct CheckUsersSavedShowsError403: Codable {
+# Models/CheckUsersSavedShowsError429.swift
+public struct CheckUsersSavedShowsError429: Codable {
+# Models/CheckUsersSavedTracksError401.swift
+public struct CheckUsersSavedTracksError401: Codable {
+# Models/CheckUsersSavedTracksError403.swift
+public struct CheckUsersSavedTracksError403: Codable {
+# Models/CheckUsersSavedTracksError429.swift
+public struct CheckUsersSavedTracksError429: Codable {
 # Models/ContextObject.swift
 public struct ContextObject: Codable {
 # Models/CopyrightObject.swift
 public struct CopyrightObject: Codable {
 # Models/CreatePlaylistBody.swift
 public struct CreatePlaylistBody: Codable {
+# Models/CreatePlaylistError401.swift
+public struct CreatePlaylistError401: Codable {
+# Models/CreatePlaylistError403.swift
+public struct CreatePlaylistError403: Codable {
+# Models/CreatePlaylistError429.swift
+public struct CreatePlaylistError429: Codable {
 # Models/CurrentlyPlayingContextObject.swift
 public struct CurrentlyPlayingContextObject: Codable {
+# Models/CurrentlyPlayingContextObjectItem.swift
+public enum CurrentlyPlayingContextObjectItem: Codable {
 # Models/CurrentlyPlayingObject.swift
 public struct CurrentlyPlayingObject: Codable {
+# Models/CurrentlyPlayingObjectItem.swift
+public enum CurrentlyPlayingObjectItem: Codable {
 # Models/CursorObject.swift
 public struct CursorObject: Codable {
 # Models/CursorPagingObject.swift
@@ -290,48 +340,360 @@ public struct ExternalIdObject: Codable {
 public struct ExternalUrlObject: Codable {
 # Models/FollowArtistsUsersBody.swift
 public struct FollowArtistsUsersBody: Codable {
+# Models/FollowArtistsUsersError401.swift
+public struct FollowArtistsUsersError401: Codable {
+# Models/FollowArtistsUsersError403.swift
+public struct FollowArtistsUsersError403: Codable {
+# Models/FollowArtistsUsersError429.swift
+public struct FollowArtistsUsersError429: Codable {
 # Models/FollowArtistsUsersParamType.swift
 public enum FollowArtistsUsersParamType: String, Codable {
 # Models/FollowPlaylistBody.swift
 public struct FollowPlaylistBody: Codable {
+# Models/FollowPlaylistError401.swift
+public struct FollowPlaylistError401: Codable {
+# Models/FollowPlaylistError403.swift
+public struct FollowPlaylistError403: Codable {
+# Models/FollowPlaylistError429.swift
+public struct FollowPlaylistError429: Codable {
 # Models/FollowersObject.swift
 public struct FollowersObject: Codable {
+# Models/GetACategoriesPlaylistsError401.swift
+public struct GetACategoriesPlaylistsError401: Codable {
+# Models/GetACategoriesPlaylistsError403.swift
+public struct GetACategoriesPlaylistsError403: Codable {
+# Models/GetACategoriesPlaylistsError429.swift
+public struct GetACategoriesPlaylistsError429: Codable {
+# Models/GetACategoryError401.swift
+public struct GetACategoryError401: Codable {
+# Models/GetACategoryError403.swift
+public struct GetACategoryError403: Codable {
+# Models/GetACategoryError429.swift
+public struct GetACategoryError429: Codable {
+# Models/GetAChapterError401.swift
+public struct GetAChapterError401: Codable {
+# Models/GetAChapterError403.swift
+public struct GetAChapterError403: Codable {
+# Models/GetAChapterError429.swift
+public struct GetAChapterError429: Codable {
+# Models/GetAListOfCurrentUsersPlaylistsError401.swift
+public struct GetAListOfCurrentUsersPlaylistsError401: Codable {
+# Models/GetAListOfCurrentUsersPlaylistsError403.swift
+public struct GetAListOfCurrentUsersPlaylistsError403: Codable {
+# Models/GetAListOfCurrentUsersPlaylistsError429.swift
+public struct GetAListOfCurrentUsersPlaylistsError429: Codable {
+# Models/GetAShowError401.swift
+public struct GetAShowError401: Codable {
+# Models/GetAShowError403.swift
+public struct GetAShowError403: Codable {
+# Models/GetAShowError429.swift
+public struct GetAShowError429: Codable {
+# Models/GetAShowsEpisodesError401.swift
+public struct GetAShowsEpisodesError401: Codable {
+# Models/GetAShowsEpisodesError403.swift
+public struct GetAShowsEpisodesError403: Codable {
+# Models/GetAShowsEpisodesError429.swift
+public struct GetAShowsEpisodesError429: Codable {
+# Models/GetAUsersAvailableDevicesError401.swift
+public struct GetAUsersAvailableDevicesError401: Codable {
+# Models/GetAUsersAvailableDevicesError403.swift
+public struct GetAUsersAvailableDevicesError403: Codable {
+# Models/GetAUsersAvailableDevicesError429.swift
+public struct GetAUsersAvailableDevicesError429: Codable {
 # Models/GetAUsersAvailableDevicesResponse.swift
 public struct GetAUsersAvailableDevicesResponse: Codable {
+# Models/GetAnAlbumError401.swift
+public struct GetAnAlbumError401: Codable {
+# Models/GetAnAlbumError403.swift
+public struct GetAnAlbumError403: Codable {
+# Models/GetAnAlbumError429.swift
+public struct GetAnAlbumError429: Codable {
+# Models/GetAnAlbumsTracksError401.swift
+public struct GetAnAlbumsTracksError401: Codable {
+# Models/GetAnAlbumsTracksError403.swift
+public struct GetAnAlbumsTracksError403: Codable {
+# Models/GetAnAlbumsTracksError429.swift
+public struct GetAnAlbumsTracksError429: Codable {
+# Models/GetAnArtistError401.swift
+public struct GetAnArtistError401: Codable {
+# Models/GetAnArtistError403.swift
+public struct GetAnArtistError403: Codable {
+# Models/GetAnArtistError429.swift
+public struct GetAnArtistError429: Codable {
+# Models/GetAnArtistsAlbumsError401.swift
+public struct GetAnArtistsAlbumsError401: Codable {
+# Models/GetAnArtistsAlbumsError403.swift
+public struct GetAnArtistsAlbumsError403: Codable {
+# Models/GetAnArtistsAlbumsError429.swift
+public struct GetAnArtistsAlbumsError429: Codable {
+# Models/GetAnArtistsRelatedArtistsError401.swift
+public struct GetAnArtistsRelatedArtistsError401: Codable {
+# Models/GetAnArtistsRelatedArtistsError403.swift
+public struct GetAnArtistsRelatedArtistsError403: Codable {
+# Models/GetAnArtistsRelatedArtistsError429.swift
+public struct GetAnArtistsRelatedArtistsError429: Codable {
 # Models/GetAnArtistsRelatedArtistsResponse.swift
 public struct GetAnArtistsRelatedArtistsResponse: Codable {
+# Models/GetAnArtistsTopTracksError401.swift
+public struct GetAnArtistsTopTracksError401: Codable {
+# Models/GetAnArtistsTopTracksError403.swift
+public struct GetAnArtistsTopTracksError403: Codable {
+# Models/GetAnArtistsTopTracksError429.swift
+public struct GetAnArtistsTopTracksError429: Codable {
 # Models/GetAnArtistsTopTracksResponse.swift
 public struct GetAnArtistsTopTracksResponse: Codable {
+# Models/GetAnAudiobookError401.swift
+public struct GetAnAudiobookError401: Codable {
+# Models/GetAnAudiobookError403.swift
+public struct GetAnAudiobookError403: Codable {
+# Models/GetAnAudiobookError429.swift
+public struct GetAnAudiobookError429: Codable {
+# Models/GetAnEpisodeError401.swift
+public struct GetAnEpisodeError401: Codable {
+# Models/GetAnEpisodeError403.swift
+public struct GetAnEpisodeError403: Codable {
+# Models/GetAnEpisodeError429.swift
+public struct GetAnEpisodeError429: Codable {
+# Models/GetAudioAnalysisError401.swift
+public struct GetAudioAnalysisError401: Codable {
+# Models/GetAudioAnalysisError403.swift
+public struct GetAudioAnalysisError403: Codable {
+# Models/GetAudioAnalysisError429.swift
+public struct GetAudioAnalysisError429: Codable {
+# Models/GetAudioFeaturesError401.swift
+public struct GetAudioFeaturesError401: Codable {
+# Models/GetAudioFeaturesError403.swift
+public struct GetAudioFeaturesError403: Codable {
+# Models/GetAudioFeaturesError429.swift
+public struct GetAudioFeaturesError429: Codable {
+# Models/GetAudiobookChaptersError401.swift
+public struct GetAudiobookChaptersError401: Codable {
+# Models/GetAudiobookChaptersError403.swift
+public struct GetAudiobookChaptersError403: Codable {
+# Models/GetAudiobookChaptersError429.swift
+public struct GetAudiobookChaptersError429: Codable {
+# Models/GetAvailableMarketsError401.swift
+public struct GetAvailableMarketsError401: Codable {
+# Models/GetAvailableMarketsError403.swift
+public struct GetAvailableMarketsError403: Codable {
+# Models/GetAvailableMarketsError429.swift
+public struct GetAvailableMarketsError429: Codable {
 # Models/GetAvailableMarketsResponse.swift
 public struct GetAvailableMarketsResponse: Codable {
+# Models/GetCategoriesError401.swift
+public struct GetCategoriesError401: Codable {
+# Models/GetCategoriesError403.swift
+public struct GetCategoriesError403: Codable {
+# Models/GetCategoriesError429.swift
+public struct GetCategoriesError429: Codable {
 # Models/GetCategoriesResponse.swift
 public struct GetCategoriesResponse: Codable {
+# Models/GetCurrentUsersProfileError401.swift
+public struct GetCurrentUsersProfileError401: Codable {
+# Models/GetCurrentUsersProfileError403.swift
+public struct GetCurrentUsersProfileError403: Codable {
+# Models/GetCurrentUsersProfileError429.swift
+public struct GetCurrentUsersProfileError429: Codable {
+# Models/GetFeaturedPlaylistsError401.swift
+public struct GetFeaturedPlaylistsError401: Codable {
+# Models/GetFeaturedPlaylistsError403.swift
+public struct GetFeaturedPlaylistsError403: Codable {
+# Models/GetFeaturedPlaylistsError429.swift
+public struct GetFeaturedPlaylistsError429: Codable {
+# Models/GetFollowedError401.swift
+public struct GetFollowedError401: Codable {
+# Models/GetFollowedError403.swift
+public struct GetFollowedError403: Codable {
+# Models/GetFollowedError429.swift
+public struct GetFollowedError429: Codable {
 # Models/GetFollowedParamType.swift
 public enum GetFollowedParamType: String, Codable {
 # Models/GetFollowedResponse.swift
 public struct GetFollowedResponse: Codable {
+# Models/GetInformationAboutTheUsersCurrentPlaybackError401.swift
+public struct GetInformationAboutTheUsersCurrentPlaybackError401: Codable {
+# Models/GetInformationAboutTheUsersCurrentPlaybackError403.swift
+public struct GetInformationAboutTheUsersCurrentPlaybackError403: Codable {
+# Models/GetInformationAboutTheUsersCurrentPlaybackError429.swift
+public struct GetInformationAboutTheUsersCurrentPlaybackError429: Codable {
 # Models/GetInformationAboutTheUsersCurrentPlaybackResponse.swift
 public enum GetInformationAboutTheUsersCurrentPlaybackResponse {
+# Models/GetListUsersPlaylistsError401.swift
+public struct GetListUsersPlaylistsError401: Codable {
+# Models/GetListUsersPlaylistsError403.swift
+public struct GetListUsersPlaylistsError403: Codable {
+# Models/GetListUsersPlaylistsError429.swift
+public struct GetListUsersPlaylistsError429: Codable {
+# Models/GetMultipleAlbumsError401.swift
+public struct GetMultipleAlbumsError401: Codable {
+# Models/GetMultipleAlbumsError403.swift
+public struct GetMultipleAlbumsError403: Codable {
+# Models/GetMultipleAlbumsError429.swift
+public struct GetMultipleAlbumsError429: Codable {
 # Models/GetMultipleAlbumsResponse.swift
 public struct GetMultipleAlbumsResponse: Codable {
+# Models/GetMultipleArtistsError401.swift
+public struct GetMultipleArtistsError401: Codable {
+# Models/GetMultipleArtistsError403.swift
+public struct GetMultipleArtistsError403: Codable {
+# Models/GetMultipleArtistsError429.swift
+public struct GetMultipleArtistsError429: Codable {
 # Models/GetMultipleArtistsResponse.swift
 public struct GetMultipleArtistsResponse: Codable {
+# Models/GetMultipleAudiobooksError401.swift
+public struct GetMultipleAudiobooksError401: Codable {
+# Models/GetMultipleAudiobooksError403.swift
+public struct GetMultipleAudiobooksError403: Codable {
+# Models/GetMultipleAudiobooksError429.swift
+public struct GetMultipleAudiobooksError429: Codable {
 # Models/GetMultipleAudiobooksResponse.swift
 public struct GetMultipleAudiobooksResponse: Codable {
+# Models/GetMultipleEpisodesError401.swift
+public struct GetMultipleEpisodesError401: Codable {
+# Models/GetMultipleEpisodesError403.swift
+public struct GetMultipleEpisodesError403: Codable {
+# Models/GetMultipleEpisodesError429.swift
+public struct GetMultipleEpisodesError429: Codable {
 # Models/GetMultipleEpisodesResponse.swift
 public struct GetMultipleEpisodesResponse: Codable {
+# Models/GetMultipleShowsError401.swift
+public struct GetMultipleShowsError401: Codable {
+# Models/GetMultipleShowsError403.swift
+public struct GetMultipleShowsError403: Codable {
+# Models/GetMultipleShowsError429.swift
+public struct GetMultipleShowsError429: Codable {
 # Models/GetMultipleShowsResponse.swift
 public struct GetMultipleShowsResponse: Codable {
+# Models/GetNewReleasesError401.swift
+public struct GetNewReleasesError401: Codable {
+# Models/GetNewReleasesError403.swift
+public struct GetNewReleasesError403: Codable {
+# Models/GetNewReleasesError429.swift
+public struct GetNewReleasesError429: Codable {
 # Models/GetNewReleasesResponse.swift
 public struct GetNewReleasesResponse: Codable {
+# Models/GetPlaylistCoverError401.swift
+public struct GetPlaylistCoverError401: Codable {
+# Models/GetPlaylistCoverError403.swift
+public struct GetPlaylistCoverError403: Codable {
+# Models/GetPlaylistCoverError429.swift
+public struct GetPlaylistCoverError429: Codable {
+# Models/GetPlaylistError401.swift
+public struct GetPlaylistError401: Codable {
+# Models/GetPlaylistError403.swift
+public struct GetPlaylistError403: Codable {
+# Models/GetPlaylistError429.swift
+public struct GetPlaylistError429: Codable {
+# Models/GetPlaylistsTracksError401.swift
+public struct GetPlaylistsTracksError401: Codable {
+# Models/GetPlaylistsTracksError403.swift
+public struct GetPlaylistsTracksError403: Codable {
+# Models/GetPlaylistsTracksError429.swift
+public struct GetPlaylistsTracksError429: Codable {
+# Models/GetQueueError401.swift
+public struct GetQueueError401: Codable {
+# Models/GetQueueError403.swift
+public struct GetQueueError403: Codable {
+# Models/GetQueueError429.swift
+public struct GetQueueError429: Codable {
+# Models/GetRecentlyPlayedError401.swift
+public struct GetRecentlyPlayedError401: Codable {
+# Models/GetRecentlyPlayedError403.swift
+public struct GetRecentlyPlayedError403: Codable {
+# Models/GetRecentlyPlayedError429.swift
+public struct GetRecentlyPlayedError429: Codable {
+# Models/GetRecommendationGenresError401.swift
+public struct GetRecommendationGenresError401: Codable {
+# Models/GetRecommendationGenresError403.swift
+public struct GetRecommendationGenresError403: Codable {
+# Models/GetRecommendationGenresError429.swift
+public struct GetRecommendationGenresError429: Codable {
 # Models/GetRecommendationGenresResponse.swift
 public struct GetRecommendationGenresResponse: Codable {
+# Models/GetRecommendationsError401.swift
+public struct GetRecommendationsError401: Codable {
+# Models/GetRecommendationsError403.swift
+public struct GetRecommendationsError403: Codable {
+# Models/GetRecommendationsError429.swift
+public struct GetRecommendationsError429: Codable {
+# Models/GetSeveralAudioFeaturesError401.swift
+public struct GetSeveralAudioFeaturesError401: Codable {
+# Models/GetSeveralAudioFeaturesError403.swift
+public struct GetSeveralAudioFeaturesError403: Codable {
+# Models/GetSeveralAudioFeaturesError429.swift
+public struct GetSeveralAudioFeaturesError429: Codable {
 # Models/GetSeveralAudioFeaturesResponse.swift
 public struct GetSeveralAudioFeaturesResponse: Codable {
+# Models/GetSeveralChaptersError401.swift
+public struct GetSeveralChaptersError401: Codable {
+# Models/GetSeveralChaptersError403.swift
+public struct GetSeveralChaptersError403: Codable {
+# Models/GetSeveralChaptersError429.swift
+public struct GetSeveralChaptersError429: Codable {
 # Models/GetSeveralChaptersResponse.swift
 public struct GetSeveralChaptersResponse: Codable {
+# Models/GetSeveralTracksError401.swift
+public struct GetSeveralTracksError401: Codable {
+# Models/GetSeveralTracksError403.swift
+public struct GetSeveralTracksError403: Codable {
+# Models/GetSeveralTracksError429.swift
+public struct GetSeveralTracksError429: Codable {
 # Models/GetSeveralTracksResponse.swift
 public struct GetSeveralTracksResponse: Codable {
+# Models/GetTheUsersCurrentlyPlayingTrackError401.swift
+public struct GetTheUsersCurrentlyPlayingTrackError401: Codable {
+# Models/GetTheUsersCurrentlyPlayingTrackError403.swift
+public struct GetTheUsersCurrentlyPlayingTrackError403: Codable {
+# Models/GetTheUsersCurrentlyPlayingTrackError429.swift
+public struct GetTheUsersCurrentlyPlayingTrackError429: Codable {
+# Models/GetTrackError401.swift
+public struct GetTrackError401: Codable {
+# Models/GetTrackError403.swift
+public struct GetTrackError403: Codable {
+# Models/GetTrackError429.swift
+public struct GetTrackError429: Codable {
+# Models/GetUsersProfileError401.swift
+public struct GetUsersProfileError401: Codable {
+# Models/GetUsersProfileError403.swift
+public struct GetUsersProfileError403: Codable {
+# Models/GetUsersProfileError429.swift
+public struct GetUsersProfileError429: Codable {
+# Models/GetUsersSavedAlbumsError401.swift
+public struct GetUsersSavedAlbumsError401: Codable {
+# Models/GetUsersSavedAlbumsError403.swift
+public struct GetUsersSavedAlbumsError403: Codable {
+# Models/GetUsersSavedAlbumsError429.swift
+public struct GetUsersSavedAlbumsError429: Codable {
+# Models/GetUsersSavedAudiobooksError401.swift
+public struct GetUsersSavedAudiobooksError401: Codable {
+# Models/GetUsersSavedAudiobooksError403.swift
+public struct GetUsersSavedAudiobooksError403: Codable {
+# Models/GetUsersSavedAudiobooksError429.swift
+public struct GetUsersSavedAudiobooksError429: Codable {
+# Models/GetUsersSavedEpisodesError401.swift
+public struct GetUsersSavedEpisodesError401: Codable {
+# Models/GetUsersSavedEpisodesError403.swift
+public struct GetUsersSavedEpisodesError403: Codable {
+# Models/GetUsersSavedEpisodesError429.swift
+public struct GetUsersSavedEpisodesError429: Codable {
+# Models/GetUsersSavedShowsError401.swift
+public struct GetUsersSavedShowsError401: Codable {
+# Models/GetUsersSavedShowsError403.swift
+public struct GetUsersSavedShowsError403: Codable {
+# Models/GetUsersSavedShowsError429.swift
+public struct GetUsersSavedShowsError429: Codable {
+# Models/GetUsersSavedTracksError401.swift
+public struct GetUsersSavedTracksError401: Codable {
+# Models/GetUsersSavedTracksError403.swift
+public struct GetUsersSavedTracksError403: Codable {
+# Models/GetUsersSavedTracksError429.swift
+public struct GetUsersSavedTracksError429: Codable {
+# Models/GetUsersTopArtistsAndTracksError401.swift
+public struct GetUsersTopArtistsAndTracksError401: Codable {
+# Models/GetUsersTopArtistsAndTracksError403.swift
+public struct GetUsersTopArtistsAndTracksError403: Codable {
+# Models/GetUsersTopArtistsAndTracksError429.swift
+public struct GetUsersTopArtistsAndTracksError429: Codable {
 # Models/GetUsersTopArtistsAndTracksParamType.swift
 public enum GetUsersTopArtistsAndTracksParamType: String, Codable {
 # Models/ImageObject.swift
@@ -382,6 +744,12 @@ public typealias PagingSimplifiedShowObject = JSONValue
 public typealias PagingSimplifiedTrackObject = JSONValue
 # Models/PagingTrackObject.swift
 public typealias PagingTrackObject = JSONValue
+# Models/PauseAUsersPlaybackError401.swift
+public struct PauseAUsersPlaybackError401: Codable {
+# Models/PauseAUsersPlaybackError403.swift
+public struct PauseAUsersPlaybackError403: Codable {
+# Models/PauseAUsersPlaybackError429.swift
+public struct PauseAUsersPlaybackError429: Codable {
 # Models/PlayHistoryObject.swift
 public struct PlayHistoryObject: Codable {
 # Models/PlayerErrorObject.swift
@@ -394,6 +762,8 @@ public struct PlaylistObject: Codable {
 public typealias PlaylistOwnerObject = JSONValue
 # Models/PlaylistTrackObject.swift
 public struct PlaylistTrackObject: Codable {
+# Models/PlaylistTrackObjectTrack.swift
+public enum PlaylistTrackObjectTrack: Codable {
 # Models/PlaylistTracksRefObject.swift
 public struct PlaylistTracksRefObject: Codable {
 # Models/PlaylistUserObject.swift
@@ -408,34 +778,110 @@ public struct PublicUserObject: Codable {
 public enum PublicUserObjectType: String, Codable {
 # Models/QueueObject.swift
 public struct QueueObject: Codable {
+# Models/QueueObjectCurrentlyPlaying.swift
+public enum QueueObjectCurrentlyPlaying: Codable {
+# Models/QueueObjectQueue.swift
+public enum QueueObjectQueue: Codable {
 # Models/RecommendationSeedObject.swift
 public struct RecommendationSeedObject: Codable {
 # Models/RecommendationsObject.swift
 public struct RecommendationsObject: Codable {
 # Models/RemoveAlbumsUserBody.swift
 public struct RemoveAlbumsUserBody: Codable {
+# Models/RemoveAlbumsUserError401.swift
+public struct RemoveAlbumsUserError401: Codable {
+# Models/RemoveAlbumsUserError403.swift
+public struct RemoveAlbumsUserError403: Codable {
+# Models/RemoveAlbumsUserError429.swift
+public struct RemoveAlbumsUserError429: Codable {
+# Models/RemoveAudiobooksUserError401.swift
+public struct RemoveAudiobooksUserError401: Codable {
+# Models/RemoveAudiobooksUserError403.swift
+public struct RemoveAudiobooksUserError403: Codable {
+# Models/RemoveAudiobooksUserError429.swift
+public struct RemoveAudiobooksUserError429: Codable {
 # Models/RemoveEpisodesUserBody.swift
 public struct RemoveEpisodesUserBody: Codable {
+# Models/RemoveEpisodesUserError401.swift
+public struct RemoveEpisodesUserError401: Codable {
+# Models/RemoveEpisodesUserError403.swift
+public struct RemoveEpisodesUserError403: Codable {
+# Models/RemoveEpisodesUserError429.swift
+public struct RemoveEpisodesUserError429: Codable {
+# Models/RemoveShowsUserError401.swift
+public struct RemoveShowsUserError401: Codable {
+# Models/RemoveShowsUserError403.swift
+public struct RemoveShowsUserError403: Codable {
+# Models/RemoveShowsUserError429.swift
+public struct RemoveShowsUserError429: Codable {
 # Models/RemoveTracksPlaylistBody.swift
 public struct RemoveTracksPlaylistBody: Codable {
 # Models/RemoveTracksPlaylistBodyTracks.swift
 public struct RemoveTracksPlaylistBodyTracks: Codable {
+# Models/RemoveTracksPlaylistError401.swift
+public struct RemoveTracksPlaylistError401: Codable {
+# Models/RemoveTracksPlaylistError403.swift
+public struct RemoveTracksPlaylistError403: Codable {
+# Models/RemoveTracksPlaylistError429.swift
+public struct RemoveTracksPlaylistError429: Codable {
 # Models/RemoveTracksPlaylistResponse.swift
 public struct RemoveTracksPlaylistResponse: Codable {
 # Models/RemoveTracksUserBody.swift
 public struct RemoveTracksUserBody: Codable {
+# Models/RemoveTracksUserError401.swift
+public struct RemoveTracksUserError401: Codable {
+# Models/RemoveTracksUserError403.swift
+public struct RemoveTracksUserError403: Codable {
+# Models/RemoveTracksUserError429.swift
+public struct RemoveTracksUserError429: Codable {
 # Models/ReorderOrReplacePlaylistsTracksBody.swift
 public struct ReorderOrReplacePlaylistsTracksBody: Codable {
+# Models/ReorderOrReplacePlaylistsTracksError401.swift
+public struct ReorderOrReplacePlaylistsTracksError401: Codable {
+# Models/ReorderOrReplacePlaylistsTracksError403.swift
+public struct ReorderOrReplacePlaylistsTracksError403: Codable {
+# Models/ReorderOrReplacePlaylistsTracksError429.swift
+public struct ReorderOrReplacePlaylistsTracksError429: Codable {
 # Models/ReorderOrReplacePlaylistsTracksResponse.swift
 public struct ReorderOrReplacePlaylistsTracksResponse: Codable {
 # Models/ResumePointObject.swift
 public struct ResumePointObject: Codable {
 # Models/SaveAlbumsUserBody.swift
 public struct SaveAlbumsUserBody: Codable {
+# Models/SaveAlbumsUserError401.swift
+public struct SaveAlbumsUserError401: Codable {
+# Models/SaveAlbumsUserError403.swift
+public struct SaveAlbumsUserError403: Codable {
+# Models/SaveAlbumsUserError429.swift
+public struct SaveAlbumsUserError429: Codable {
+# Models/SaveAudiobooksUserError401.swift
+public struct SaveAudiobooksUserError401: Codable {
+# Models/SaveAudiobooksUserError403.swift
+public struct SaveAudiobooksUserError403: Codable {
+# Models/SaveAudiobooksUserError429.swift
+public struct SaveAudiobooksUserError429: Codable {
 # Models/SaveEpisodesUserBody.swift
 public struct SaveEpisodesUserBody: Codable {
+# Models/SaveEpisodesUserError401.swift
+public struct SaveEpisodesUserError401: Codable {
+# Models/SaveEpisodesUserError403.swift
+public struct SaveEpisodesUserError403: Codable {
+# Models/SaveEpisodesUserError429.swift
+public struct SaveEpisodesUserError429: Codable {
+# Models/SaveShowsUserError401.swift
+public struct SaveShowsUserError401: Codable {
+# Models/SaveShowsUserError403.swift
+public struct SaveShowsUserError403: Codable {
+# Models/SaveShowsUserError429.swift
+public struct SaveShowsUserError429: Codable {
 # Models/SaveTracksUserBody.swift
 public struct SaveTracksUserBody: Codable {
+# Models/SaveTracksUserError401.swift
+public struct SaveTracksUserError401: Codable {
+# Models/SaveTracksUserError403.swift
+public struct SaveTracksUserError403: Codable {
+# Models/SaveTracksUserError429.swift
+public struct SaveTracksUserError429: Codable {
 # Models/SavedAlbumObject.swift
 public struct SavedAlbumObject: Codable {
 # Models/SavedEpisodeObject.swift
@@ -444,6 +890,12 @@ public struct SavedEpisodeObject: Codable {
 public struct SavedShowObject: Codable {
 # Models/SavedTrackObject.swift
 public struct SavedTrackObject: Codable {
+# Models/SearchError401.swift
+public struct SearchError401: Codable {
+# Models/SearchError403.swift
+public struct SearchError403: Codable {
+# Models/SearchError429.swift
+public struct SearchError429: Codable {
 # Models/SearchParamIncludeExternal.swift
 public enum SearchParamIncludeExternal: String, Codable {
 # Models/SearchParamType.swift
@@ -454,8 +906,26 @@ public struct SearchResponse: Codable {
 public struct SectionObject: Codable {
 # Models/SectionObjectMode.swift
 public enum SectionObjectMode: Int, Codable {
+# Models/SeekToPositionInCurrentlyPlayingTrackError401.swift
+public struct SeekToPositionInCurrentlyPlayingTrackError401: Codable {
+# Models/SeekToPositionInCurrentlyPlayingTrackError403.swift
+public struct SeekToPositionInCurrentlyPlayingTrackError403: Codable {
+# Models/SeekToPositionInCurrentlyPlayingTrackError429.swift
+public struct SeekToPositionInCurrentlyPlayingTrackError429: Codable {
 # Models/SegmentObject.swift
 public struct SegmentObject: Codable {
+# Models/SetRepeatModeOnUsersPlaybackError401.swift
+public struct SetRepeatModeOnUsersPlaybackError401: Codable {
+# Models/SetRepeatModeOnUsersPlaybackError403.swift
+public struct SetRepeatModeOnUsersPlaybackError403: Codable {
+# Models/SetRepeatModeOnUsersPlaybackError429.swift
+public struct SetRepeatModeOnUsersPlaybackError429: Codable {
+# Models/SetVolumeForUsersPlaybackError401.swift
+public struct SetVolumeForUsersPlaybackError401: Codable {
+# Models/SetVolumeForUsersPlaybackError403.swift
+public struct SetVolumeForUsersPlaybackError403: Codable {
+# Models/SetVolumeForUsersPlaybackError429.swift
+public struct SetVolumeForUsersPlaybackError429: Codable {
 # Models/ShowBase.swift
 public struct ShowBase: Codable {
 # Models/ShowBaseType.swift
@@ -480,14 +950,38 @@ public struct SimplifiedPlaylistObject: Codable {
 public typealias SimplifiedShowObject = JSONValue
 # Models/SimplifiedTrackObject.swift
 public struct SimplifiedTrackObject: Codable {
+# Models/SkipUsersPlaybackToNextTrackError401.swift
+public struct SkipUsersPlaybackToNextTrackError401: Codable {
+# Models/SkipUsersPlaybackToNextTrackError403.swift
+public struct SkipUsersPlaybackToNextTrackError403: Codable {
+# Models/SkipUsersPlaybackToNextTrackError429.swift
+public struct SkipUsersPlaybackToNextTrackError429: Codable {
+# Models/SkipUsersPlaybackToPreviousTrackError401.swift
+public struct SkipUsersPlaybackToPreviousTrackError401: Codable {
+# Models/SkipUsersPlaybackToPreviousTrackError403.swift
+public struct SkipUsersPlaybackToPreviousTrackError403: Codable {
+# Models/SkipUsersPlaybackToPreviousTrackError429.swift
+public struct SkipUsersPlaybackToPreviousTrackError429: Codable {
 # Models/StartAUsersPlaybackBody.swift
 public struct StartAUsersPlaybackBody: Codable {
+# Models/StartAUsersPlaybackError401.swift
+public struct StartAUsersPlaybackError401: Codable {
+# Models/StartAUsersPlaybackError403.swift
+public struct StartAUsersPlaybackError403: Codable {
+# Models/StartAUsersPlaybackError429.swift
+public struct StartAUsersPlaybackError429: Codable {
 # Models/Tempo.swift
 public typealias Tempo = Float
 # Models/TimeIntervalObject.swift
 public struct TimeIntervalObject: Codable {
 # Models/TimeSignature.swift
 public typealias TimeSignature = Int
+# Models/ToggleShuffleForUsersPlaybackError401.swift
+public struct ToggleShuffleForUsersPlaybackError401: Codable {
+# Models/ToggleShuffleForUsersPlaybackError403.swift
+public struct ToggleShuffleForUsersPlaybackError403: Codable {
+# Models/ToggleShuffleForUsersPlaybackError429.swift
+public struct ToggleShuffleForUsersPlaybackError429: Codable {
 # Models/TrackObject.swift
 public struct TrackObject: Codable {
 # Models/TrackObjectType.swift
@@ -496,9 +990,33 @@ public enum TrackObjectType: String, Codable {
 public struct TrackRestrictionObject: Codable {
 # Models/TransferAUsersPlaybackBody.swift
 public struct TransferAUsersPlaybackBody: Codable {
+# Models/TransferAUsersPlaybackError401.swift
+public struct TransferAUsersPlaybackError401: Codable {
+# Models/TransferAUsersPlaybackError403.swift
+public struct TransferAUsersPlaybackError403: Codable {
+# Models/TransferAUsersPlaybackError429.swift
+public struct TransferAUsersPlaybackError429: Codable {
 # Models/TuneableTrackObject.swift
 public struct TuneableTrackObject: Codable {
 # Models/UnfollowArtistsUsersBody.swift
 public struct UnfollowArtistsUsersBody: Codable {
+# Models/UnfollowArtistsUsersError401.swift
+public struct UnfollowArtistsUsersError401: Codable {
+# Models/UnfollowArtistsUsersError403.swift
+public struct UnfollowArtistsUsersError403: Codable {
+# Models/UnfollowArtistsUsersError429.swift
+public struct UnfollowArtistsUsersError429: Codable {
 # Models/UnfollowArtistsUsersParamType.swift
 public enum UnfollowArtistsUsersParamType: String, Codable {
+# Models/UnfollowPlaylistError401.swift
+public struct UnfollowPlaylistError401: Codable {
+# Models/UnfollowPlaylistError403.swift
+public struct UnfollowPlaylistError403: Codable {
+# Models/UnfollowPlaylistError429.swift
+public struct UnfollowPlaylistError429: Codable {
+# Models/UploadCustomPlaylistCoverError401.swift
+public struct UploadCustomPlaylistCoverError401: Codable {
+# Models/UploadCustomPlaylistCoverError403.swift
+public struct UploadCustomPlaylistCoverError403: Codable {
+# Models/UploadCustomPlaylistCoverError429.swift
+public struct UploadCustomPlaylistCoverError429: Codable {

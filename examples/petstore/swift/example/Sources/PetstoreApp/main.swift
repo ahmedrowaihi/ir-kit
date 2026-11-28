@@ -1,4 +1,9 @@
 import Foundation
+
+#if canImport(FoundationNetworking)
+  import FoundationNetworking
+#endif
+
 import PetstoreSDK
 
 enum API {
@@ -49,9 +54,9 @@ func uploadDocument(petId: Int64, file: Data) async throws -> ApiResponse {
 func readWithErrorHandling(id: Int64) async {
     do {
         _ = try await API.pets.getPetById(petId: id)
-    } catch APIError.clientError(let status, _) where status == 404 {
-        print("not found")
-    } catch APIError.clientError(let status, _) {
+    } catch APIError.clientError(let status, _, let payload) where status == 404 {
+        print("not found:", (payload as? PetstoreSDK.Error)?.message ?? "")
+    } catch APIError.clientError(let status, _, _) {
         print("client \(status)")
     } catch APIError.transport(let underlying) {
         print("network:", underlying.localizedDescription)
@@ -75,8 +80,8 @@ func readWithCustomHeader(id: Int64, traceId: String) async throws -> Pet {
 }
 
 func readWithHeaders(id: Int64) async throws -> (Pet, [AnyHashable: Any]) {
-    let (pet, response) = try await API.pets.getPetByIdWithResponse(petId: id)
-    return (pet, response.allHeaderFields)
+    let result = try await API.pets.getPetByIdWithResponse(petId: id)
+    return (result.body, result.response.allHeaderFields)
 }
 
 func readWithTimeout(id: Int64, seconds: TimeInterval) async throws -> Pet {
