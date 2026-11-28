@@ -1,6 +1,6 @@
 import type { Namespace } from "../../../codegen/index.js";
 import type { IR } from "../../../ir/index.js";
-import { classifyComponents } from "../../../openapi/index.js";
+import { classifyComponents, unionDecl } from "../../../openapi/index.js";
 
 import {
   type KtDecl,
@@ -12,6 +12,7 @@ import {
 } from "../ast/index.js";
 import { newTypeNames } from "./identifiers.js";
 import { buildEnumFromIR, buildStruct, schemaToType } from "./type/index.js";
+import { ktOps } from "./type-ops.js";
 
 /**
  * Translate `IR.Model.components.schemas` into Kotlin decls.
@@ -51,6 +52,9 @@ export function schemasToDecls(
             ),
           }),
         );
+        break;
+      case "union":
+        unionDecl(name, schema, ctx(), ktOps);
         break;
       case "type":
         decls.push(ktTypeAlias({ name, type: schemaToType(schema, ctx()) }));

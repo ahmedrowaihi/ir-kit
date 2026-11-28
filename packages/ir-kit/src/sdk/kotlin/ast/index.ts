@@ -297,8 +297,82 @@ export interface KtDecl {
   runtime?: boolean;
   /** Receiver type name of a top-level extension fun. */
   receiver?: string;
+  /** Set on oneOf types until `finalizeOneOfs` builds their node. */
+  oneOf?: KtOneOf;
   node: kt.Declaration;
 }
+
+export interface KtOneOf {
+  discriminator?: string;
+  variants: ReadonlyArray<{ name: string; tag?: string; type: KtType }>;
+}
+
+/** `sealed interface` holding nested `members`. */
+export function ktSealedInterface(
+  opts: DeclOpts & { members: ReadonlyArray<kt.Declaration> },
+): KtDecl {
+  return {
+    kind: "sealedClass",
+    name: opts.name,
+    node: f.createClassDeclaration(
+      opts.name,
+      undefined,
+      opts.members,
+      [opts.visibility ?? "public", "sealed"],
+      opts.annotations,
+      undefined,
+      undefined,
+      true,
+    ),
+  };
+}
+
+/** `public data class <name>(public val value: <type>) : <superType>` */
+export const ktValueClass = (
+  name: string,
+  type: KtType,
+  superType: string,
+): kt.Declaration =>
+  f.createClassDeclaration(
+    name,
+    primaryConstructor([ktProp({ name: "value", type })]),
+    undefined,
+    ["public", "data"],
+    undefined,
+    [{ type: f.createUserType(superType) }],
+  );
+
+/** `public object <name> : <superType>(<args>)` */
+export const ktObjectDecl = (
+  name: string,
+  superType: KtType,
+  args: ReadonlyArray<KtCallArg>,
+): kt.Declaration =>
+  f.createObjectDeclaration(name, undefined, ["public"], undefined, [
+    { type: superType, arguments: args },
+  ]);
+
+/** `decl` (a class) with `superType` added to its supertypes. */
+export function ktWithSuperType(decl: KtDecl, superType: string): KtDecl {
+  const node = decl.node as kt.ClassDeclaration;
+  return {
+    ...decl,
+    node: {
+      ...node,
+      superTypes: [
+        ...(node.superTypes ?? []),
+        { type: f.createUserType(superType) },
+      ],
+    },
+  };
+}
+
+/** `::name`, or `receiver::name`. */
+export const ktCallableRef = (name: string, receiver?: string): KtExpr =>
+  f.createCallableReference(
+    name,
+    receiver === undefined ? undefined : f.createIdentifier(receiver),
+  );
 
 interface DeclOpts {
   name: string;

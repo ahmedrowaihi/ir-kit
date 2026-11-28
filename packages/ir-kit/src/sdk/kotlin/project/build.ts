@@ -11,6 +11,8 @@ export interface BuildOptions extends PlacementOptions {
    * consumer's app structure.
    */
   packageName?: string;
+  /** Package of the runtime helpers, for imports from model files. */
+  runtimePackage?: string;
 }
 
 export interface BuiltFile {
@@ -56,6 +58,7 @@ export function buildKotlinProject(
       declared,
       rootPkg: pkg,
       subPkg: group.subPkg,
+      runtimePkg: opts.runtimePackage,
     });
     return {
       path,

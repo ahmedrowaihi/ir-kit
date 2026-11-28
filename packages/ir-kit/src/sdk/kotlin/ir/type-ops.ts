@@ -19,6 +19,7 @@ import {
   ktNullable,
   ktProp,
   ktRef,
+  ktSealedInterface,
   ktStr,
   ktString,
   ktTypeAlias,
@@ -49,6 +50,13 @@ export const ktOps: SchemaToTypeOps<KtType, KtDecl> = {
     nullable ? ktNullable(inner) : inner,
   unionFallback: (nullable) =>
     nullable ? ktNullable(ktJsonElement) : ktJsonElement,
+  // Placeholder; `finalizeOneOfs` builds the sealed interface once every
+  // declaration (and so every variant class) is known.
+  emitUnion: ({ name, discriminator, variants }, ctx) =>
+    ctx.emit({
+      ...ktSealedInterface({ name, members: [] }),
+      oneOf: { discriminator, variants },
+    }),
   primitiveType: typeForPrimitive,
   // kotlinx convention: `Owner_Property` (underscore joiner).
   synthName,
