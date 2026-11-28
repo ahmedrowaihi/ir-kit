@@ -158,6 +158,7 @@ describe("buildSwiftProject", () => {
       "APIClient.swift",
       "APIError.swift",
       "APIInterceptors.swift",
+      "APIResult.swift",
       "QueryStyle.swift",
       "RequestOptions.swift",
       "URLEncoding.swift",

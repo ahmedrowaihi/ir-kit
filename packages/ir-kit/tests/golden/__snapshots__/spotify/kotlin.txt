@@ -6,265 +6,267 @@ public sealed class APIError(
 public class APIInterceptors {
 # com/example/api/api/APIKeyLocation.kt
 public enum class APIKeyLocation {
-# com/example/api/api/AlbumsApi.kt
-public interface AlbumsApi {
-# com/example/api/api/AlbumsApiExtensions.kt
-public suspend fun AlbumsApi.getMultipleAlbums(
-public suspend fun AlbumsApi.getMultipleAlbumsWithResponse(
-public suspend fun AlbumsApi.getAnAlbum(
-public suspend fun AlbumsApi.getAnAlbumWithResponse(
-public suspend fun AlbumsApi.getAnAlbumsTracks(
-public suspend fun AlbumsApi.getAnAlbumsTracksWithResponse(
-public suspend fun AlbumsApi.getNewReleases(
-public suspend fun AlbumsApi.getNewReleasesWithResponse(
-public suspend fun AlbumsApi.getUsersSavedAlbums(
-public suspend fun AlbumsApi.getUsersSavedAlbumsWithResponse(
-public suspend fun AlbumsApi.saveAlbumsUser(
-public suspend fun AlbumsApi.saveAlbumsUserWithResponse(
-public suspend fun AlbumsApi.removeAlbumsUser(
-public suspend fun AlbumsApi.removeAlbumsUserWithResponse(
-public suspend fun AlbumsApi.checkUsersSavedAlbums(ids: String): List<Boolean> =
-public suspend fun AlbumsApi.checkUsersSavedAlbumsWithResponse(ids: String): Pair<List<Boolean>, Response> =
-# com/example/api/api/ArtistsApi.kt
-public interface ArtistsApi {
-# com/example/api/api/ArtistsApiExtensions.kt
-public suspend fun ArtistsApi.getMultipleArtists(ids: String): GetMultipleArtistsResponse =
-public suspend fun ArtistsApi.getMultipleArtistsWithResponse(ids: String): Pair<GetMultipleArtistsResponse, Response> =
-public suspend fun ArtistsApi.getAnArtist(id: String): ArtistObject = this.getAnArtist(id = id, options = RequestOptions())
-public suspend fun ArtistsApi.getAnArtistWithResponse(id: String): Pair<ArtistObject, Response> =
-public suspend fun ArtistsApi.getAnArtistsAlbums(
-public suspend fun ArtistsApi.getAnArtistsAlbumsWithResponse(
-public suspend fun ArtistsApi.getAnArtistsRelatedArtists(id: String): GetAnArtistsRelatedArtistsResponse =
-public suspend fun ArtistsApi.getAnArtistsRelatedArtistsWithResponse(id: String): Pair<GetAnArtistsRelatedArtistsResponse, Response> =
-public suspend fun ArtistsApi.getAnArtistsTopTracks(
-public suspend fun ArtistsApi.getAnArtistsTopTracksWithResponse(
-# com/example/api/api/AudiobooksApi.kt
-public interface AudiobooksApi {
-# com/example/api/api/AudiobooksApiExtensions.kt
-public suspend fun AudiobooksApi.getMultipleAudiobooks(
-public suspend fun AudiobooksApi.getMultipleAudiobooksWithResponse(
-public suspend fun AudiobooksApi.getAnAudiobook(
-public suspend fun AudiobooksApi.getAnAudiobookWithResponse(
-public suspend fun AudiobooksApi.getAudiobookChapters(
-public suspend fun AudiobooksApi.getAudiobookChaptersWithResponse(
-public suspend fun AudiobooksApi.getUsersSavedAudiobooks(
-public suspend fun AudiobooksApi.getUsersSavedAudiobooksWithResponse(
-public suspend fun AudiobooksApi.saveAudiobooksUser(ids: String) {
-public suspend fun AudiobooksApi.saveAudiobooksUserWithResponse(ids: String): Response =
-public suspend fun AudiobooksApi.removeAudiobooksUser(ids: String) {
-public suspend fun AudiobooksApi.removeAudiobooksUserWithResponse(ids: String): Response =
-public suspend fun AudiobooksApi.checkUsersSavedAudiobooks(ids: String): List<Boolean> =
-public suspend fun AudiobooksApi.checkUsersSavedAudiobooksWithResponse(ids: String): Pair<List<Boolean>, Response> =
+# com/example/api/api/APIResult.kt
+public data class APIResult<T>(
+# com/example/api/api/AlbumsAPI.kt
+public interface AlbumsAPI {
+# com/example/api/api/AlbumsAPIExtensions.kt
+public suspend fun AlbumsAPI.getMultipleAlbums(
+public suspend fun AlbumsAPI.getMultipleAlbumsWithResponse(
+public suspend fun AlbumsAPI.getAnAlbum(
+public suspend fun AlbumsAPI.getAnAlbumWithResponse(
+public suspend fun AlbumsAPI.getAnAlbumsTracks(
+public suspend fun AlbumsAPI.getAnAlbumsTracksWithResponse(
+public suspend fun AlbumsAPI.getNewReleases(
+public suspend fun AlbumsAPI.getNewReleasesWithResponse(
+public suspend fun AlbumsAPI.getUsersSavedAlbums(
+public suspend fun AlbumsAPI.getUsersSavedAlbumsWithResponse(
+public suspend fun AlbumsAPI.saveAlbumsUser(
+public suspend fun AlbumsAPI.saveAlbumsUserWithResponse(
+public suspend fun AlbumsAPI.removeAlbumsUser(
+public suspend fun AlbumsAPI.removeAlbumsUserWithResponse(
+public suspend fun AlbumsAPI.checkUsersSavedAlbums(ids: String): List<Boolean> =
+public suspend fun AlbumsAPI.checkUsersSavedAlbumsWithResponse(ids: String): APIResult<List<Boolean>> =
+# com/example/api/api/ArtistsAPI.kt
+public interface ArtistsAPI {
+# com/example/api/api/ArtistsAPIExtensions.kt
+public suspend fun ArtistsAPI.getMultipleArtists(ids: String): GetMultipleArtistsResponse =
+public suspend fun ArtistsAPI.getMultipleArtistsWithResponse(ids: String): APIResult<GetMultipleArtistsResponse> =
+public suspend fun ArtistsAPI.getAnArtist(id: String): ArtistObject = this.getAnArtist(id = id, options = RequestOptions())
+public suspend fun ArtistsAPI.getAnArtistWithResponse(id: String): APIResult<ArtistObject> =
+public suspend fun ArtistsAPI.getAnArtistsAlbums(
+public suspend fun ArtistsAPI.getAnArtistsAlbumsWithResponse(
+public suspend fun ArtistsAPI.getAnArtistsRelatedArtists(id: String): GetAnArtistsRelatedArtistsResponse =
+public suspend fun ArtistsAPI.getAnArtistsRelatedArtistsWithResponse(id: String): APIResult<GetAnArtistsRelatedArtistsResponse> =
+public suspend fun ArtistsAPI.getAnArtistsTopTracks(
+public suspend fun ArtistsAPI.getAnArtistsTopTracksWithResponse(
+# com/example/api/api/AudiobooksAPI.kt
+public interface AudiobooksAPI {
+# com/example/api/api/AudiobooksAPIExtensions.kt
+public suspend fun AudiobooksAPI.getMultipleAudiobooks(
+public suspend fun AudiobooksAPI.getMultipleAudiobooksWithResponse(
+public suspend fun AudiobooksAPI.getAnAudiobook(
+public suspend fun AudiobooksAPI.getAnAudiobookWithResponse(
+public suspend fun AudiobooksAPI.getAudiobookChapters(
+public suspend fun AudiobooksAPI.getAudiobookChaptersWithResponse(
+public suspend fun AudiobooksAPI.getUsersSavedAudiobooks(
+public suspend fun AudiobooksAPI.getUsersSavedAudiobooksWithResponse(
+public suspend fun AudiobooksAPI.saveAudiobooksUser(ids: String) {
+public suspend fun AudiobooksAPI.saveAudiobooksUserWithResponse(ids: String): Response =
+public suspend fun AudiobooksAPI.removeAudiobooksUser(ids: String) {
+public suspend fun AudiobooksAPI.removeAudiobooksUserWithResponse(ids: String): Response =
+public suspend fun AudiobooksAPI.checkUsersSavedAudiobooks(ids: String): List<Boolean> =
+public suspend fun AudiobooksAPI.checkUsersSavedAudiobooksWithResponse(ids: String): APIResult<List<Boolean>> =
 # com/example/api/api/Auth.kt
 public sealed class Auth {
-# com/example/api/api/CategoriesApi.kt
-public interface CategoriesApi {
-# com/example/api/api/CategoriesApiExtensions.kt
-public suspend fun CategoriesApi.getCategories(
-public suspend fun CategoriesApi.getCategoriesWithResponse(
-public suspend fun CategoriesApi.getACategory(
-public suspend fun CategoriesApi.getACategoryWithResponse(
-# com/example/api/api/ChaptersApi.kt
-public interface ChaptersApi {
-# com/example/api/api/ChaptersApiExtensions.kt
-public suspend fun ChaptersApi.getSeveralChapters(
-public suspend fun ChaptersApi.getSeveralChaptersWithResponse(
-public suspend fun ChaptersApi.getAChapter(
-public suspend fun ChaptersApi.getAChapterWithResponse(
-# com/example/api/api/EpisodesApi.kt
-public interface EpisodesApi {
-# com/example/api/api/EpisodesApiExtensions.kt
-public suspend fun EpisodesApi.getMultipleEpisodes(
-public suspend fun EpisodesApi.getMultipleEpisodesWithResponse(
-public suspend fun EpisodesApi.getAnEpisode(
-public suspend fun EpisodesApi.getAnEpisodeWithResponse(
-public suspend fun EpisodesApi.getUsersSavedEpisodes(
-public suspend fun EpisodesApi.getUsersSavedEpisodesWithResponse(
-public suspend fun EpisodesApi.saveEpisodesUser(
-public suspend fun EpisodesApi.saveEpisodesUserWithResponse(
-public suspend fun EpisodesApi.removeEpisodesUser(
-public suspend fun EpisodesApi.removeEpisodesUserWithResponse(
-public suspend fun EpisodesApi.checkUsersSavedEpisodes(ids: String): List<Boolean> =
-public suspend fun EpisodesApi.checkUsersSavedEpisodesWithResponse(ids: String): Pair<List<Boolean>, Response> =
-# com/example/api/api/GenresApi.kt
-public interface GenresApi {
-# com/example/api/api/GenresApiExtensions.kt
-public suspend fun GenresApi.getRecommendationGenres(): GetRecommendationGenresResponse =
-public suspend fun GenresApi.getRecommendationGenresWithResponse(): Pair<GetRecommendationGenresResponse, Response> =
-# com/example/api/api/MarketsApi.kt
-public interface MarketsApi {
-# com/example/api/api/MarketsApiExtensions.kt
-public suspend fun MarketsApi.getAvailableMarkets(): GetAvailableMarketsResponse = this.getAvailableMarkets(options = RequestOptions())
-public suspend fun MarketsApi.getAvailableMarketsWithResponse(): Pair<GetAvailableMarketsResponse, Response> =
-# com/example/api/api/OkHttpAlbumsApi.kt
-public class OkHttpAlbumsApi(
-# com/example/api/api/OkHttpArtistsApi.kt
-public class OkHttpArtistsApi(
-# com/example/api/api/OkHttpAudiobooksApi.kt
-public class OkHttpAudiobooksApi(
-# com/example/api/api/OkHttpCategoriesApi.kt
-public class OkHttpCategoriesApi(
-# com/example/api/api/OkHttpChaptersApi.kt
-public class OkHttpChaptersApi(
-# com/example/api/api/OkHttpEpisodesApi.kt
-public class OkHttpEpisodesApi(
-# com/example/api/api/OkHttpGenresApi.kt
-public class OkHttpGenresApi(
-# com/example/api/api/OkHttpMarketsApi.kt
-public class OkHttpMarketsApi(
-# com/example/api/api/OkHttpPlayerApi.kt
-public class OkHttpPlayerApi(
-# com/example/api/api/OkHttpPlaylistsApi.kt
-public class OkHttpPlaylistsApi(
-# com/example/api/api/OkHttpSearchApi.kt
-public class OkHttpSearchApi(
-# com/example/api/api/OkHttpShowsApi.kt
-public class OkHttpShowsApi(
-# com/example/api/api/OkHttpTracksApi.kt
-public class OkHttpTracksApi(
-# com/example/api/api/OkHttpUsersApi.kt
-public class OkHttpUsersApi(
+# com/example/api/api/CategoriesAPI.kt
+public interface CategoriesAPI {
+# com/example/api/api/CategoriesAPIExtensions.kt
+public suspend fun CategoriesAPI.getCategories(
+public suspend fun CategoriesAPI.getCategoriesWithResponse(
+public suspend fun CategoriesAPI.getACategory(
+public suspend fun CategoriesAPI.getACategoryWithResponse(
+# com/example/api/api/ChaptersAPI.kt
+public interface ChaptersAPI {
+# com/example/api/api/ChaptersAPIExtensions.kt
+public suspend fun ChaptersAPI.getSeveralChapters(
+public suspend fun ChaptersAPI.getSeveralChaptersWithResponse(
+public suspend fun ChaptersAPI.getAChapter(
+public suspend fun ChaptersAPI.getAChapterWithResponse(
+# com/example/api/api/EpisodesAPI.kt
+public interface EpisodesAPI {
+# com/example/api/api/EpisodesAPIExtensions.kt
+public suspend fun EpisodesAPI.getMultipleEpisodes(
+public suspend fun EpisodesAPI.getMultipleEpisodesWithResponse(
+public suspend fun EpisodesAPI.getAnEpisode(
+public suspend fun EpisodesAPI.getAnEpisodeWithResponse(
+public suspend fun EpisodesAPI.getUsersSavedEpisodes(
+public suspend fun EpisodesAPI.getUsersSavedEpisodesWithResponse(
+public suspend fun EpisodesAPI.saveEpisodesUser(
+public suspend fun EpisodesAPI.saveEpisodesUserWithResponse(
+public suspend fun EpisodesAPI.removeEpisodesUser(
+public suspend fun EpisodesAPI.removeEpisodesUserWithResponse(
+public suspend fun EpisodesAPI.checkUsersSavedEpisodes(ids: String): List<Boolean> =
+public suspend fun EpisodesAPI.checkUsersSavedEpisodesWithResponse(ids: String): APIResult<List<Boolean>> =
+# com/example/api/api/GenresAPI.kt
+public interface GenresAPI {
+# com/example/api/api/GenresAPIExtensions.kt
+public suspend fun GenresAPI.getRecommendationGenres(): GetRecommendationGenresResponse =
+public suspend fun GenresAPI.getRecommendationGenresWithResponse(): APIResult<GetRecommendationGenresResponse> =
+# com/example/api/api/MarketsAPI.kt
+public interface MarketsAPI {
+# com/example/api/api/MarketsAPIExtensions.kt
+public suspend fun MarketsAPI.getAvailableMarkets(): GetAvailableMarketsResponse = this.getAvailableMarkets(options = RequestOptions())
+public suspend fun MarketsAPI.getAvailableMarketsWithResponse(): APIResult<GetAvailableMarketsResponse> =
+# com/example/api/api/OkHttpAlbumsAPI.kt
+public class OkHttpAlbumsAPI(
+# com/example/api/api/OkHttpArtistsAPI.kt
+public class OkHttpArtistsAPI(
+# com/example/api/api/OkHttpAudiobooksAPI.kt
+public class OkHttpAudiobooksAPI(
+# com/example/api/api/OkHttpCategoriesAPI.kt
+public class OkHttpCategoriesAPI(
+# com/example/api/api/OkHttpChaptersAPI.kt
+public class OkHttpChaptersAPI(
+# com/example/api/api/OkHttpEpisodesAPI.kt
+public class OkHttpEpisodesAPI(
+# com/example/api/api/OkHttpGenresAPI.kt
+public class OkHttpGenresAPI(
+# com/example/api/api/OkHttpMarketsAPI.kt
+public class OkHttpMarketsAPI(
+# com/example/api/api/OkHttpPlayerAPI.kt
+public class OkHttpPlayerAPI(
+# com/example/api/api/OkHttpPlaylistsAPI.kt
+public class OkHttpPlaylistsAPI(
+# com/example/api/api/OkHttpSearchAPI.kt
+public class OkHttpSearchAPI(
+# com/example/api/api/OkHttpShowsAPI.kt
+public class OkHttpShowsAPI(
+# com/example/api/api/OkHttpTracksAPI.kt
+public class OkHttpTracksAPI(
+# com/example/api/api/OkHttpUsersAPI.kt
+public class OkHttpUsersAPI(
 # com/example/api/api/OneOf.kt
 public class OneOfVariant<T : Any>(
 public inline fun <T : Any, reified S : T> oneOfVariant(
 public inline fun <T : Any, reified S : T, V> oneOfVariant(
 public open class OneOfSerializer<T : Any>(
-# com/example/api/api/PlayerApi.kt
-public interface PlayerApi {
-# com/example/api/api/PlayerApiExtensions.kt
-public suspend fun PlayerApi.getInformationAboutTheUsersCurrentPlayback(
-public suspend fun PlayerApi.getInformationAboutTheUsersCurrentPlaybackWithResponse(
-public suspend fun PlayerApi.transferAUsersPlayback(body: TransferAUsersPlaybackBody) {
-public suspend fun PlayerApi.transferAUsersPlaybackWithResponse(body: TransferAUsersPlaybackBody): Response =
-public suspend fun PlayerApi.getTheUsersCurrentlyPlayingTrack(
-public suspend fun PlayerApi.getTheUsersCurrentlyPlayingTrackWithResponse(
-public suspend fun PlayerApi.getAUsersAvailableDevices(): GetAUsersAvailableDevicesResponse =
-public suspend fun PlayerApi.getAUsersAvailableDevicesWithResponse(): Pair<GetAUsersAvailableDevicesResponse, Response> =
-public suspend fun PlayerApi.skipUsersPlaybackToNextTrack(deviceId: String? = null) {
-public suspend fun PlayerApi.skipUsersPlaybackToNextTrackWithResponse(deviceId: String? = null): Response =
-public suspend fun PlayerApi.pauseAUsersPlayback(deviceId: String? = null) {
-public suspend fun PlayerApi.pauseAUsersPlaybackWithResponse(deviceId: String? = null): Response =
-public suspend fun PlayerApi.startAUsersPlayback(
-public suspend fun PlayerApi.startAUsersPlaybackWithResponse(
-public suspend fun PlayerApi.skipUsersPlaybackToPreviousTrack(deviceId: String? = null) {
-public suspend fun PlayerApi.skipUsersPlaybackToPreviousTrackWithResponse(deviceId: String? = null): Response =
-public suspend fun PlayerApi.getQueue(): QueueObject = this.getQueue(options = RequestOptions())
-public suspend fun PlayerApi.getQueueWithResponse(): Pair<QueueObject, Response> = this.getQueueWithResponse(options = RequestOptions())
-public suspend fun PlayerApi.addToQueue(
-public suspend fun PlayerApi.addToQueueWithResponse(
-public suspend fun PlayerApi.getRecentlyPlayed(
-public suspend fun PlayerApi.getRecentlyPlayedWithResponse(
-public suspend fun PlayerApi.setRepeatModeOnUsersPlayback(
-public suspend fun PlayerApi.setRepeatModeOnUsersPlaybackWithResponse(
-public suspend fun PlayerApi.seekToPositionInCurrentlyPlayingTrack(
-public suspend fun PlayerApi.seekToPositionInCurrentlyPlayingTrackWithResponse(
-public suspend fun PlayerApi.toggleShuffleForUsersPlayback(
-public suspend fun PlayerApi.toggleShuffleForUsersPlaybackWithResponse(
-public suspend fun PlayerApi.setVolumeForUsersPlayback(
-public suspend fun PlayerApi.setVolumeForUsersPlaybackWithResponse(
-# com/example/api/api/PlaylistsApi.kt
-public interface PlaylistsApi {
-# com/example/api/api/PlaylistsApiExtensions.kt
-public suspend fun PlaylistsApi.getACategoriesPlaylists(
-public suspend fun PlaylistsApi.getACategoriesPlaylistsWithResponse(
-public suspend fun PlaylistsApi.getFeaturedPlaylists(
-public suspend fun PlaylistsApi.getFeaturedPlaylistsWithResponse(
-public suspend fun PlaylistsApi.getAListOfCurrentUsersPlaylists(
-public suspend fun PlaylistsApi.getAListOfCurrentUsersPlaylistsWithResponse(
-public suspend fun PlaylistsApi.getPlaylist(
-public suspend fun PlaylistsApi.getPlaylistWithResponse(
-public suspend fun PlaylistsApi.changePlaylistDetails(
-public suspend fun PlaylistsApi.changePlaylistDetailsWithResponse(
-public suspend fun PlaylistsApi.getPlaylistCover(playlistId: String): List<ImageObject> =
-public suspend fun PlaylistsApi.getPlaylistCoverWithResponse(playlistId: String): Pair<List<ImageObject>, Response> =
-public suspend fun PlaylistsApi.uploadCustomPlaylistCover(playlistId: String) {
-public suspend fun PlaylistsApi.uploadCustomPlaylistCoverWithResponse(playlistId: String): Response =
-public suspend fun PlaylistsApi.getPlaylistsTracks(
-public suspend fun PlaylistsApi.getPlaylistsTracksWithResponse(
-public suspend fun PlaylistsApi.addTracksToPlaylist(
-public suspend fun PlaylistsApi.addTracksToPlaylistWithResponse(
-public suspend fun PlaylistsApi.reorderOrReplacePlaylistsTracks(
-public suspend fun PlaylistsApi.reorderOrReplacePlaylistsTracksWithResponse(
-public suspend fun PlaylistsApi.removeTracksPlaylist(
-public suspend fun PlaylistsApi.removeTracksPlaylistWithResponse(
-public suspend fun PlaylistsApi.getListUsersPlaylists(
-public suspend fun PlaylistsApi.getListUsersPlaylistsWithResponse(
-public suspend fun PlaylistsApi.createPlaylist(
-public suspend fun PlaylistsApi.createPlaylistWithResponse(
+# com/example/api/api/PlayerAPI.kt
+public interface PlayerAPI {
+# com/example/api/api/PlayerAPIExtensions.kt
+public suspend fun PlayerAPI.getInformationAboutTheUsersCurrentPlayback(
+public suspend fun PlayerAPI.getInformationAboutTheUsersCurrentPlaybackWithResponse(
+public suspend fun PlayerAPI.transferAUsersPlayback(body: TransferAUsersPlaybackBody) {
+public suspend fun PlayerAPI.transferAUsersPlaybackWithResponse(body: TransferAUsersPlaybackBody): Response =
+public suspend fun PlayerAPI.getTheUsersCurrentlyPlayingTrack(
+public suspend fun PlayerAPI.getTheUsersCurrentlyPlayingTrackWithResponse(
+public suspend fun PlayerAPI.getAUsersAvailableDevices(): GetAUsersAvailableDevicesResponse =
+public suspend fun PlayerAPI.getAUsersAvailableDevicesWithResponse(): APIResult<GetAUsersAvailableDevicesResponse> =
+public suspend fun PlayerAPI.skipUsersPlaybackToNextTrack(deviceId: String? = null) {
+public suspend fun PlayerAPI.skipUsersPlaybackToNextTrackWithResponse(deviceId: String? = null): Response =
+public suspend fun PlayerAPI.pauseAUsersPlayback(deviceId: String? = null) {
+public suspend fun PlayerAPI.pauseAUsersPlaybackWithResponse(deviceId: String? = null): Response =
+public suspend fun PlayerAPI.startAUsersPlayback(
+public suspend fun PlayerAPI.startAUsersPlaybackWithResponse(
+public suspend fun PlayerAPI.skipUsersPlaybackToPreviousTrack(deviceId: String? = null) {
+public suspend fun PlayerAPI.skipUsersPlaybackToPreviousTrackWithResponse(deviceId: String? = null): Response =
+public suspend fun PlayerAPI.getQueue(): QueueObject = this.getQueue(options = RequestOptions())
+public suspend fun PlayerAPI.getQueueWithResponse(): APIResult<QueueObject> = this.getQueueWithResponse(options = RequestOptions())
+public suspend fun PlayerAPI.addToQueue(
+public suspend fun PlayerAPI.addToQueueWithResponse(
+public suspend fun PlayerAPI.getRecentlyPlayed(
+public suspend fun PlayerAPI.getRecentlyPlayedWithResponse(
+public suspend fun PlayerAPI.setRepeatModeOnUsersPlayback(
+public suspend fun PlayerAPI.setRepeatModeOnUsersPlaybackWithResponse(
+public suspend fun PlayerAPI.seekToPositionInCurrentlyPlayingTrack(
+public suspend fun PlayerAPI.seekToPositionInCurrentlyPlayingTrackWithResponse(
+public suspend fun PlayerAPI.toggleShuffleForUsersPlayback(
+public suspend fun PlayerAPI.toggleShuffleForUsersPlaybackWithResponse(
+public suspend fun PlayerAPI.setVolumeForUsersPlayback(
+public suspend fun PlayerAPI.setVolumeForUsersPlaybackWithResponse(
+# com/example/api/api/PlaylistsAPI.kt
+public interface PlaylistsAPI {
+# com/example/api/api/PlaylistsAPIExtensions.kt
+public suspend fun PlaylistsAPI.getACategoriesPlaylists(
+public suspend fun PlaylistsAPI.getACategoriesPlaylistsWithResponse(
+public suspend fun PlaylistsAPI.getFeaturedPlaylists(
+public suspend fun PlaylistsAPI.getFeaturedPlaylistsWithResponse(
+public suspend fun PlaylistsAPI.getAListOfCurrentUsersPlaylists(
+public suspend fun PlaylistsAPI.getAListOfCurrentUsersPlaylistsWithResponse(
+public suspend fun PlaylistsAPI.getPlaylist(
+public suspend fun PlaylistsAPI.getPlaylistWithResponse(
+public suspend fun PlaylistsAPI.changePlaylistDetails(
+public suspend fun PlaylistsAPI.changePlaylistDetailsWithResponse(
+public suspend fun PlaylistsAPI.getPlaylistCover(playlistId: String): List<ImageObject> =
+public suspend fun PlaylistsAPI.getPlaylistCoverWithResponse(playlistId: String): APIResult<List<ImageObject>> =
+public suspend fun PlaylistsAPI.uploadCustomPlaylistCover(playlistId: String) {
+public suspend fun PlaylistsAPI.uploadCustomPlaylistCoverWithResponse(playlistId: String): Response =
+public suspend fun PlaylistsAPI.getPlaylistsTracks(
+public suspend fun PlaylistsAPI.getPlaylistsTracksWithResponse(
+public suspend fun PlaylistsAPI.addTracksToPlaylist(
+public suspend fun PlaylistsAPI.addTracksToPlaylistWithResponse(
+public suspend fun PlaylistsAPI.reorderOrReplacePlaylistsTracks(
+public suspend fun PlaylistsAPI.reorderOrReplacePlaylistsTracksWithResponse(
+public suspend fun PlaylistsAPI.removeTracksPlaylist(
+public suspend fun PlaylistsAPI.removeTracksPlaylistWithResponse(
+public suspend fun PlaylistsAPI.getListUsersPlaylists(
+public suspend fun PlaylistsAPI.getListUsersPlaylistsWithResponse(
+public suspend fun PlaylistsAPI.createPlaylist(
+public suspend fun PlaylistsAPI.createPlaylistWithResponse(
 # com/example/api/api/QueryStyle.kt
 public enum class QueryStyle {
 # com/example/api/api/RequestOptions.kt
 public data class RequestOptions(
-# com/example/api/api/SearchApi.kt
-public interface SearchApi {
-# com/example/api/api/SearchApiExtensions.kt
-public suspend fun SearchApi.search(
-public suspend fun SearchApi.searchWithResponse(
-# com/example/api/api/ShowsApi.kt
-public interface ShowsApi {
-# com/example/api/api/ShowsApiExtensions.kt
-public suspend fun ShowsApi.getUsersSavedShows(
-public suspend fun ShowsApi.getUsersSavedShowsWithResponse(
-public suspend fun ShowsApi.saveShowsUser(ids: String) {
-public suspend fun ShowsApi.saveShowsUserWithResponse(ids: String): Response =
-public suspend fun ShowsApi.removeShowsUser(
-public suspend fun ShowsApi.removeShowsUserWithResponse(
-public suspend fun ShowsApi.checkUsersSavedShows(ids: String): List<Boolean> =
-public suspend fun ShowsApi.checkUsersSavedShowsWithResponse(ids: String): Pair<List<Boolean>, Response> =
-public suspend fun ShowsApi.getMultipleShows(
-public suspend fun ShowsApi.getMultipleShowsWithResponse(
-public suspend fun ShowsApi.getAShow(
-public suspend fun ShowsApi.getAShowWithResponse(
-public suspend fun ShowsApi.getAShowsEpisodes(
-public suspend fun ShowsApi.getAShowsEpisodesWithResponse(
-# com/example/api/api/TracksApi.kt
-public interface TracksApi {
-# com/example/api/api/TracksApiExtensions.kt
-public suspend fun TracksApi.getAudioAnalysis(id: String): AudioAnalysisObject = this.getAudioAnalysis(id = id, options = RequestOptions())
-public suspend fun TracksApi.getAudioAnalysisWithResponse(id: String): Pair<AudioAnalysisObject, Response> =
-public suspend fun TracksApi.getSeveralAudioFeatures(ids: String): GetSeveralAudioFeaturesResponse =
-public suspend fun TracksApi.getSeveralAudioFeaturesWithResponse(ids: String): Pair<GetSeveralAudioFeaturesResponse, Response> =
-public suspend fun TracksApi.getAudioFeatures(id: String): AudioFeaturesObject = this.getAudioFeatures(id = id, options = RequestOptions())
-public suspend fun TracksApi.getAudioFeaturesWithResponse(id: String): Pair<AudioFeaturesObject, Response> =
-public suspend fun TracksApi.getUsersSavedTracks(
-public suspend fun TracksApi.getUsersSavedTracksWithResponse(
-public suspend fun TracksApi.saveTracksUser(
-public suspend fun TracksApi.saveTracksUserWithResponse(
-public suspend fun TracksApi.removeTracksUser(
-public suspend fun TracksApi.removeTracksUserWithResponse(
-public suspend fun TracksApi.checkUsersSavedTracks(ids: String): List<Boolean> =
-public suspend fun TracksApi.checkUsersSavedTracksWithResponse(ids: String): Pair<List<Boolean>, Response> =
-public suspend fun TracksApi.getRecommendations(
-public suspend fun TracksApi.getRecommendationsWithResponse(
-public suspend fun TracksApi.getSeveralTracks(
-public suspend fun TracksApi.getSeveralTracksWithResponse(
-public suspend fun TracksApi.getTrack(
-public suspend fun TracksApi.getTrackWithResponse(
+# com/example/api/api/SearchAPI.kt
+public interface SearchAPI {
+# com/example/api/api/SearchAPIExtensions.kt
+public suspend fun SearchAPI.search(
+public suspend fun SearchAPI.searchWithResponse(
+# com/example/api/api/ShowsAPI.kt
+public interface ShowsAPI {
+# com/example/api/api/ShowsAPIExtensions.kt
+public suspend fun ShowsAPI.getUsersSavedShows(
+public suspend fun ShowsAPI.getUsersSavedShowsWithResponse(
+public suspend fun ShowsAPI.saveShowsUser(ids: String) {
+public suspend fun ShowsAPI.saveShowsUserWithResponse(ids: String): Response =
+public suspend fun ShowsAPI.removeShowsUser(
+public suspend fun ShowsAPI.removeShowsUserWithResponse(
+public suspend fun ShowsAPI.checkUsersSavedShows(ids: String): List<Boolean> =
+public suspend fun ShowsAPI.checkUsersSavedShowsWithResponse(ids: String): APIResult<List<Boolean>> =
+public suspend fun ShowsAPI.getMultipleShows(
+public suspend fun ShowsAPI.getMultipleShowsWithResponse(
+public suspend fun ShowsAPI.getAShow(
+public suspend fun ShowsAPI.getAShowWithResponse(
+public suspend fun ShowsAPI.getAShowsEpisodes(
+public suspend fun ShowsAPI.getAShowsEpisodesWithResponse(
+# com/example/api/api/TracksAPI.kt
+public interface TracksAPI {
+# com/example/api/api/TracksAPIExtensions.kt
+public suspend fun TracksAPI.getAudioAnalysis(id: String): AudioAnalysisObject = this.getAudioAnalysis(id = id, options = RequestOptions())
+public suspend fun TracksAPI.getAudioAnalysisWithResponse(id: String): APIResult<AudioAnalysisObject> =
+public suspend fun TracksAPI.getSeveralAudioFeatures(ids: String): GetSeveralAudioFeaturesResponse =
+public suspend fun TracksAPI.getSeveralAudioFeaturesWithResponse(ids: String): APIResult<GetSeveralAudioFeaturesResponse> =
+public suspend fun TracksAPI.getAudioFeatures(id: String): AudioFeaturesObject = this.getAudioFeatures(id = id, options = RequestOptions())
+public suspend fun TracksAPI.getAudioFeaturesWithResponse(id: String): APIResult<AudioFeaturesObject> =
+public suspend fun TracksAPI.getUsersSavedTracks(
+public suspend fun TracksAPI.getUsersSavedTracksWithResponse(
+public suspend fun TracksAPI.saveTracksUser(
+public suspend fun TracksAPI.saveTracksUserWithResponse(
+public suspend fun TracksAPI.removeTracksUser(
+public suspend fun TracksAPI.removeTracksUserWithResponse(
+public suspend fun TracksAPI.checkUsersSavedTracks(ids: String): List<Boolean> =
+public suspend fun TracksAPI.checkUsersSavedTracksWithResponse(ids: String): APIResult<List<Boolean>> =
+public suspend fun TracksAPI.getRecommendations(
+public suspend fun TracksAPI.getRecommendationsWithResponse(
+public suspend fun TracksAPI.getSeveralTracks(
+public suspend fun TracksAPI.getSeveralTracksWithResponse(
+public suspend fun TracksAPI.getTrack(
+public suspend fun TracksAPI.getTrackWithResponse(
 # com/example/api/api/URLEncoding.kt
 public object URLEncoding {
-# com/example/api/api/UsersApi.kt
-public interface UsersApi {
-# com/example/api/api/UsersApiExtensions.kt
-public suspend fun UsersApi.getCurrentUsersProfile(): PrivateUserObject = this.getCurrentUsersProfile(options = RequestOptions())
-public suspend fun UsersApi.getCurrentUsersProfileWithResponse(): Pair<PrivateUserObject, Response> =
-public suspend fun UsersApi.getFollowed(
-public suspend fun UsersApi.getFollowedWithResponse(
-public suspend fun UsersApi.followArtistsUsers(
-public suspend fun UsersApi.followArtistsUsersWithResponse(
-public suspend fun UsersApi.unfollowArtistsUsers(
-public suspend fun UsersApi.unfollowArtistsUsersWithResponse(
-public suspend fun UsersApi.checkCurrentUserFollows(
-public suspend fun UsersApi.checkCurrentUserFollowsWithResponse(
-public suspend fun UsersApi.getUsersTopArtistsAndTracks(
-public suspend fun UsersApi.getUsersTopArtistsAndTracksWithResponse(
-public suspend fun UsersApi.followPlaylist(
-public suspend fun UsersApi.followPlaylistWithResponse(
-public suspend fun UsersApi.unfollowPlaylist(playlistId: String) {
-public suspend fun UsersApi.unfollowPlaylistWithResponse(playlistId: String): Response =
-public suspend fun UsersApi.checkIfUserFollowsPlaylist(
-public suspend fun UsersApi.checkIfUserFollowsPlaylistWithResponse(
-public suspend fun UsersApi.getUsersProfile(userId: String): PublicUserObject =
-public suspend fun UsersApi.getUsersProfileWithResponse(userId: String): Pair<PublicUserObject, Response> =
+# com/example/api/api/UsersAPI.kt
+public interface UsersAPI {
+# com/example/api/api/UsersAPIExtensions.kt
+public suspend fun UsersAPI.getCurrentUsersProfile(): PrivateUserObject = this.getCurrentUsersProfile(options = RequestOptions())
+public suspend fun UsersAPI.getCurrentUsersProfileWithResponse(): APIResult<PrivateUserObject> =
+public suspend fun UsersAPI.getFollowed(
+public suspend fun UsersAPI.getFollowedWithResponse(
+public suspend fun UsersAPI.followArtistsUsers(
+public suspend fun UsersAPI.followArtistsUsersWithResponse(
+public suspend fun UsersAPI.unfollowArtistsUsers(
+public suspend fun UsersAPI.unfollowArtistsUsersWithResponse(
+public suspend fun UsersAPI.checkCurrentUserFollows(
+public suspend fun UsersAPI.checkCurrentUserFollowsWithResponse(
+public suspend fun UsersAPI.getUsersTopArtistsAndTracks(
+public suspend fun UsersAPI.getUsersTopArtistsAndTracksWithResponse(
+public suspend fun UsersAPI.followPlaylist(
+public suspend fun UsersAPI.followPlaylistWithResponse(
+public suspend fun UsersAPI.unfollowPlaylist(playlistId: String) {
+public suspend fun UsersAPI.unfollowPlaylistWithResponse(playlistId: String): Response =
+public suspend fun UsersAPI.checkIfUserFollowsPlaylist(
+public suspend fun UsersAPI.checkIfUserFollowsPlaylistWithResponse(
+public suspend fun UsersAPI.getUsersProfile(userId: String): PublicUserObject =
+public suspend fun UsersAPI.getUsersProfileWithResponse(userId: String): APIResult<PublicUserObject> =
 # com/example/api/models/AddToQueueError401.kt
 public data class AddToQueueError401(
 # com/example/api/models/AddToQueueError403.kt

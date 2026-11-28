@@ -24,7 +24,7 @@ import {
   swTuple,
   swTupleBinding,
   swTypeRef,
-  tupleTypes,
+  typeArgs,
   typeName,
 } from "../../ast/index.js";
 import type {
@@ -39,7 +39,7 @@ import type {
  *  - Single 2xx, `Void`                 → `try await client.execute(request, …)`
  *  - Single 2xx, `T`                    → `return try await client.execute(request, as: T.self, …)`
  *  - Single 2xx, `HTTPURLResponse`      → `return try await client.executeWithResponse(request, …)` (`*WithResponse` Void)
- *  - Single 2xx, `(T, HTTPURLResponse)` → `return try await client.executeWithResponse(request, as: T.self, …)`
+ *  - Single 2xx, `APIResult<T>` → `return try await client.executeWithResponse(request, as: T.self, …)`
  *  - Multi 2xx (sum-type)               → `client.executeRaw` + `switch` on status code, decode the matching case
  */
 export function buildSendAndDecodeStmts(
@@ -122,10 +122,10 @@ function classifyReturn(t: SwType): DispatchShape {
       discardResult: false,
     };
   }
-  if (tupleTypes(t).length > 0) {
+  if (typeName(t) === "APIResult") {
     return {
       method: "executeWithResponse",
-      decodableType: tupleTypes(t)[0],
+      decodableType: typeArgs(t)[0],
       includeTransformer: true,
       discardResult: false,
     };
@@ -143,7 +143,7 @@ function classifyReturn(t: SwType): DispatchShape {
 function buildMultiResponseStmts(
   sig: OperationSignature,
 ): ReadonlyArray<SwStmt> {
-  const wrapWithResponse = tupleTypes(sig.returnType).length > 0;
+  const wrapWithResponse = typeName(sig.returnType) === "APIResult";
   const args: SwCallArg[] = [
     swArg(swIdent("request")),
     swArg(
@@ -225,5 +225,10 @@ function caseBody(
 }
 
 function wrapResult(value: SwExpr, withResponse: boolean): SwExpr {
-  return withResponse ? swTuple([value, swIdent("httpResponse")]) : value;
+  return withResponse
+    ? swCall(swIdent("APIResult"), [
+        swArg(value, "body"),
+        swArg(swIdent("httpResponse"), "response"),
+      ])
+    : value;
 }

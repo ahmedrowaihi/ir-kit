@@ -5,7 +5,7 @@ import com.example.petstore.models.UpdateProfileResponse
 import com.example.petstore.models.User
 import okhttp3.Response
 
-public interface UserApi {
+public interface UserAPI {
     /** POST /user */
     suspend fun createUser(
         body: User,
@@ -16,7 +16,7 @@ public interface UserApi {
     suspend fun createUserWithResponse(
         body: User,
         options: RequestOptions,
-    ): Pair<User, Response>
+    ): APIResult<User>
 
     /** POST /user/createWithList */
     suspend fun createUsersWithListInput(
@@ -28,7 +28,7 @@ public interface UserApi {
     suspend fun createUsersWithListInputWithResponse(
         body: List<User>,
         options: RequestOptions,
-    ): Pair<User, Response>
+    ): APIResult<User>
 
     /** GET /user/login */
     suspend fun loginUser(
@@ -42,7 +42,7 @@ public interface UserApi {
         username: String?,
         password: String?,
         options: RequestOptions,
-    ): Pair<String, Response>
+    ): APIResult<String>
 
     /** GET /user/logout */
     suspend fun logoutUser(options: RequestOptions)
@@ -60,7 +60,7 @@ public interface UserApi {
     suspend fun getUserByNameWithResponse(
         username: String,
         options: RequestOptions,
-    ): Pair<User, Response>
+    ): APIResult<User>
 
     /** PUT /user/{username} */
     suspend fun updateUser(
@@ -98,5 +98,5 @@ public interface UserApi {
     suspend fun updateProfileWithResponse(
         body: UpdateProfileBody,
         options: RequestOptions,
-    ): Pair<UpdateProfileResponse, Response>
+    ): APIResult<UpdateProfileResponse>
 }

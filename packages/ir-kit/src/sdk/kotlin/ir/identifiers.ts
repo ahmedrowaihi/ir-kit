@@ -134,6 +134,7 @@ const RESERVED_TYPE_NAMES: ReadonlySet<string> = new Set([
   "Any",
   "APIClient",
   "APIError",
+  "APIResult",
   "APIInterceptors",
   "APIKeyLocation",
   "Auth",

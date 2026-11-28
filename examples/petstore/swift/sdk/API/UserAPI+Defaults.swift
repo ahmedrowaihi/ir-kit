@@ -10,7 +10,7 @@ extension UserAPI {
   }
 
   /// POST /user
-  public func createUserWithResponse(body: User) async throws -> (User, HTTPURLResponse) {
+  public func createUserWithResponse(body: User) async throws -> APIResult<User> {
     return try await self.createUserWithResponse(body: body, options: RequestOptions())
   }
 
@@ -20,9 +20,7 @@ extension UserAPI {
   }
 
   /// POST /user/createWithList
-  public func createUsersWithListInputWithResponse(
-    body: [User]
-  ) async throws -> (User, HTTPURLResponse) {
+  public func createUsersWithListInputWithResponse(body: [User]) async throws -> APIResult<User> {
     return try await self.createUsersWithListInputWithResponse(
       body: body, options: RequestOptions())
   }
@@ -37,7 +35,7 @@ extension UserAPI {
   public func loginUserWithResponse(
     username: String? = nil,
     password: String? = nil
-  ) async throws -> (String, HTTPURLResponse) {
+  ) async throws -> APIResult<String> {
     return try await self.loginUserWithResponse(
       username: username, password: password, options: RequestOptions())
   }
@@ -58,7 +56,7 @@ extension UserAPI {
   }
 
   /// GET /user/{username}
-  public func getUserByNameWithResponse(username: String) async throws -> (User, HTTPURLResponse) {
+  public func getUserByNameWithResponse(username: String) async throws -> APIResult<User> {
     return try await self.getUserByNameWithResponse(username: username, options: RequestOptions())
   }
 
@@ -91,7 +89,7 @@ extension UserAPI {
   /// POST /profile
   public func updateProfileWithResponse(
     body: UpdateProfileBody
-  ) async throws -> (UpdateProfileResponse, HTTPURLResponse) {
+  ) async throws -> APIResult<UpdateProfileResponse> {
     return try await self.updateProfileWithResponse(body: body, options: RequestOptions())
   }
 }

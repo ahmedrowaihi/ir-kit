@@ -39,7 +39,7 @@ public final class URLSessionUserAPI: UserAPI {
   public func createUserWithResponse(
     body: User,
     options: RequestOptions = RequestOptions()
-  ) async throws -> (User, HTTPURLResponse) {
+  ) async throws -> APIResult<User> {
     let client = options.client ?? self.client
     let baseURL = options.baseURL ?? client.baseURL
     let url = URLEncoding.path(baseURL, ["user"])
@@ -89,7 +89,7 @@ public final class URLSessionUserAPI: UserAPI {
   public func createUsersWithListInputWithResponse(
     body: [User],
     options: RequestOptions = RequestOptions()
-  ) async throws -> (User, HTTPURLResponse) {
+  ) async throws -> APIResult<User> {
     let client = options.client ?? self.client
     let baseURL = options.baseURL ?? client.baseURL
     let url = URLEncoding.path(baseURL, ["user", "createWithList"])
@@ -151,7 +151,7 @@ public final class URLSessionUserAPI: UserAPI {
     username: String? = nil,
     password: String? = nil,
     options: RequestOptions = RequestOptions()
-  ) async throws -> (String, HTTPURLResponse) {
+  ) async throws -> APIResult<String> {
     let client = options.client ?? self.client
     let baseURL = options.baseURL ?? client.baseURL
     guard
@@ -249,7 +249,7 @@ public final class URLSessionUserAPI: UserAPI {
   public func getUserByNameWithResponse(
     username: String,
     options: RequestOptions = RequestOptions()
-  ) async throws -> (User, HTTPURLResponse) {
+  ) async throws -> APIResult<User> {
     let client = options.client ?? self.client
     let baseURL = options.baseURL ?? client.baseURL
     let url = URLEncoding.path(baseURL, ["user", "\(username)"])
@@ -391,7 +391,7 @@ public final class URLSessionUserAPI: UserAPI {
   public func updateProfileWithResponse(
     body: UpdateProfileBody,
     options: RequestOptions = RequestOptions()
-  ) async throws -> (UpdateProfileResponse, HTTPURLResponse) {
+  ) async throws -> APIResult<UpdateProfileResponse> {
     let client = options.client ?? self.client
     let baseURL = options.baseURL ?? client.baseURL
     let url = URLEncoding.path(baseURL, ["profile"])

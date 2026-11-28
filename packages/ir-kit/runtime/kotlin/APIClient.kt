@@ -76,12 +76,12 @@ public class APIClient(
         responseValidator: (suspend (ByteArray, Response) -> Unit)? = null,
         responseTransformer: (suspend (ByteArray) -> ByteArray)? = null,
         errorTypes: Map<String, DeserializationStrategy<*>> = emptyMap(),
-    ): Pair<T, Response> {
+    ): APIResult<T> {
         val (data, response) = sendAndDispatch(request, timeout, extraInterceptors, errorTypes)
         responseValidator?.invoke(data, response)
         val body = responseTransformer?.invoke(data) ?: data
         return try {
-            json.decodeFromString(deserializer, body.decodeToString()) to response
+            APIResult(json.decodeFromString(deserializer, body.decodeToString()), response)
         } catch (e: Throwable) {
             throw APIError.DecodingFailed(e)
         }

@@ -60,7 +60,8 @@ export const swOptional = (inner: SwType): SwType =>
 export const swArray = (element: SwType): SwType => f.createArrayType(element);
 export const swDict = (key: SwType, value: SwType): SwType =>
   f.createDictionaryType(key, value);
-export const swRef = (name: string): SwType => named(name);
+export const swRef = (name: string, args?: ReadonlyArray<SwType>): SwType =>
+  f.createIdentifierType(name, args?.length ? args : undefined);
 export const swTupleType = (items: ReadonlyArray<SwType>): SwType =>
   f.createTupleType(items.map((type) => ({ type })));
 export const swFunc = (
@@ -79,6 +80,8 @@ export const swFunc = (
 export const typeName = (t: SwType): string | undefined =>
   t.kind === K.IdentifierType ? t.name : undefined;
 export const isVoid = (t: SwType): boolean => typeName(t) === "Void";
+export const typeArgs = (t: SwType): ReadonlyArray<SwType> =>
+  t.kind === K.IdentifierType ? (t.genericArguments ?? []) : [];
 export const tupleTypes = (t: SwType): ReadonlyArray<SwType> =>
   t.kind === K.TupleType ? t.elements.map((e) => e.type) : [];
 
@@ -502,6 +505,7 @@ export function swStruct(opts: {
   access?: SwAccess;
   inits?: ReadonlyArray<SwInit>;
   codingKeys?: ReadonlyArray<SwCodingKeysEntry>;
+  generics?: ReadonlyArray<SwGenericParam>;
 }): SwStruct {
   const codingKeys = codingKeysDecl(opts.codingKeys);
   return {
@@ -512,6 +516,7 @@ export function swStruct(opts: {
       [...opts.properties, ...(opts.inits ?? []), ...codingKeys],
       access(opts.access),
       inheritance(opts.conforms),
+      opts.generics,
     ),
   };
 }

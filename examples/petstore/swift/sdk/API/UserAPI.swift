@@ -8,10 +8,7 @@ public protocol UserAPI {
   func createUser(body: User, options: RequestOptions) async throws -> User
 
   /// POST /user
-  func createUserWithResponse(
-    body: User,
-    options: RequestOptions
-  ) async throws -> (User, HTTPURLResponse)
+  func createUserWithResponse(body: User, options: RequestOptions) async throws -> APIResult<User>
 
   /// POST /user/createWithList
   func createUsersWithListInput(body: [User], options: RequestOptions) async throws -> User
@@ -20,7 +17,7 @@ public protocol UserAPI {
   func createUsersWithListInputWithResponse(
     body: [User],
     options: RequestOptions
-  ) async throws -> (User, HTTPURLResponse)
+  ) async throws -> APIResult<User>
 
   /// GET /user/login
   func loginUser(
@@ -34,7 +31,7 @@ public protocol UserAPI {
     username: String?,
     password: String?,
     options: RequestOptions
-  ) async throws -> (String, HTTPURLResponse)
+  ) async throws -> APIResult<String>
 
   /// GET /user/logout
   func logoutUser(options: RequestOptions) async throws
@@ -49,7 +46,7 @@ public protocol UserAPI {
   func getUserByNameWithResponse(
     username: String,
     options: RequestOptions
-  ) async throws -> (User, HTTPURLResponse)
+  ) async throws -> APIResult<User>
 
   /// PUT /user/{username}
   func updateUser(username: String, body: User, options: RequestOptions) async throws
@@ -80,5 +77,5 @@ public protocol UserAPI {
   func updateProfileWithResponse(
     body: UpdateProfileBody,
     options: RequestOptions
-  ) async throws -> (UpdateProfileResponse, HTTPURLResponse)
+  ) async throws -> APIResult<UpdateProfileResponse>
 }

@@ -40,7 +40,7 @@ public final class URLSessionStoreAPI: StoreAPI {
   /// GET /store/inventory
   public func getInventoryWithResponse(
     options: RequestOptions = RequestOptions()
-  ) async throws -> ([String: Int32], HTTPURLResponse) {
+  ) async throws -> APIResult<[String: Int32]> {
     let client = options.client ?? self.client
     let baseURL = options.baseURL ?? client.baseURL
     let url = URLEncoding.path(baseURL, ["store", "inventory"])
@@ -93,7 +93,7 @@ public final class URLSessionStoreAPI: StoreAPI {
   public func placeOrderWithResponse(
     body: Order,
     options: RequestOptions = RequestOptions()
-  ) async throws -> (Order, HTTPURLResponse) {
+  ) async throws -> APIResult<Order> {
     let client = options.client ?? self.client
     let baseURL = options.baseURL ?? client.baseURL
     let url = URLEncoding.path(baseURL, ["store", "order"])
@@ -141,7 +141,7 @@ public final class URLSessionStoreAPI: StoreAPI {
   public func getOrderByIdWithResponse(
     orderId: Int64,
     options: RequestOptions = RequestOptions()
-  ) async throws -> (Order, HTTPURLResponse) {
+  ) async throws -> APIResult<Order> {
     let client = options.client ?? self.client
     let baseURL = options.baseURL ?? client.baseURL
     let url = URLEncoding.path(baseURL, ["store", "order", "\(orderId)"])
@@ -230,7 +230,7 @@ public final class URLSessionStoreAPI: StoreAPI {
   public func createShapeWithResponse(
     body: CreateShapeBody,
     options: RequestOptions = RequestOptions()
-  ) async throws -> (CreateShapeResponse, HTTPURLResponse) {
+  ) async throws -> APIResult<CreateShapeResponse> {
     let client = options.client ?? self.client
     let baseURL = options.baseURL ?? client.baseURL
     let url = URLEncoding.path(baseURL, ["shapes"])

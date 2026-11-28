@@ -68,7 +68,7 @@ public final class APIClient {
     responseValidator: ((Data, HTTPURLResponse) async throws -> Void)? = nil,
     responseTransformer: ((Data) async throws -> Data)? = nil,
     errorTypes: [(String, any Decodable.Type)] = []
-  ) async throws -> (T, HTTPURLResponse) {
+  ) async throws -> APIResult<T> {
     let (data, httpResponse) = try await sendAndDispatch(
       request, extraInterceptors: extraInterceptors, errorTypes: errorTypes)
     if let validator = responseValidator {
@@ -80,7 +80,7 @@ public final class APIClient {
     }
     do {
       let value = try decoder.decode(T.self, from: body)
-      return (value, httpResponse)
+      return APIResult(body: value, response: httpResponse)
     } catch {
       throw APIError.decodingFailed(error)
     }

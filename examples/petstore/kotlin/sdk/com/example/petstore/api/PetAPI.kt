@@ -7,7 +7,7 @@ import com.example.petstore.models.SubmitTagsBody
 import com.example.petstore.models.SubmitTagsResponse
 import okhttp3.Response
 
-public interface PetApi {
+public interface PetAPI {
     /** POST /pet */
     suspend fun addPet(
         body: Pet,
@@ -18,7 +18,7 @@ public interface PetApi {
     suspend fun addPetWithResponse(
         body: Pet,
         options: RequestOptions,
-    ): Pair<Pet, Response>
+    ): APIResult<Pet>
 
     /** PUT /pet */
     suspend fun updatePet(
@@ -30,7 +30,7 @@ public interface PetApi {
     suspend fun updatePetWithResponse(
         body: Pet,
         options: RequestOptions,
-    ): Pair<Pet, Response>
+    ): APIResult<Pet>
 
     /** GET /pet/findByStatus */
     suspend fun findPetsByStatus(
@@ -42,7 +42,7 @@ public interface PetApi {
     suspend fun findPetsByStatusWithResponse(
         status: FindPetsByStatusParamStatus,
         options: RequestOptions,
-    ): Pair<List<Pet>, Response>
+    ): APIResult<List<Pet>>
 
     /** GET /pet/findByTags */
     suspend fun findPetsByTags(
@@ -54,7 +54,7 @@ public interface PetApi {
     suspend fun findPetsByTagsWithResponse(
         tags: List<String>,
         options: RequestOptions,
-    ): Pair<List<Pet>, Response>
+    ): APIResult<List<Pet>>
 
     /** GET /pet/{petId} */
     suspend fun getPetById(
@@ -66,7 +66,7 @@ public interface PetApi {
     suspend fun getPetByIdWithResponse(
         petId: Long,
         options: RequestOptions,
-    ): Pair<Pet, Response>
+    ): APIResult<Pet>
 
     /** POST /pet/{petId} */
     suspend fun updatePetWithForm(
@@ -82,7 +82,7 @@ public interface PetApi {
         name: String?,
         status: String?,
         options: RequestOptions,
-    ): Pair<Pet, Response>
+    ): APIResult<Pet>
 
     /** DELETE /pet/{petId} */
     suspend fun deletePet(
@@ -112,7 +112,7 @@ public interface PetApi {
         additionalMetadata: String?,
         body: ByteArray,
         options: RequestOptions,
-    ): Pair<ApiResponse, Response>
+    ): APIResult<ApiResponse>
 
     /** POST /pet/{petId}/uploadDocument */
     suspend fun uploadPetDocument(
@@ -130,7 +130,7 @@ public interface PetApi {
         title: String?,
         description: String?,
         options: RequestOptions,
-    ): Pair<ApiResponse, Response>
+    ): APIResult<ApiResponse>
 
     /** POST /tags */
     suspend fun submitTags(
@@ -142,5 +142,5 @@ public interface PetApi {
     suspend fun submitTagsWithResponse(
         body: SubmitTagsBody,
         options: RequestOptions,
-    ): Pair<SubmitTagsResponse, Response>
+    ): APIResult<SubmitTagsResponse>
 }

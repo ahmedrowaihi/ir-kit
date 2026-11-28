@@ -25,6 +25,7 @@ const ALWAYS = [
   "APIError.kt",
   "APIInterceptors.kt",
   "APIKeyLocation.kt",
+  "APIResult.kt",
   "Auth.kt",
   "QueryStyle.kt",
   "RequestOptions.kt",

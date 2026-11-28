@@ -30,6 +30,7 @@ import {
   apiClientDecl,
   apiErrorEnum,
   apiInterceptorsDecl,
+  apiResultDecl,
   authDecls,
   multipartFormBodyDecl,
   requestOptionsDecl,
@@ -116,7 +117,7 @@ export function operationsToDecls(
       if (sigs.some(hasQueryParams)) needsUrlEncoding = true;
     }
   }
-  if (anyProtocolEmitted) decls.push(requestOptionsDecl());
+  if (anyProtocolEmitted) decls.push(requestOptionsDecl(), apiResultDecl());
   if (anyImplEmitted) {
     decls.push(apiInterceptorsDecl());
     decls.push(apiClientDecl({ hasAuth: needsAuth }));
@@ -150,9 +151,7 @@ function withResponseSignature(sig: OperationSignature): OperationSignature {
 
 function withResponseReturnType(t: SwType): SwType {
   const voidReturn = isVoid(t);
-  return voidReturn
-    ? swRef("HTTPURLResponse")
-    : swTupleType([t, swRef("HTTPURLResponse")]);
+  return voidReturn ? swRef("HTTPURLResponse") : swRef("APIResult", [t]);
 }
 
 function hasSecurity(sig: OperationSignature): boolean {

@@ -2,4 +2,4 @@ package com.example.petstore.runtime;
 
 import java.net.http.HttpResponse;
 
-public record ApiResult<T>(T body, HttpResponse<byte[]> response) {}
+public record APIResult<T>(T body, HttpResponse<byte[]> response) {}

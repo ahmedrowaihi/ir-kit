@@ -49,10 +49,10 @@ describe("operationsToDecls", () => {
     const ifaces = decls.filter((d) => d.kind === "interface");
     assert.equal(ifaces.length, 1);
     const out = printDecl(ifaces[0]!);
-    assert.match(out, /interface UsersApi/);
+    assert.match(out, /interface UsersAPI/);
     assert.match(out, /suspend fun getUser\(/);
     assert.match(out, /suspend fun getUserWithResponse\(/);
-    assert.match(out, /\): Pair<.+, Response>/);
+    assert.match(out, /\): APIResult<.+>/);
   });
 
   it("emits matching OkHttp impl class with override + suspend", () => {
@@ -61,9 +61,9 @@ describe("operationsToDecls", () => {
     const cls = decls.find((d) => d.kind === "class");
     assert.ok(cls);
     const out = printDecl(cls!);
-    assert.match(out, /class OkHttpUsersApi\(/);
+    assert.match(out, /class OkHttpUsersAPI\(/);
     assert.match(out, /public val client: APIClient,/);
-    assert.match(out, /\) : UsersApi /);
+    assert.match(out, /\) : UsersAPI /);
     assert.match(out, /override suspend fun getUser/);
   });
 
@@ -75,7 +75,7 @@ describe("operationsToDecls", () => {
     );
     assert.ok(ext);
     const out = printDecl(ext!);
-    assert.match(out, /suspend fun UsersApi\.getUser\(/);
+    assert.match(out, /suspend fun UsersAPI\.getUser\(/);
     assert.match(out, /options = RequestOptions\(\)/);
   });
 
@@ -349,7 +349,7 @@ describe("operationsToDecls", () => {
     const m = ir(getUserSpec);
     const { decls } = operationsToDecls(m.paths, { openImpl: true });
     const cls = decls.find((d) => d.kind === "class")!;
-    assert.match(printDecl(cls), /open class OkHttpUsersApi/);
+    assert.match(printDecl(cls), /open class OkHttpUsersAPI/);
   });
 
   it("escapes Kotlin reserved keywords in path/query param names", () => {

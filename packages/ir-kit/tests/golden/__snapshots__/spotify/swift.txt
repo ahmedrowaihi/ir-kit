@@ -10,6 +10,10 @@ public enum APIError: Swift.Error {
 public final class APIInterceptors {
 # API/APIKeyLocation.swift
 public enum APIKeyLocation {
+# API/APIResult.swift
+#if canImport(FoundationNetworking)
+#endif
+public struct APIResult<T> {
 # API/AlbumsAPI+Defaults.swift
 #if canImport(FoundationNetworking)
 #endif
@@ -19,12 +23,8 @@ extension AlbumsAPI {
 #endif
 public protocol AlbumsAPI {
 # API/ArtistsAPI+Defaults.swift
-#if canImport(FoundationNetworking)
-#endif
 extension ArtistsAPI {
 # API/ArtistsAPI.swift
-#if canImport(FoundationNetworking)
-#endif
 public protocol ArtistsAPI {
 # API/AudiobooksAPI+Defaults.swift
 #if canImport(FoundationNetworking)
@@ -39,20 +39,12 @@ public protocol AudiobooksAPI {
 #endif
 public enum Auth {
 # API/CategoriesAPI+Defaults.swift
-#if canImport(FoundationNetworking)
-#endif
 extension CategoriesAPI {
 # API/CategoriesAPI.swift
-#if canImport(FoundationNetworking)
-#endif
 public protocol CategoriesAPI {
 # API/ChaptersAPI+Defaults.swift
-#if canImport(FoundationNetworking)
-#endif
 extension ChaptersAPI {
 # API/ChaptersAPI.swift
-#if canImport(FoundationNetworking)
-#endif
 public protocol ChaptersAPI {
 # API/EpisodesAPI+Defaults.swift
 #if canImport(FoundationNetworking)
@@ -63,20 +55,12 @@ extension EpisodesAPI {
 #endif
 public protocol EpisodesAPI {
 # API/GenresAPI+Defaults.swift
-#if canImport(FoundationNetworking)
-#endif
 extension GenresAPI {
 # API/GenresAPI.swift
-#if canImport(FoundationNetworking)
-#endif
 public protocol GenresAPI {
 # API/MarketsAPI+Defaults.swift
-#if canImport(FoundationNetworking)
-#endif
 extension MarketsAPI {
 # API/MarketsAPI.swift
-#if canImport(FoundationNetworking)
-#endif
 public protocol MarketsAPI {
 # API/PlayerAPI+Defaults.swift
 #if canImport(FoundationNetworking)
@@ -101,12 +85,8 @@ public enum QueryStyle {
 #endif
 public struct RequestOptions {
 # API/SearchAPI+Defaults.swift
-#if canImport(FoundationNetworking)
-#endif
 extension SearchAPI {
 # API/SearchAPI.swift
-#if canImport(FoundationNetworking)
-#endif
 public protocol SearchAPI {
 # API/ShowsAPI+Defaults.swift
 #if canImport(FoundationNetworking)

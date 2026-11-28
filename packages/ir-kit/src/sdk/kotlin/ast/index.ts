@@ -52,7 +52,7 @@ export const ktMap = (key: KtType, value: KtType): KtType =>
   f.createUserType("Map", [key, value]);
 export const ktRef = (name: string, args?: ReadonlyArray<KtType>): KtType =>
   f.createUserType(name, args?.length ? args : undefined);
-/** `Pet` for `Pet` / `Pair<Pet, Response>`; `undefined` for composites. */
+/** `Pet` for `Pet` / `APIResult<Pet>`; `undefined` for composites. */
 export const typeName = (t: KtType): string | undefined =>
   t.kind === K.UserType ? t.name : undefined;
 export const typeArgs = (t: KtType): ReadonlyArray<KtType> =>

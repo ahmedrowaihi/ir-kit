@@ -6,8 +6,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public final class UrlEncoding {
-  private UrlEncoding() {}
+public final class URLEncoding {
+  private URLEncoding() {}
 
   /** Percent-encodes one path segment or query component (spaces as %20). */
   public static String encode(String value) {

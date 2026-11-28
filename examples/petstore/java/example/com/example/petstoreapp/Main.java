@@ -1,16 +1,16 @@
 package com.example.petstoreapp;
 
-import com.example.petstore.api.HttpPetApi;
-import com.example.petstore.api.PetApi;
+import com.example.petstore.api.HttpClientPetAPI;
+import com.example.petstore.api.PetAPI;
 import com.example.petstore.model.ApiResponse;
 import com.example.petstore.model.Error;
 import com.example.petstore.model.FindPetsByStatusParamStatus;
 import com.example.petstore.model.Pet;
 import com.example.petstore.model.PetStatus;
-import com.example.petstore.runtime.ApiClient;
-import com.example.petstore.runtime.ApiException;
-import com.example.petstore.runtime.ApiKeyLocation;
-import com.example.petstore.runtime.ApiResult;
+import com.example.petstore.runtime.APIClient;
+import com.example.petstore.runtime.APIError;
+import com.example.petstore.runtime.APIKeyLocation;
+import com.example.petstore.runtime.APIResult;
 import com.example.petstore.runtime.Auth;
 import com.example.petstore.runtime.RequestOptions;
 import java.net.URI;
@@ -20,9 +20,9 @@ import java.util.List;
 /** The same calls as the Go, Kotlin and Swift examples, against the generated Java SDK. */
 public final class Main {
   /** The single shared API client. Per-call options can override its base URI, headers etc. */
-  static final ApiClient CLIENT = new ApiClient(URI.create("https://petstore3.swagger.io/api/v3/"));
+  static final APIClient CLIENT = new APIClient(URI.create("https://petstore3.swagger.io/api/v3/"));
 
-  static final PetApi PETS = new HttpPetApi(CLIENT);
+  static final PetAPI PETS = new HttpClientPetAPI(CLIENT);
 
   private Main() {}
 
@@ -51,7 +51,7 @@ public final class Main {
   }
 
   static void configureApiKey(String key) {
-    CLIENT.auth.put("api_key", new Auth.ApiKey("X-API-Key", key, ApiKeyLocation.HEADER));
+    CLIENT.auth.put("api_key", new Auth.ApiKey("X-API-Key", key, APIKeyLocation.HEADER));
   }
 
   static ApiResponse uploadDocument(long petId, byte[] file) {
@@ -61,7 +61,7 @@ public final class Main {
   static void readWithErrorHandling(long id) {
     try {
       PETS.getPetById(id);
-    } catch (ApiException e) {
+    } catch (APIError e) {
       Error payload = e.payload(Error.class);
       if (e.statusCode() == 404) {
         System.out.println("not found: " + (payload == null ? "" : payload.message()));
@@ -81,7 +81,7 @@ public final class Main {
     return PETS.getPetById(id, RequestOptions.defaults().withHeader("X-Trace-Id", traceId));
   }
 
-  static ApiResult<Pet> readWithHeaders(long id) {
+  static APIResult<Pet> readWithHeaders(long id) {
     return PETS.getPetByIdWithResponse(id);
   }
 
@@ -112,7 +112,7 @@ public final class Main {
 
   public static void main(String[] args) {
     System.out.println("read pet 10: " + read(10).name());
-    ApiResult<Pet> result = readWithHeaders(10);
+    APIResult<Pet> result = readWithHeaders(10);
     System.out.println(
         "readWithHeaders: id="
             + result.body().id()

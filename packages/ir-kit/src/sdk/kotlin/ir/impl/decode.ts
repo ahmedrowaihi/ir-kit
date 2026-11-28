@@ -33,7 +33,7 @@ import { type SerializerAliases, serializerFor } from "./serializer.js";
  *  - Single 2xx, `Unit`               → `client.executeUnit(builder.build(), …)`
  *  - Single 2xx, `T`                  → `return client.execute(builder.build(), <ser>, …)`
  *  - Single 2xx, `Response`           → `return client.executeUnitWithResponse(builder.build(), …)`
- *  - Single 2xx, `Pair<T, Response>`  → `return client.executeWithResponse(builder.build(), <ser>, …)`
+ *  - Single 2xx, `APIResult<T>`  → `return client.executeWithResponse(builder.build(), <ser>, …)`
  *  - Multi 2xx (sealed-class)         → `client.executeRaw(...)` + `when (response.code)` switch, decode each case
  */
 export function buildSendAndDecodeStmts(
@@ -121,7 +121,7 @@ function classifyReturn(t: KtType): DispatchShape {
       discardResult: false,
     };
   }
-  if (typeName(t) === "Pair" && typeArgs(t).length > 0) {
+  if (typeName(t) === "APIResult" && typeArgs(t).length > 0) {
     return {
       method: "executeWithResponse",
       deserializerType: typeArgs(t)[0],
@@ -143,7 +143,7 @@ function buildMultiResponseStmts(
   aliases: SerializerAliases,
   sig: OperationSignature,
 ): ReadonlyArray<KtStmt> {
-  const wrapWithResponse = typeName(sig.returnType) === "Pair";
+  const wrapWithResponse = typeName(sig.returnType) === "APIResult";
   const sealedName = sig.sealedName ?? sig.ownerName;
   const args: KtCallArg[] = [
     ktArg(ktCall(ktMember(ktIdent("builder"), "build"), [])),
@@ -221,5 +221,8 @@ function caseBody(
 
 function wrapResult(value: KtExpr, withResponse: boolean): KtExpr {
   if (!withResponse) return value;
-  return ktCall(ktIdent("Pair"), [ktArg(value), ktArg(ktIdent("response"))]);
+  return ktCall(ktIdent("APIResult"), [
+    ktArg(value),
+    ktArg(ktIdent("response")),
+  ]);
 }

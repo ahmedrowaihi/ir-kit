@@ -41,8 +41,8 @@ export function operationsToDecls(
 ): OperationsResult {
   const defaultTag = opts.defaultTag ?? "Default";
   const interfaceName =
-    opts.interfaceName ?? ((tag) => javaTypeIdent(`${tag} Api`));
-  const clientClassName = opts.clientClassName ?? ((i) => `Http${i}`);
+    opts.interfaceName ?? ((tag) => `${javaTypeIdent(tag)}API`);
+  const clientClassName = opts.clientClassName ?? ((i) => `HttpClient${i}`);
   const names = opts.names ?? newTypeNames();
   const decls: JEmitted[] = [];
   const emit = (d: JEmitted) => decls.push(d);

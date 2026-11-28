@@ -10,7 +10,7 @@ public protocol StoreAPI {
   /// GET /store/inventory
   func getInventoryWithResponse(
     options: RequestOptions
-  ) async throws -> ([String: Int32], HTTPURLResponse)
+  ) async throws -> APIResult<[String: Int32]>
 
   /// POST /store/order
   func placeOrder(body: Order, options: RequestOptions) async throws -> Order
@@ -19,7 +19,7 @@ public protocol StoreAPI {
   func placeOrderWithResponse(
     body: Order,
     options: RequestOptions
-  ) async throws -> (Order, HTTPURLResponse)
+  ) async throws -> APIResult<Order>
 
   /// GET /store/order/{orderId}
   func getOrderById(orderId: Int64, options: RequestOptions) async throws -> Order
@@ -28,7 +28,7 @@ public protocol StoreAPI {
   func getOrderByIdWithResponse(
     orderId: Int64,
     options: RequestOptions
-  ) async throws -> (Order, HTTPURLResponse)
+  ) async throws -> APIResult<Order>
 
   /// DELETE /store/order/{orderId}
   func deleteOrder(orderId: Int64, options: RequestOptions) async throws
@@ -49,7 +49,7 @@ public protocol StoreAPI {
   func createShapeWithResponse(
     body: CreateShapeBody,
     options: RequestOptions
-  ) async throws -> (CreateShapeResponse, HTTPURLResponse)
+  ) async throws -> APIResult<CreateShapeResponse>
 
   /// POST /measurements
   func submitMeasurement(body: SubmitMeasurementBody, options: RequestOptions) async throws

@@ -45,17 +45,17 @@ export async function generate(opts: GenerateOptions): Promise<GenerateResult> {
   );
   const names = newTypeNames();
   for (const runtime of [
-    "ApiClient",
-    "ApiException",
-    "ApiInterceptors",
-    "ApiKeyLocation",
-    "ApiResult",
+    "APIClient",
+    "APIError",
+    "APIInterceptors",
+    "APIKeyLocation",
+    "APIResult",
     "Auth",
     "MultipartFormBody",
     "OneOf",
     "QueryStyle",
     "RequestOptions",
-    "UrlEncoding",
+    "URLEncoding",
   ]) {
     names.claim(`runtime:${runtime}`, runtime);
   }

@@ -8,19 +8,13 @@ public protocol PetAPI {
   func addPet(body: Pet, options: RequestOptions) async throws -> Pet
 
   /// POST /pet
-  func addPetWithResponse(
-    body: Pet,
-    options: RequestOptions
-  ) async throws -> (Pet, HTTPURLResponse)
+  func addPetWithResponse(body: Pet, options: RequestOptions) async throws -> APIResult<Pet>
 
   /// PUT /pet
   func updatePet(body: Pet, options: RequestOptions) async throws -> Pet
 
   /// PUT /pet
-  func updatePetWithResponse(
-    body: Pet,
-    options: RequestOptions
-  ) async throws -> (Pet, HTTPURLResponse)
+  func updatePetWithResponse(body: Pet, options: RequestOptions) async throws -> APIResult<Pet>
 
   /// GET /pet/findByStatus
   func findPetsByStatus(
@@ -32,7 +26,7 @@ public protocol PetAPI {
   func findPetsByStatusWithResponse(
     status: FindPetsByStatusParamStatus,
     options: RequestOptions
-  ) async throws -> ([Pet], HTTPURLResponse)
+  ) async throws -> APIResult<[Pet]>
 
   /// GET /pet/findByTags
   func findPetsByTags(tags: [String], options: RequestOptions) async throws -> [Pet]
@@ -41,7 +35,7 @@ public protocol PetAPI {
   func findPetsByTagsWithResponse(
     tags: [String],
     options: RequestOptions
-  ) async throws -> ([Pet], HTTPURLResponse)
+  ) async throws -> APIResult<[Pet]>
 
   /// GET /pet/{petId}
   func getPetById(petId: Int64, options: RequestOptions) async throws -> Pet
@@ -50,7 +44,7 @@ public protocol PetAPI {
   func getPetByIdWithResponse(
     petId: Int64,
     options: RequestOptions
-  ) async throws -> (Pet, HTTPURLResponse)
+  ) async throws -> APIResult<Pet>
 
   /// POST /pet/{petId}
   func updatePetWithForm(
@@ -66,7 +60,7 @@ public protocol PetAPI {
     name: String?,
     status: String?,
     options: RequestOptions
-  ) async throws -> (Pet, HTTPURLResponse)
+  ) async throws -> APIResult<Pet>
 
   /// DELETE /pet/{petId}
   func deletePet(petId: Int64, apiKey: String?, options: RequestOptions) async throws
@@ -92,7 +86,7 @@ public protocol PetAPI {
     additionalMetadata: String?,
     body: Data,
     options: RequestOptions
-  ) async throws -> (ApiResponse, HTTPURLResponse)
+  ) async throws -> APIResult<ApiResponse>
 
   /// POST /pet/{petId}/uploadDocument
   func uploadPetDocument(
@@ -110,7 +104,7 @@ public protocol PetAPI {
     title: String?,
     description: String?,
     options: RequestOptions
-  ) async throws -> (ApiResponse, HTTPURLResponse)
+  ) async throws -> APIResult<ApiResponse>
 
   /// POST /tags
   func submitTags(
@@ -122,5 +116,5 @@ public protocol PetAPI {
   func submitTagsWithResponse(
     body: SubmitTagsBody,
     options: RequestOptions
-  ) async throws -> (SubmitTagsResponse, HTTPURLResponse)
+  ) async throws -> APIResult<SubmitTagsResponse>
 }

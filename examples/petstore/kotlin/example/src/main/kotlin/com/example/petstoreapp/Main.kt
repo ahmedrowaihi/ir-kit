@@ -4,8 +4,8 @@ import com.example.petstore.api.APIClient
 import com.example.petstore.api.APIError
 import com.example.petstore.api.APIKeyLocation
 import com.example.petstore.api.Auth
-import com.example.petstore.api.OkHttpPetApi
-import com.example.petstore.api.PetApi
+import com.example.petstore.api.OkHttpPetAPI
+import com.example.petstore.api.PetAPI
 import com.example.petstore.api.RequestOptions
 import com.example.petstore.api.getPetById
 import com.example.petstore.api.getPetByIdWithResponse
@@ -31,7 +31,7 @@ object Api {
     val client: APIClient = APIClient(
         baseUrl = "https://petstore3.swagger.io/api/v3/".toHttpUrl(),
     )
-    val pets: PetApi = OkHttpPetApi(client)
+    val pets: PetAPI = OkHttpPetAPI(client)
 }
 
 suspend fun create(): Pet {

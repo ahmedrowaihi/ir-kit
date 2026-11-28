@@ -41,7 +41,7 @@ public final class URLSessionPetAPI: PetAPI {
   public func addPetWithResponse(
     body: Pet,
     options: RequestOptions = RequestOptions()
-  ) async throws -> (Pet, HTTPURLResponse) {
+  ) async throws -> APIResult<Pet> {
     let client = options.client ?? self.client
     let baseURL = options.baseURL ?? client.baseURL
     let url = URLEncoding.path(baseURL, ["pet"])
@@ -98,7 +98,7 @@ public final class URLSessionPetAPI: PetAPI {
   public func updatePetWithResponse(
     body: Pet,
     options: RequestOptions = RequestOptions()
-  ) async throws -> (Pet, HTTPURLResponse) {
+  ) async throws -> APIResult<Pet> {
     let client = options.client ?? self.client
     let baseURL = options.baseURL ?? client.baseURL
     let url = URLEncoding.path(baseURL, ["pet"])
@@ -167,7 +167,7 @@ public final class URLSessionPetAPI: PetAPI {
   public func findPetsByStatusWithResponse(
     status: FindPetsByStatusParamStatus,
     options: RequestOptions = RequestOptions()
-  ) async throws -> ([Pet], HTTPURLResponse) {
+  ) async throws -> APIResult<[Pet]> {
     let client = options.client ?? self.client
     let baseURL = options.baseURL ?? client.baseURL
     guard
@@ -246,7 +246,7 @@ public final class URLSessionPetAPI: PetAPI {
   public func findPetsByTagsWithResponse(
     tags: [String],
     options: RequestOptions = RequestOptions()
-  ) async throws -> ([Pet], HTTPURLResponse) {
+  ) async throws -> APIResult<[Pet]> {
     let client = options.client ?? self.client
     let baseURL = options.baseURL ?? client.baseURL
     guard
@@ -314,7 +314,7 @@ public final class URLSessionPetAPI: PetAPI {
   public func getPetByIdWithResponse(
     petId: Int64,
     options: RequestOptions = RequestOptions()
-  ) async throws -> (Pet, HTTPURLResponse) {
+  ) async throws -> APIResult<Pet> {
     let client = options.client ?? self.client
     let baseURL = options.baseURL ?? client.baseURL
     let url = URLEncoding.path(baseURL, ["pet", "\(petId)"])
@@ -386,7 +386,7 @@ public final class URLSessionPetAPI: PetAPI {
     name: String? = nil,
     status: String? = nil,
     options: RequestOptions = RequestOptions()
-  ) async throws -> (Pet, HTTPURLResponse) {
+  ) async throws -> APIResult<Pet> {
     let client = options.client ?? self.client
     let baseURL = options.baseURL ?? client.baseURL
     guard
@@ -536,7 +536,7 @@ public final class URLSessionPetAPI: PetAPI {
     additionalMetadata: String? = nil,
     body: Data,
     options: RequestOptions = RequestOptions()
-  ) async throws -> (ApiResponse, HTTPURLResponse) {
+  ) async throws -> APIResult<ApiResponse> {
     let client = options.client ?? self.client
     let baseURL = options.baseURL ?? client.baseURL
     guard
@@ -624,7 +624,7 @@ public final class URLSessionPetAPI: PetAPI {
     title: String? = nil,
     description: String? = nil,
     options: RequestOptions = RequestOptions()
-  ) async throws -> (ApiResponse, HTTPURLResponse) {
+  ) async throws -> APIResult<ApiResponse> {
     let client = options.client ?? self.client
     let baseURL = options.baseURL ?? client.baseURL
     let url = URLEncoding.path(baseURL, ["pet", "\(petId)", "uploadDocument"])
@@ -687,7 +687,7 @@ public final class URLSessionPetAPI: PetAPI {
   public func submitTagsWithResponse(
     body: SubmitTagsBody,
     options: RequestOptions = RequestOptions()
-  ) async throws -> (SubmitTagsResponse, HTTPURLResponse) {
+  ) async throws -> APIResult<SubmitTagsResponse> {
     let client = options.client ?? self.client
     let baseURL = options.baseURL ?? client.baseURL
     let url = URLEncoding.path(baseURL, ["tags"])

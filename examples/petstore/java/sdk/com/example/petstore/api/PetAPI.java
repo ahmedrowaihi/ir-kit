@@ -5,11 +5,11 @@ import com.example.petstore.model.FindPetsByStatusParamStatus;
 import com.example.petstore.model.Pet;
 import com.example.petstore.model.SubmitTagsBody;
 import com.example.petstore.model.SubmitTagsResponse;
-import com.example.petstore.runtime.ApiResult;
+import com.example.petstore.runtime.APIResult;
 import com.example.petstore.runtime.RequestOptions;
 import java.util.List;
 
-public interface PetApi {
+public interface PetAPI {
   // POST /pet
   Pet addPet(Pet body, RequestOptions options);
 
@@ -18,9 +18,9 @@ public interface PetApi {
   }
 
   // POST /pet
-  ApiResult<Pet> addPetWithResponse(Pet body, RequestOptions options);
+  APIResult<Pet> addPetWithResponse(Pet body, RequestOptions options);
 
-  default ApiResult<Pet> addPetWithResponse(Pet body) {
+  default APIResult<Pet> addPetWithResponse(Pet body) {
     return this.addPetWithResponse(body, RequestOptions.defaults());
   }
 
@@ -32,9 +32,9 @@ public interface PetApi {
   }
 
   // PUT /pet
-  ApiResult<Pet> updatePetWithResponse(Pet body, RequestOptions options);
+  APIResult<Pet> updatePetWithResponse(Pet body, RequestOptions options);
 
-  default ApiResult<Pet> updatePetWithResponse(Pet body) {
+  default APIResult<Pet> updatePetWithResponse(Pet body) {
     return this.updatePetWithResponse(body, RequestOptions.defaults());
   }
 
@@ -46,10 +46,10 @@ public interface PetApi {
   }
 
   // GET /pet/findByStatus
-  ApiResult<List<Pet>> findPetsByStatusWithResponse(
+  APIResult<List<Pet>> findPetsByStatusWithResponse(
       FindPetsByStatusParamStatus status, RequestOptions options);
 
-  default ApiResult<List<Pet>> findPetsByStatusWithResponse(FindPetsByStatusParamStatus status) {
+  default APIResult<List<Pet>> findPetsByStatusWithResponse(FindPetsByStatusParamStatus status) {
     return this.findPetsByStatusWithResponse(status, RequestOptions.defaults());
   }
 
@@ -61,9 +61,9 @@ public interface PetApi {
   }
 
   // GET /pet/findByTags
-  ApiResult<List<Pet>> findPetsByTagsWithResponse(List<String> tags, RequestOptions options);
+  APIResult<List<Pet>> findPetsByTagsWithResponse(List<String> tags, RequestOptions options);
 
-  default ApiResult<List<Pet>> findPetsByTagsWithResponse(List<String> tags) {
+  default APIResult<List<Pet>> findPetsByTagsWithResponse(List<String> tags) {
     return this.findPetsByTagsWithResponse(tags, RequestOptions.defaults());
   }
 
@@ -75,9 +75,9 @@ public interface PetApi {
   }
 
   // GET /pet/{petId}
-  ApiResult<Pet> getPetByIdWithResponse(Long petId, RequestOptions options);
+  APIResult<Pet> getPetByIdWithResponse(Long petId, RequestOptions options);
 
-  default ApiResult<Pet> getPetByIdWithResponse(Long petId) {
+  default APIResult<Pet> getPetByIdWithResponse(Long petId) {
     return this.getPetByIdWithResponse(petId, RequestOptions.defaults());
   }
 
@@ -93,14 +93,14 @@ public interface PetApi {
   }
 
   // POST /pet/{petId}
-  ApiResult<Pet> updatePetWithFormWithResponse(
+  APIResult<Pet> updatePetWithFormWithResponse(
       Long petId, String name, String status, RequestOptions options);
 
-  default ApiResult<Pet> updatePetWithFormWithResponse(Long petId, String name, String status) {
+  default APIResult<Pet> updatePetWithFormWithResponse(Long petId, String name, String status) {
     return this.updatePetWithFormWithResponse(petId, name, status, RequestOptions.defaults());
   }
 
-  default ApiResult<Pet> updatePetWithFormWithResponse(Long petId) {
+  default APIResult<Pet> updatePetWithFormWithResponse(Long petId) {
     return this.updatePetWithFormWithResponse(petId, null, null, RequestOptions.defaults());
   }
 
@@ -116,13 +116,13 @@ public interface PetApi {
   }
 
   // DELETE /pet/{petId}
-  ApiResult<Void> deletePetWithResponse(Long petId, String apiKey, RequestOptions options);
+  APIResult<Void> deletePetWithResponse(Long petId, String apiKey, RequestOptions options);
 
-  default ApiResult<Void> deletePetWithResponse(Long petId, String apiKey) {
+  default APIResult<Void> deletePetWithResponse(Long petId, String apiKey) {
     return this.deletePetWithResponse(petId, apiKey, RequestOptions.defaults());
   }
 
-  default ApiResult<Void> deletePetWithResponse(Long petId) {
+  default APIResult<Void> deletePetWithResponse(Long petId) {
     return this.deletePetWithResponse(petId, null, RequestOptions.defaults());
   }
 
@@ -139,15 +139,15 @@ public interface PetApi {
   }
 
   // POST /pet/{petId}/uploadImage
-  ApiResult<ApiResponse> uploadFileWithResponse(
+  APIResult<ApiResponse> uploadFileWithResponse(
       Long petId, String additionalMetadata, byte[] body, RequestOptions options);
 
-  default ApiResult<ApiResponse> uploadFileWithResponse(
+  default APIResult<ApiResponse> uploadFileWithResponse(
       Long petId, String additionalMetadata, byte[] body) {
     return this.uploadFileWithResponse(petId, additionalMetadata, body, RequestOptions.defaults());
   }
 
-  default ApiResult<ApiResponse> uploadFileWithResponse(Long petId, byte[] body) {
+  default APIResult<ApiResponse> uploadFileWithResponse(Long petId, byte[] body) {
     return this.uploadFileWithResponse(petId, null, body, RequestOptions.defaults());
   }
 
@@ -160,10 +160,10 @@ public interface PetApi {
   }
 
   // POST /pet/{petId}/uploadDocument
-  ApiResult<ApiResponse> uploadPetDocumentWithResponse(
+  APIResult<ApiResponse> uploadPetDocumentWithResponse(
       Long petId, byte[] file, String title, String description, RequestOptions options);
 
-  default ApiResult<ApiResponse> uploadPetDocumentWithResponse(
+  default APIResult<ApiResponse> uploadPetDocumentWithResponse(
       Long petId, byte[] file, String title, String description) {
     return this.uploadPetDocumentWithResponse(
         petId, file, title, description, RequestOptions.defaults());
@@ -177,9 +177,9 @@ public interface PetApi {
   }
 
   // POST /tags
-  ApiResult<SubmitTagsResponse> submitTagsWithResponse(SubmitTagsBody body, RequestOptions options);
+  APIResult<SubmitTagsResponse> submitTagsWithResponse(SubmitTagsBody body, RequestOptions options);
 
-  default ApiResult<SubmitTagsResponse> submitTagsWithResponse(SubmitTagsBody body) {
+  default APIResult<SubmitTagsResponse> submitTagsWithResponse(SubmitTagsBody body) {
     return this.submitTagsWithResponse(body, RequestOptions.defaults());
   }
 }

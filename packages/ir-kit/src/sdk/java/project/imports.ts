@@ -20,14 +20,14 @@ const PLATFORM: ReadonlyMap<string, string> = new Map(
 );
 
 export const RUNTIME_TYPES: ReadonlySet<string> = new Set([
-  "ApiClient",
-  "ApiException",
-  "ApiResult",
+  "APIClient",
+  "APIError",
+  "APIResult",
   "MultipartFormBody",
   "OneOf",
   "QueryStyle",
   "RequestOptions",
-  "UrlEncoding",
+  "URLEncoding",
 ]);
 
 export function referencedNames(decl: JDecl): Set<string> {

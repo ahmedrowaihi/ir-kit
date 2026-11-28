@@ -4,11 +4,11 @@ import com.example.petstore.model.CreateShapeBody;
 import com.example.petstore.model.CreateShapeResponse;
 import com.example.petstore.model.Order;
 import com.example.petstore.model.SubmitMeasurementBody;
-import com.example.petstore.runtime.ApiResult;
+import com.example.petstore.runtime.APIResult;
 import com.example.petstore.runtime.RequestOptions;
 import java.util.Map;
 
-public interface StoreApi {
+public interface StoreAPI {
   // GET /store/inventory
   Map<String, Integer> getInventory(RequestOptions options);
 
@@ -17,9 +17,9 @@ public interface StoreApi {
   }
 
   // GET /store/inventory
-  ApiResult<Map<String, Integer>> getInventoryWithResponse(RequestOptions options);
+  APIResult<Map<String, Integer>> getInventoryWithResponse(RequestOptions options);
 
-  default ApiResult<Map<String, Integer>> getInventoryWithResponse() {
+  default APIResult<Map<String, Integer>> getInventoryWithResponse() {
     return this.getInventoryWithResponse(RequestOptions.defaults());
   }
 
@@ -31,9 +31,9 @@ public interface StoreApi {
   }
 
   // POST /store/order
-  ApiResult<Order> placeOrderWithResponse(Order body, RequestOptions options);
+  APIResult<Order> placeOrderWithResponse(Order body, RequestOptions options);
 
-  default ApiResult<Order> placeOrderWithResponse(Order body) {
+  default APIResult<Order> placeOrderWithResponse(Order body) {
     return this.placeOrderWithResponse(body, RequestOptions.defaults());
   }
 
@@ -45,9 +45,9 @@ public interface StoreApi {
   }
 
   // GET /store/order/{orderId}
-  ApiResult<Order> getOrderByIdWithResponse(Long orderId, RequestOptions options);
+  APIResult<Order> getOrderByIdWithResponse(Long orderId, RequestOptions options);
 
-  default ApiResult<Order> getOrderByIdWithResponse(Long orderId) {
+  default APIResult<Order> getOrderByIdWithResponse(Long orderId) {
     return this.getOrderByIdWithResponse(orderId, RequestOptions.defaults());
   }
 
@@ -59,9 +59,9 @@ public interface StoreApi {
   }
 
   // DELETE /store/order/{orderId}
-  ApiResult<Void> deleteOrderWithResponse(Long orderId, RequestOptions options);
+  APIResult<Void> deleteOrderWithResponse(Long orderId, RequestOptions options);
 
-  default ApiResult<Void> deleteOrderWithResponse(Long orderId) {
+  default APIResult<Void> deleteOrderWithResponse(Long orderId) {
     return this.deleteOrderWithResponse(orderId, RequestOptions.defaults());
   }
 
@@ -73,10 +73,10 @@ public interface StoreApi {
   }
 
   // POST /shapes
-  ApiResult<CreateShapeResponse> createShapeWithResponse(
+  APIResult<CreateShapeResponse> createShapeWithResponse(
       CreateShapeBody body, RequestOptions options);
 
-  default ApiResult<CreateShapeResponse> createShapeWithResponse(CreateShapeBody body) {
+  default APIResult<CreateShapeResponse> createShapeWithResponse(CreateShapeBody body) {
     return this.createShapeWithResponse(body, RequestOptions.defaults());
   }
 
@@ -88,9 +88,9 @@ public interface StoreApi {
   }
 
   // POST /measurements
-  ApiResult<Void> submitMeasurementWithResponse(SubmitMeasurementBody body, RequestOptions options);
+  APIResult<Void> submitMeasurementWithResponse(SubmitMeasurementBody body, RequestOptions options);
 
-  default ApiResult<Void> submitMeasurementWithResponse(SubmitMeasurementBody body) {
+  default APIResult<Void> submitMeasurementWithResponse(SubmitMeasurementBody body) {
     return this.submitMeasurementWithResponse(body, RequestOptions.defaults());
   }
 }

@@ -10,7 +10,7 @@ extension StoreAPI {
   }
 
   /// GET /store/inventory
-  public func getInventoryWithResponse() async throws -> ([String: Int32], HTTPURLResponse) {
+  public func getInventoryWithResponse() async throws -> APIResult<[String: Int32]> {
     return try await self.getInventoryWithResponse(options: RequestOptions())
   }
 
@@ -20,7 +20,7 @@ extension StoreAPI {
   }
 
   /// POST /store/order
-  public func placeOrderWithResponse(body: Order) async throws -> (Order, HTTPURLResponse) {
+  public func placeOrderWithResponse(body: Order) async throws -> APIResult<Order> {
     return try await self.placeOrderWithResponse(body: body, options: RequestOptions())
   }
 
@@ -30,7 +30,7 @@ extension StoreAPI {
   }
 
   /// GET /store/order/{orderId}
-  public func getOrderByIdWithResponse(orderId: Int64) async throws -> (Order, HTTPURLResponse) {
+  public func getOrderByIdWithResponse(orderId: Int64) async throws -> APIResult<Order> {
     return try await self.getOrderByIdWithResponse(orderId: orderId, options: RequestOptions())
   }
 
@@ -52,7 +52,7 @@ extension StoreAPI {
   /// POST /shapes
   public func createShapeWithResponse(
     body: CreateShapeBody
-  ) async throws -> (CreateShapeResponse, HTTPURLResponse) {
+  ) async throws -> APIResult<CreateShapeResponse> {
     return try await self.createShapeWithResponse(body: body, options: RequestOptions())
   }
 

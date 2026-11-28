@@ -14,18 +14,18 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.UnaryOperator;
 
-public final class ApiClient {
+public final class APIClient {
   public URI baseUri;
   public final HttpClient httpClient;
   public final ObjectMapper mapper;
-  public final ApiInterceptors interceptors = new ApiInterceptors();
+  public final APIInterceptors interceptors = new APIInterceptors();
   public final Map<String, Auth> auth = new LinkedHashMap<>();
 
-  public ApiClient(URI baseUri) {
+  public APIClient(URI baseUri) {
     this(baseUri, HttpClient.newHttpClient(), defaultMapper());
   }
 
-  public ApiClient(URI baseUri, HttpClient httpClient, ObjectMapper mapper) {
+  public APIClient(URI baseUri, HttpClient httpClient, ObjectMapper mapper) {
     this.baseUri = baseUri;
     this.httpClient = httpClient;
     this.mapper = mapper;
@@ -50,7 +50,7 @@ public final class ApiClient {
     try {
       return mapper.readValue(body, type);
     } catch (IOException e) {
-      throw ApiException.decoding(e);
+      throw APIError.decoding(e);
     }
   }
 
@@ -61,7 +61,7 @@ public final class ApiClient {
   /**
    * Like {@link #execute(HttpRequest.Builder, TypeReference, RequestOptions)}; a non-2xx body is
    * decoded as the type {@code errorTypes} maps its status, range ({@code "4XX"}) or {@code
-   * "default"} to, and exposed as {@link ApiException#payload()}.
+   * "default"} to, and exposed as {@link APIError#payload()}.
    */
   public <T> T execute(
       HttpRequest.Builder request,
@@ -71,18 +71,18 @@ public final class ApiClient {
     return executeWithResponse(request, type, options, errorTypes).body();
   }
 
-  public <T> ApiResult<T> executeWithResponse(
+  public <T> APIResult<T> executeWithResponse(
       HttpRequest.Builder request, TypeReference<T> type, RequestOptions options) {
     return executeWithResponse(request, type, options, Map.of());
   }
 
-  public <T> ApiResult<T> executeWithResponse(
+  public <T> APIResult<T> executeWithResponse(
       HttpRequest.Builder request,
       TypeReference<T> type,
       RequestOptions options,
       Map<String, TypeReference<?>> errorTypes) {
-    ApiResult<byte[]> raw = executeRaw(request, options, errorTypes);
-    return new ApiResult<>(decode(raw.body(), type), raw.response());
+    APIResult<byte[]> raw = executeRaw(request, options, errorTypes);
+    return new APIResult<>(decode(raw.body(), type), raw.response());
   }
 
   public void executeVoid(HttpRequest.Builder request, RequestOptions options) {
@@ -96,31 +96,31 @@ public final class ApiClient {
     executeVoidWithResponse(request, options, errorTypes);
   }
 
-  public ApiResult<Void> executeVoidWithResponse(
+  public APIResult<Void> executeVoidWithResponse(
       HttpRequest.Builder request, RequestOptions options) {
     return executeVoidWithResponse(request, options, Map.of());
   }
 
-  public ApiResult<Void> executeVoidWithResponse(
+  public APIResult<Void> executeVoidWithResponse(
       HttpRequest.Builder request,
       RequestOptions options,
       Map<String, TypeReference<?>> errorTypes) {
     HttpResponse<byte[]> response = send(request, options, errorTypes);
-    return new ApiResult<>(null, response);
+    return new APIResult<>(null, response);
   }
 
-  public ApiResult<byte[]> executeRaw(HttpRequest.Builder request, RequestOptions options) {
+  public APIResult<byte[]> executeRaw(HttpRequest.Builder request, RequestOptions options) {
     return executeRaw(request, options, Map.of());
   }
 
-  public ApiResult<byte[]> executeRaw(
+  public APIResult<byte[]> executeRaw(
       HttpRequest.Builder request,
       RequestOptions options,
       Map<String, TypeReference<?>> errorTypes) {
     HttpResponse<byte[]> response = send(request, options, errorTypes);
     byte[] body = response.body();
     if (options.responseTransformer() != null) body = options.responseTransformer().apply(body);
-    return new ApiResult<>(body, response);
+    return new APIResult<>(body, response);
   }
 
   private HttpResponse<byte[]> send(
@@ -139,14 +139,14 @@ public final class ApiClient {
     try {
       response = httpClient.send(builder.build(), HttpResponse.BodyHandlers.ofByteArray());
     } catch (IOException e) {
-      throw ApiException.transport(e);
+      throw APIError.transport(e);
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
-      throw ApiException.transport(e);
+      throw APIError.transport(e);
     }
     int status = response.statusCode();
     if (status < 200 || status >= 300) {
-      throw ApiException.forStatus(
+      throw APIError.forStatus(
           status, response.body(), errorPayload(errorTypes, status, response.body()));
     }
     if (options.responseValidator() != null) {

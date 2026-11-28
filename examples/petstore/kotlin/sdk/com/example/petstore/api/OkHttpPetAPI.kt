@@ -13,9 +13,9 @@ import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
 
-public class OkHttpPetApi(
+public class OkHttpPetAPI(
     public val client: APIClient,
-) : PetApi {
+) : PetAPI {
     /** POST /pet */
     public override suspend fun addPet(
         body: Pet,
@@ -52,7 +52,7 @@ public class OkHttpPetApi(
     public override suspend fun addPetWithResponse(
         body: Pet,
         options: RequestOptions,
-    ): Pair<Pet, Response> {
+    ): APIResult<Pet> {
         val client = options.client ?: this.client
         val baseUrl = options.baseUrl ?: client.baseUrl
         var urlBuilder = baseUrl.newBuilder()
@@ -116,7 +116,7 @@ public class OkHttpPetApi(
     public override suspend fun updatePetWithResponse(
         body: Pet,
         options: RequestOptions,
-    ): Pair<Pet, Response> {
+    ): APIResult<Pet> {
         val client = options.client ?: this.client
         val baseUrl = options.baseUrl ?: client.baseUrl
         var urlBuilder = baseUrl.newBuilder()
@@ -180,7 +180,7 @@ public class OkHttpPetApi(
     public override suspend fun findPetsByStatusWithResponse(
         status: FindPetsByStatusParamStatus,
         options: RequestOptions,
-    ): Pair<List<Pet>, Response> {
+    ): APIResult<List<Pet>> {
         val client = options.client ?: this.client
         val baseUrl = options.baseUrl ?: client.baseUrl
         var urlBuilder = baseUrl.newBuilder()
@@ -244,7 +244,7 @@ public class OkHttpPetApi(
     public override suspend fun findPetsByTagsWithResponse(
         tags: List<String>,
         options: RequestOptions,
-    ): Pair<List<Pet>, Response> {
+    ): APIResult<List<Pet>> {
         val client = options.client ?: this.client
         val baseUrl = options.baseUrl ?: client.baseUrl
         var urlBuilder = baseUrl.newBuilder()
@@ -307,7 +307,7 @@ public class OkHttpPetApi(
     public override suspend fun getPetByIdWithResponse(
         petId: Long,
         options: RequestOptions,
-    ): Pair<Pet, Response> {
+    ): APIResult<Pet> {
         val client = options.client ?: this.client
         val baseUrl = options.baseUrl ?: client.baseUrl
         var urlBuilder = baseUrl.newBuilder()
@@ -375,7 +375,7 @@ public class OkHttpPetApi(
         name: String?,
         status: String?,
         options: RequestOptions,
-    ): Pair<Pet, Response> {
+    ): APIResult<Pet> {
         val client = options.client ?: this.client
         val baseUrl = options.baseUrl ?: client.baseUrl
         var urlBuilder = baseUrl.newBuilder()
@@ -512,7 +512,7 @@ public class OkHttpPetApi(
         additionalMetadata: String?,
         body: ByteArray,
         options: RequestOptions,
-    ): Pair<ApiResponse, Response> {
+    ): APIResult<ApiResponse> {
         val client = options.client ?: this.client
         val baseUrl = options.baseUrl ?: client.baseUrl
         var urlBuilder = baseUrl.newBuilder()
@@ -592,7 +592,7 @@ public class OkHttpPetApi(
         title: String?,
         description: String?,
         options: RequestOptions,
-    ): Pair<ApiResponse, Response> {
+    ): APIResult<ApiResponse> {
         val client = options.client ?: this.client
         val baseUrl = options.baseUrl ?: client.baseUrl
         var urlBuilder = baseUrl.newBuilder()
@@ -658,7 +658,7 @@ public class OkHttpPetApi(
     public override suspend fun submitTagsWithResponse(
         body: SubmitTagsBody,
         options: RequestOptions,
-    ): Pair<SubmitTagsResponse, Response> {
+    ): APIResult<SubmitTagsResponse> {
         val client = options.client ?: this.client
         val baseUrl = options.baseUrl ?: client.baseUrl
         var urlBuilder = baseUrl.newBuilder()

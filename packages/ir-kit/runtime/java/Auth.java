@@ -17,14 +17,14 @@ public sealed interface Auth permits Auth.Bearer, Auth.ApiKey, Auth.Basic {
     }
   }
 
-  record ApiKey(String name, String value, ApiKeyLocation location) implements Auth {
+  record ApiKey(String name, String value, APIKeyLocation location) implements Auth {
     @Override
     public URI apply(HttpRequest.Builder builder, URI uri) {
       switch (location) {
         case HEADER -> builder.setHeader(name, value);
         case QUERY -> {
-          return UrlEncoding.appendQuery(
-              uri, UrlEncoding.encode(name) + "=" + UrlEncoding.encode(value));
+          return URLEncoding.appendQuery(
+              uri, URLEncoding.encode(name) + "=" + URLEncoding.encode(value));
         }
         case COOKIE -> builder.header("Cookie", name + "=" + value);
       }

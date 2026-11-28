@@ -69,7 +69,7 @@ For each tag the generator emits:
 public protocol PetAPI {
     /// GET /pet/{petId}
     func getPetById(petId: Int64, options: RequestOptions) async throws -> Pet
-    func getPetByIdWithResponse(petId: Int64, options: RequestOptions) async throws -> (Pet, HTTPURLResponse)
+    func getPetByIdWithResponse(petId: Int64, options: RequestOptions) async throws -> APIResult<Pet>
     // …
 }
 
@@ -77,7 +77,7 @@ public extension PetAPI {
     func getPetById(petId: Int64) async throws -> Pet {
         try await getPetById(petId: petId, options: RequestOptions())
     }
-    func getPetByIdWithResponse(petId: Int64) async throws -> (Pet, HTTPURLResponse) {
+    func getPetByIdWithResponse(petId: Int64) async throws -> APIResult<Pet> {
         try await getPetByIdWithResponse(petId: petId, options: RequestOptions())
     }
 }
@@ -89,7 +89,7 @@ public final class URLSessionPetAPI: PetAPI {
 }
 ```
 
-Every operation also emits a sibling `*WithResponse` overload that returns `(T, HTTPURLResponse)` — for callers that need response headers (pagination cursors, `ETag`, rate limits). Void-returning operations get `*WithResponse() -> HTTPURLResponse` instead.
+Every operation also emits a sibling `*WithResponse` overload that returns `APIResult<T>` (`body` + `response`) — for callers that need response headers (pagination cursors, `ETag`, rate limits). Void-returning operations get `*WithResponse() -> HTTPURLResponse` instead.
 
 ### Per-call control via `RequestOptions`
 

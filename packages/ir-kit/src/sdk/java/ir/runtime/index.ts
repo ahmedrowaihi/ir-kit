@@ -11,15 +11,15 @@ const RUNTIME_DIR = fileURLToPath(
 );
 
 const FILES = [
-  "ApiClient.java",
-  "ApiException.java",
-  "ApiInterceptors.java",
-  "ApiKeyLocation.java",
-  "ApiResult.java",
+  "APIClient.java",
+  "APIError.java",
+  "APIInterceptors.java",
+  "APIKeyLocation.java",
+  "APIResult.java",
   "Auth.java",
   "QueryStyle.java",
   "RequestOptions.java",
-  "UrlEncoding.java",
+  "URLEncoding.java",
 ];
 
 export function buildRuntimeFiles(

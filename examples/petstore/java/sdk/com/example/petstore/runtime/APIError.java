@@ -1,18 +1,17 @@
 package com.example.petstore.runtime;
 
-public class ApiException extends RuntimeException {
+public class APIError extends RuntimeException {
   private static final long serialVersionUID = 1L;
 
   private final int statusCode;
   private final byte[] body;
   private final transient Object payload;
 
-  public ApiException(String message, int statusCode, byte[] body, Throwable cause) {
+  public APIError(String message, int statusCode, byte[] body, Throwable cause) {
     this(message, statusCode, body, null, cause);
   }
 
-  public ApiException(
-      String message, int statusCode, byte[] body, Object payload, Throwable cause) {
+  public APIError(String message, int statusCode, byte[] body, Object payload, Throwable cause) {
     super(message, cause);
     this.statusCode = statusCode;
     this.body = body;
@@ -41,23 +40,23 @@ public class ApiException extends RuntimeException {
     return type.isInstance(payload) ? type.cast(payload) : null;
   }
 
-  public static ApiException forStatus(int statusCode, byte[] body) {
+  public static APIError forStatus(int statusCode, byte[] body) {
     return forStatus(statusCode, body, null);
   }
 
-  public static ApiException forStatus(int statusCode, byte[] body, Object payload) {
+  public static APIError forStatus(int statusCode, byte[] body, Object payload) {
     String kind =
         statusCode >= 400 && statusCode < 500
             ? "Client error"
             : statusCode >= 500 && statusCode < 600 ? "Server error" : "Unexpected status";
-    return new ApiException(kind + ": " + statusCode, statusCode, body, payload, null);
+    return new APIError(kind + ": " + statusCode, statusCode, body, payload, null);
   }
 
-  public static ApiException transport(Throwable cause) {
-    return new ApiException("Transport failure: " + cause.getMessage(), 0, new byte[0], cause);
+  public static APIError transport(Throwable cause) {
+    return new APIError("Transport failure: " + cause.getMessage(), 0, new byte[0], cause);
   }
 
-  public static ApiException decoding(Throwable cause) {
-    return new ApiException("Decoding failed: " + cause.getMessage(), 0, new byte[0], cause);
+  public static APIError decoding(Throwable cause) {
+    return new APIError("Decoding failed: " + cause.getMessage(), 0, new byte[0], cause);
   }
 }

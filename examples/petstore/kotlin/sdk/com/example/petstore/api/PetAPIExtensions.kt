@@ -8,57 +8,56 @@ import com.example.petstore.models.SubmitTagsResponse
 import okhttp3.Response
 
 /** POST /pet */
-public suspend fun PetApi.addPet(body: Pet): Pet = this.addPet(body = body, options = RequestOptions())
+public suspend fun PetAPI.addPet(body: Pet): Pet = this.addPet(body = body, options = RequestOptions())
 
 /** POST /pet */
-public suspend fun PetApi.addPetWithResponse(body: Pet): Pair<Pet, Response> =
-    this.addPetWithResponse(body = body, options = RequestOptions())
+public suspend fun PetAPI.addPetWithResponse(body: Pet): APIResult<Pet> = this.addPetWithResponse(body = body, options = RequestOptions())
 
 /** PUT /pet */
-public suspend fun PetApi.updatePet(body: Pet): Pet = this.updatePet(body = body, options = RequestOptions())
+public suspend fun PetAPI.updatePet(body: Pet): Pet = this.updatePet(body = body, options = RequestOptions())
 
 /** PUT /pet */
-public suspend fun PetApi.updatePetWithResponse(body: Pet): Pair<Pet, Response> =
+public suspend fun PetAPI.updatePetWithResponse(body: Pet): APIResult<Pet> =
     this.updatePetWithResponse(body = body, options = RequestOptions())
 
 /** GET /pet/findByStatus */
-public suspend fun PetApi.findPetsByStatus(status: FindPetsByStatusParamStatus): List<Pet> =
+public suspend fun PetAPI.findPetsByStatus(status: FindPetsByStatusParamStatus): List<Pet> =
     this.findPetsByStatus(status = status, options = RequestOptions())
 
 /** GET /pet/findByStatus */
-public suspend fun PetApi.findPetsByStatusWithResponse(status: FindPetsByStatusParamStatus): Pair<List<Pet>, Response> =
+public suspend fun PetAPI.findPetsByStatusWithResponse(status: FindPetsByStatusParamStatus): APIResult<List<Pet>> =
     this.findPetsByStatusWithResponse(status = status, options = RequestOptions())
 
 /** GET /pet/findByTags */
-public suspend fun PetApi.findPetsByTags(tags: List<String>): List<Pet> = this.findPetsByTags(tags = tags, options = RequestOptions())
+public suspend fun PetAPI.findPetsByTags(tags: List<String>): List<Pet> = this.findPetsByTags(tags = tags, options = RequestOptions())
 
 /** GET /pet/findByTags */
-public suspend fun PetApi.findPetsByTagsWithResponse(tags: List<String>): Pair<List<Pet>, Response> =
+public suspend fun PetAPI.findPetsByTagsWithResponse(tags: List<String>): APIResult<List<Pet>> =
     this.findPetsByTagsWithResponse(tags = tags, options = RequestOptions())
 
 /** GET /pet/{petId} */
-public suspend fun PetApi.getPetById(petId: Long): Pet = this.getPetById(petId = petId, options = RequestOptions())
+public suspend fun PetAPI.getPetById(petId: Long): Pet = this.getPetById(petId = petId, options = RequestOptions())
 
 /** GET /pet/{petId} */
-public suspend fun PetApi.getPetByIdWithResponse(petId: Long): Pair<Pet, Response> =
+public suspend fun PetAPI.getPetByIdWithResponse(petId: Long): APIResult<Pet> =
     this.getPetByIdWithResponse(petId = petId, options = RequestOptions())
 
 /** POST /pet/{petId} */
-public suspend fun PetApi.updatePetWithForm(
+public suspend fun PetAPI.updatePetWithForm(
     petId: Long,
     name: String? = null,
     status: String? = null,
 ): Pet = this.updatePetWithForm(petId = petId, name = name, status = status, options = RequestOptions())
 
 /** POST /pet/{petId} */
-public suspend fun PetApi.updatePetWithFormWithResponse(
+public suspend fun PetAPI.updatePetWithFormWithResponse(
     petId: Long,
     name: String? = null,
     status: String? = null,
-): Pair<Pet, Response> = this.updatePetWithFormWithResponse(petId = petId, name = name, status = status, options = RequestOptions())
+): APIResult<Pet> = this.updatePetWithFormWithResponse(petId = petId, name = name, status = status, options = RequestOptions())
 
 /** DELETE /pet/{petId} */
-public suspend fun PetApi.deletePet(
+public suspend fun PetAPI.deletePet(
     petId: Long,
     apiKey: String? = null,
 ) {
@@ -66,28 +65,28 @@ public suspend fun PetApi.deletePet(
 }
 
 /** DELETE /pet/{petId} */
-public suspend fun PetApi.deletePetWithResponse(
+public suspend fun PetAPI.deletePetWithResponse(
     petId: Long,
     apiKey: String? = null,
 ): Response = this.deletePetWithResponse(petId = petId, apiKey = apiKey, options = RequestOptions())
 
 /** POST /pet/{petId}/uploadImage */
-public suspend fun PetApi.uploadFile(
+public suspend fun PetAPI.uploadFile(
     petId: Long,
     additionalMetadata: String? = null,
     body: ByteArray,
 ): ApiResponse = this.uploadFile(petId = petId, additionalMetadata = additionalMetadata, body = body, options = RequestOptions())
 
 /** POST /pet/{petId}/uploadImage */
-public suspend fun PetApi.uploadFileWithResponse(
+public suspend fun PetAPI.uploadFileWithResponse(
     petId: Long,
     additionalMetadata: String? = null,
     body: ByteArray,
-): Pair<ApiResponse, Response> =
+): APIResult<ApiResponse> =
     this.uploadFileWithResponse(petId = petId, additionalMetadata = additionalMetadata, body = body, options = RequestOptions())
 
 /** POST /pet/{petId}/uploadDocument */
-public suspend fun PetApi.uploadPetDocument(
+public suspend fun PetAPI.uploadPetDocument(
     petId: Long,
     file: ByteArray,
     title: String? = null,
@@ -95,17 +94,17 @@ public suspend fun PetApi.uploadPetDocument(
 ): ApiResponse = this.uploadPetDocument(petId = petId, file = file, title = title, description = description, options = RequestOptions())
 
 /** POST /pet/{petId}/uploadDocument */
-public suspend fun PetApi.uploadPetDocumentWithResponse(
+public suspend fun PetAPI.uploadPetDocumentWithResponse(
     petId: Long,
     file: ByteArray,
     title: String? = null,
     description: String? = null,
-): Pair<ApiResponse, Response> =
+): APIResult<ApiResponse> =
     this.uploadPetDocumentWithResponse(petId = petId, file = file, title = title, description = description, options = RequestOptions())
 
 /** POST /tags */
-public suspend fun PetApi.submitTags(body: SubmitTagsBody): SubmitTagsResponse = this.submitTags(body = body, options = RequestOptions())
+public suspend fun PetAPI.submitTags(body: SubmitTagsBody): SubmitTagsResponse = this.submitTags(body = body, options = RequestOptions())
 
 /** POST /tags */
-public suspend fun PetApi.submitTagsWithResponse(body: SubmitTagsBody): Pair<SubmitTagsResponse, Response> =
+public suspend fun PetAPI.submitTagsWithResponse(body: SubmitTagsBody): APIResult<SubmitTagsResponse> =
     this.submitTagsWithResponse(body = body, options = RequestOptions())

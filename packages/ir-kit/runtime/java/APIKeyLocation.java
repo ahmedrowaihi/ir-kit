@@ -1,6 +1,6 @@
 package dev.irkit.runtime;
 
-public enum ApiKeyLocation {
+public enum APIKeyLocation {
   HEADER,
   QUERY,
   COOKIE

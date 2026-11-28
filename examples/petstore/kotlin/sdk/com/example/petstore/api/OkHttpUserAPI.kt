@@ -11,9 +11,9 @@ import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
 
-public class OkHttpUserApi(
+public class OkHttpUserAPI(
     public val client: APIClient,
-) : UserApi {
+) : UserAPI {
     /** POST /user */
     public override suspend fun createUser(
         body: User,
@@ -45,7 +45,7 @@ public class OkHttpUserApi(
     public override suspend fun createUserWithResponse(
         body: User,
         options: RequestOptions,
-    ): Pair<User, Response> {
+    ): APIResult<User> {
         val client = options.client ?: this.client
         val baseUrl = options.baseUrl ?: client.baseUrl
         var urlBuilder = baseUrl.newBuilder()
@@ -100,7 +100,7 @@ public class OkHttpUserApi(
     public override suspend fun createUsersWithListInputWithResponse(
         body: List<User>,
         options: RequestOptions,
-    ): Pair<User, Response> {
+    ): APIResult<User> {
         val client = options.client ?: this.client
         val baseUrl = options.baseUrl ?: client.baseUrl
         var urlBuilder = baseUrl.newBuilder()
@@ -158,7 +158,7 @@ public class OkHttpUserApi(
         username: String?,
         password: String?,
         options: RequestOptions,
-    ): Pair<String, Response> {
+    ): APIResult<String> {
         val client = options.client ?: this.client
         val baseUrl = options.baseUrl ?: client.baseUrl
         var urlBuilder = baseUrl.newBuilder()
@@ -254,7 +254,7 @@ public class OkHttpUserApi(
     public override suspend fun getUserByNameWithResponse(
         username: String,
         options: RequestOptions,
-    ): Pair<User, Response> {
+    ): APIResult<User> {
         val client = options.client ?: this.client
         val baseUrl = options.baseUrl ?: client.baseUrl
         var urlBuilder = baseUrl.newBuilder()
@@ -408,7 +408,7 @@ public class OkHttpUserApi(
     public override suspend fun updateProfileWithResponse(
         body: UpdateProfileBody,
         options: RequestOptions,
-    ): Pair<UpdateProfileResponse, Response> {
+    ): APIResult<UpdateProfileResponse> {
         val client = options.client ?: this.client
         val baseUrl = options.baseUrl ?: client.baseUrl
         var urlBuilder = baseUrl.newBuilder()

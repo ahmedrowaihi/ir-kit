@@ -60,23 +60,23 @@ For each tag the generator emits:
 - `class OkHttp<Tag>Api(client: APIClient) : <Tag>Api` with the wire impl
 
 ```kotlin
-public interface PetApi {
+public interface PetAPI {
     /** GET /pet/{petId} */
     public suspend fun getPetById(petId: Long, options: RequestOptions): Pet
-    public suspend fun getPetByIdWithResponse(petId: Long, options: RequestOptions): Pair<Pet, Response>
+    public suspend fun getPetByIdWithResponse(petId: Long, options: RequestOptions): APIResult<Pet>
     // …
 }
 
-public suspend fun PetApi.getPetById(petId: Long): Pet =
+public suspend fun PetAPI.getPetById(petId: Long): Pet =
     getPetById(petId = petId, options = RequestOptions())
 
-public class OkHttpPetApi(public val client: APIClient) : PetApi {
+public class OkHttpPetAPI(public val client: APIClient) : PetAPI {
     public override suspend fun getPetById(petId: Long, options: RequestOptions): Pet { /* … */ }
     // …
 }
 ```
 
-Every operation also emits a sibling `*WithResponse` overload that returns `Pair<T, Response>` — for callers that need response headers (pagination cursors, `ETag`, rate limits). Void-returning operations get `*WithResponse(): Response` instead.
+Every operation also emits a sibling `*WithResponse` overload that returns `APIResult<T>` (`body` + `response`) — for callers that need response headers (pagination cursors, `ETag`, rate limits). Void-returning operations get `*WithResponse(): Response` instead.
 
 ### Per-call control via `RequestOptions`
 
@@ -198,9 +198,9 @@ generate({
 sdk-kotlin/
 ├── com/example/petstore/
 │   ├── api/
-│   │   ├── PetApi.kt                  # interface
-│   │   ├── PetApiExtensions.kt        # convenience overloads (no-options)
-│   │   ├── OkHttpPetApi.kt            # impl class
+│   │   ├── PetAPI.kt                  # interface
+│   │   ├── PetAPIExtensions.kt        # convenience overloads (no-options)
+│   │   ├── OkHttpPetAPI.kt            # impl class
 │   │   ├── APIClient.kt               # runtime helper (transport, dispatch, decode)
 │   │   ├── APIInterceptors.kt         # interceptor pipeline
 │   │   ├── APIError.kt                # typed errors

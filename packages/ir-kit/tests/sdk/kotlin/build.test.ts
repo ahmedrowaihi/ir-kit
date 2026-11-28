@@ -83,8 +83,8 @@ describe("buildKotlinProject", () => {
     );
     const paths = files.map((f) => f.path);
     assert.ok(paths.includes("com/example/api/models/User.kt"));
-    assert.ok(paths.includes("com/example/api/api/UsersApi.kt"));
-    assert.ok(paths.includes("com/example/api/api/OkHttpUsersApi.kt"));
+    assert.ok(paths.includes("com/example/api/api/UsersAPI.kt"));
+    assert.ok(paths.includes("com/example/api/api/OkHttpUsersAPI.kt"));
   });
 
   it("collapses extension funs that share a receiver into one file", () => {
@@ -107,13 +107,13 @@ describe("buildKotlinProject", () => {
     const { decls } = operationsToDecls(m.paths);
     const files = buildKotlinProject(decls, { packageName: "com.example.api" });
     const extFile = files.find(
-      (f) => f.path === "com/example/api/api/UsersApiExtensions.kt",
+      (f) => f.path === "com/example/api/api/UsersAPIExtensions.kt",
     );
     assert.ok(extFile, "expected extension fun bundle file");
     // Both convenience overloads + their *WithResponse companions live in
     // the same file.
-    assert.match(extFile!.content, /fun UsersApi\.listUsers\(/);
-    assert.match(extFile!.content, /fun UsersApi\.createUser\(/);
+    assert.match(extFile!.content, /fun UsersAPI\.listUsers\(/);
+    assert.match(extFile!.content, /fun UsersAPI\.createUser\(/);
   });
 
   it("flat layout: everything under <pkg>/", () => {

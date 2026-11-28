@@ -80,8 +80,8 @@ func readWithCustomHeader(id: Int64, traceId: String) async throws -> Pet {
 }
 
 func readWithHeaders(id: Int64) async throws -> (Pet, [AnyHashable: Any]) {
-    let (pet, response) = try await API.pets.getPetByIdWithResponse(petId: id)
-    return (pet, response.allHeaderFields)
+    let result = try await API.pets.getPetByIdWithResponse(petId: id)
+    return (result.body, result.response.allHeaderFields)
 }
 
 func readWithTimeout(id: Int64, seconds: TimeInterval) async throws -> Pet {

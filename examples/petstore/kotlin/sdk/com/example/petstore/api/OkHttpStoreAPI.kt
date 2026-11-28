@@ -12,9 +12,9 @@ import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
 
-public class OkHttpStoreApi(
+public class OkHttpStoreAPI(
     public val client: APIClient,
-) : StoreApi {
+) : StoreAPI {
     /** GET /store/inventory */
     public override suspend fun getInventory(options: RequestOptions): Map<String, Int> {
         val client = options.client ?: this.client
@@ -44,7 +44,7 @@ public class OkHttpStoreApi(
     }
 
     /** GET /store/inventory */
-    public override suspend fun getInventoryWithResponse(options: RequestOptions): Pair<Map<String, Int>, Response> {
+    public override suspend fun getInventoryWithResponse(options: RequestOptions): APIResult<Map<String, Int>> {
         val client = options.client ?: this.client
         val baseUrl = options.baseUrl ?: client.baseUrl
         var urlBuilder = baseUrl.newBuilder()
@@ -103,7 +103,7 @@ public class OkHttpStoreApi(
     public override suspend fun placeOrderWithResponse(
         body: Order,
         options: RequestOptions,
-    ): Pair<Order, Response> {
+    ): APIResult<Order> {
         val client = options.client ?: this.client
         val baseUrl = options.baseUrl ?: client.baseUrl
         var urlBuilder = baseUrl.newBuilder()
@@ -158,7 +158,7 @@ public class OkHttpStoreApi(
     public override suspend fun getOrderByIdWithResponse(
         orderId: Long,
         options: RequestOptions,
-    ): Pair<Order, Response> {
+    ): APIResult<Order> {
         val client = options.client ?: this.client
         val baseUrl = options.baseUrl ?: client.baseUrl
         var urlBuilder = baseUrl.newBuilder()
@@ -261,7 +261,7 @@ public class OkHttpStoreApi(
     public override suspend fun createShapeWithResponse(
         body: CreateShapeBody,
         options: RequestOptions,
-    ): Pair<CreateShapeResponse, Response> {
+    ): APIResult<CreateShapeResponse> {
         val client = options.client ?: this.client
         val baseUrl = options.baseUrl ?: client.baseUrl
         var urlBuilder = baseUrl.newBuilder()

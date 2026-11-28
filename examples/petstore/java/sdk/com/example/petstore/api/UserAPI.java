@@ -3,11 +3,11 @@ package com.example.petstore.api;
 import com.example.petstore.model.UpdateProfileBody;
 import com.example.petstore.model.UpdateProfileResponse;
 import com.example.petstore.model.User;
-import com.example.petstore.runtime.ApiResult;
+import com.example.petstore.runtime.APIResult;
 import com.example.petstore.runtime.RequestOptions;
 import java.util.List;
 
-public interface UserApi {
+public interface UserAPI {
   // POST /user
   User createUser(User body, RequestOptions options);
 
@@ -16,9 +16,9 @@ public interface UserApi {
   }
 
   // POST /user
-  ApiResult<User> createUserWithResponse(User body, RequestOptions options);
+  APIResult<User> createUserWithResponse(User body, RequestOptions options);
 
-  default ApiResult<User> createUserWithResponse(User body) {
+  default APIResult<User> createUserWithResponse(User body) {
     return this.createUserWithResponse(body, RequestOptions.defaults());
   }
 
@@ -30,9 +30,9 @@ public interface UserApi {
   }
 
   // POST /user/createWithList
-  ApiResult<User> createUsersWithListInputWithResponse(List<User> body, RequestOptions options);
+  APIResult<User> createUsersWithListInputWithResponse(List<User> body, RequestOptions options);
 
-  default ApiResult<User> createUsersWithListInputWithResponse(List<User> body) {
+  default APIResult<User> createUsersWithListInputWithResponse(List<User> body) {
     return this.createUsersWithListInputWithResponse(body, RequestOptions.defaults());
   }
 
@@ -48,13 +48,13 @@ public interface UserApi {
   }
 
   // GET /user/login
-  ApiResult<String> loginUserWithResponse(String username, String password, RequestOptions options);
+  APIResult<String> loginUserWithResponse(String username, String password, RequestOptions options);
 
-  default ApiResult<String> loginUserWithResponse(String username, String password) {
+  default APIResult<String> loginUserWithResponse(String username, String password) {
     return this.loginUserWithResponse(username, password, RequestOptions.defaults());
   }
 
-  default ApiResult<String> loginUserWithResponse() {
+  default APIResult<String> loginUserWithResponse() {
     return this.loginUserWithResponse(null, null, RequestOptions.defaults());
   }
 
@@ -66,9 +66,9 @@ public interface UserApi {
   }
 
   // GET /user/logout
-  ApiResult<Void> logoutUserWithResponse(RequestOptions options);
+  APIResult<Void> logoutUserWithResponse(RequestOptions options);
 
-  default ApiResult<Void> logoutUserWithResponse() {
+  default APIResult<Void> logoutUserWithResponse() {
     return this.logoutUserWithResponse(RequestOptions.defaults());
   }
 
@@ -80,9 +80,9 @@ public interface UserApi {
   }
 
   // GET /user/{username}
-  ApiResult<User> getUserByNameWithResponse(String username, RequestOptions options);
+  APIResult<User> getUserByNameWithResponse(String username, RequestOptions options);
 
-  default ApiResult<User> getUserByNameWithResponse(String username) {
+  default APIResult<User> getUserByNameWithResponse(String username) {
     return this.getUserByNameWithResponse(username, RequestOptions.defaults());
   }
 
@@ -94,9 +94,9 @@ public interface UserApi {
   }
 
   // PUT /user/{username}
-  ApiResult<Void> updateUserWithResponse(String username, User body, RequestOptions options);
+  APIResult<Void> updateUserWithResponse(String username, User body, RequestOptions options);
 
-  default ApiResult<Void> updateUserWithResponse(String username, User body) {
+  default APIResult<Void> updateUserWithResponse(String username, User body) {
     return this.updateUserWithResponse(username, body, RequestOptions.defaults());
   }
 
@@ -108,9 +108,9 @@ public interface UserApi {
   }
 
   // DELETE /user/{username}
-  ApiResult<Void> deleteUserWithResponse(String username, RequestOptions options);
+  APIResult<Void> deleteUserWithResponse(String username, RequestOptions options);
 
-  default ApiResult<Void> deleteUserWithResponse(String username) {
+  default APIResult<Void> deleteUserWithResponse(String username) {
     return this.deleteUserWithResponse(username, RequestOptions.defaults());
   }
 
@@ -122,10 +122,10 @@ public interface UserApi {
   }
 
   // POST /profile
-  ApiResult<UpdateProfileResponse> updateProfileWithResponse(
+  APIResult<UpdateProfileResponse> updateProfileWithResponse(
       UpdateProfileBody body, RequestOptions options);
 
-  default ApiResult<UpdateProfileResponse> updateProfileWithResponse(UpdateProfileBody body) {
+  default APIResult<UpdateProfileResponse> updateProfileWithResponse(UpdateProfileBody body) {
     return this.updateProfileWithResponse(body, RequestOptions.defaults());
   }
 }

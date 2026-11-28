@@ -11,7 +11,7 @@ import java.util.function.BiConsumer;
 import java.util.function.UnaryOperator;
 
 public record RequestOptions(
-    ApiClient client,
+    APIClient client,
     URI baseUri,
     Duration timeout,
     Map<String, String> headers,
@@ -23,7 +23,7 @@ public record RequestOptions(
     return new RequestOptions(null, null, null, Map.of(), List.of(), null, null);
   }
 
-  public RequestOptions withClient(ApiClient client) {
+  public RequestOptions withClient(APIClient client) {
     return new RequestOptions(
         client,
         baseUri,

@@ -7,6 +7,7 @@
  */
 export { apiClientDecl, apiInterceptorsDecl } from "./api-client.js";
 export { apiErrorEnum } from "./api-error.js";
+export { apiResultDecl } from "./api-result.js";
 export { authDecls } from "./auth.js";
 export { jsonValueDecl } from "./json-value.js";
 export { multipartFormBodyDecl } from "./multipart.js";

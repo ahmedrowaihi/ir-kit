@@ -68,6 +68,7 @@ const OPERATION_LOCALS: ReadonlySet<string> = new Set([
 const RESERVED_TYPE_NAMES: ReadonlySet<string> = new Set([
   "APIClient",
   "APIError",
+  "APIResult",
   "APIInterceptors",
   "APIKeyLocation",
   "Any",

@@ -802,9 +802,12 @@ describe("operations (IR-driven)", () => {
     // WithResponse companion bundles the case with httpResponse.
     assert.match(
       flat(out),
-      /func submitJobWithResponse\([\s\S]+?\) async throws -> \(SubmitJobResponse, HTTPURLResponse\)/,
+      /func submitJobWithResponse\([\s\S]+?\) async throws -> APIResult<SubmitJobResponse>/,
     );
-    assert.match(flat(out), /return \(\.status200\(value\), httpResponse\)/);
+    assert.match(
+      flat(out),
+      /return APIResult\(body: \.status200\(value\), response: httpResponse\)/,
+    );
   });
 
   it("emits *WithResponse overloads exposing HTTPURLResponse alongside the body", () => {
@@ -860,10 +863,10 @@ describe("operations (IR-driven)", () => {
         ),
       }),
     );
-    // Decodable variant — pairs the body with HTTPURLResponse.
+    // Decodable variant — wraps the body and HTTPURLResponse in APIResult.
     assert.match(
       flat(out),
-      /func getUserWithResponse\([\s\S]+?\) async throws -> \(User, HTTPURLResponse\)/,
+      /func getUserWithResponse\([\s\S]+?\) async throws -> APIResult<User>/,
     );
     // Void variant — returns just HTTPURLResponse.
     assert.match(
@@ -882,7 +885,7 @@ describe("operations (IR-driven)", () => {
     // APIClient ships both variants of executeWithResponse.
     assert.match(
       flat(out),
-      /public func executeWithResponse<T: Decodable>\([\s\S]+?\) async throws -> \(T, HTTPURLResponse\)/,
+      /public func executeWithResponse<T: Decodable>\([\s\S]+?\) async throws -> APIResult<T>/,
     );
     assert.match(
       flat(out),

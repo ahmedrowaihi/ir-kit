@@ -339,7 +339,12 @@ function executeFn(decodable: boolean, withResponse: boolean): SwFun {
       withResponse
         ? [
             swLet("value", decode),
-            swReturn(swTuple([swIdent("value"), swIdent("httpResponse")])),
+            swReturn(
+              swCall(swIdent("APIResult"), [
+                swArg(swIdent("value"), "body"),
+                swArg(swIdent("httpResponse"), "response"),
+              ]),
+            ),
           ]
         : [swReturn(decode)],
       [
@@ -380,7 +385,7 @@ function executeFn(decodable: boolean, withResponse: boolean): SwFun {
     ],
     returnType: decodable
       ? withResponse
-        ? swTupleType([T, swRef("HTTPURLResponse")])
+        ? swRef("APIResult", [T])
         : T
       : swRef(withResponse ? "HTTPURLResponse" : "Void"),
     body: decodable ? decodableBody : voidBody,

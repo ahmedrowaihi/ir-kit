@@ -6,12 +6,12 @@ import com.example.petstore.models.Order
 import com.example.petstore.models.SubmitMeasurementBody
 import okhttp3.Response
 
-public interface StoreApi {
+public interface StoreAPI {
     /** GET /store/inventory */
     suspend fun getInventory(options: RequestOptions): Map<String, Int>
 
     /** GET /store/inventory */
-    suspend fun getInventoryWithResponse(options: RequestOptions): Pair<Map<String, Int>, Response>
+    suspend fun getInventoryWithResponse(options: RequestOptions): APIResult<Map<String, Int>>
 
     /** POST /store/order */
     suspend fun placeOrder(
@@ -23,7 +23,7 @@ public interface StoreApi {
     suspend fun placeOrderWithResponse(
         body: Order,
         options: RequestOptions,
-    ): Pair<Order, Response>
+    ): APIResult<Order>
 
     /** GET /store/order/{orderId} */
     suspend fun getOrderById(
@@ -35,7 +35,7 @@ public interface StoreApi {
     suspend fun getOrderByIdWithResponse(
         orderId: Long,
         options: RequestOptions,
-    ): Pair<Order, Response>
+    ): APIResult<Order>
 
     /** DELETE /store/order/{orderId} */
     suspend fun deleteOrder(
@@ -59,7 +59,7 @@ public interface StoreApi {
     suspend fun createShapeWithResponse(
         body: CreateShapeBody,
         options: RequestOptions,
-    ): Pair<CreateShapeResponse, Response>
+    ): APIResult<CreateShapeResponse>
 
     /** POST /measurements */
     suspend fun submitMeasurement(
