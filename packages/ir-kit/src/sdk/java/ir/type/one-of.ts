@@ -19,10 +19,9 @@ import {
 
 /**
  * Build every oneOf type emitted by `javaOps.emitUnion` as a sealed
- * interface. When every branch is a generated record, the records
- * implement the interface and Jackson picks the branch from
- * `@JsonTypeInfo` (the discriminator, or deduction from the fields).
- * Otherwise every branch gets a nested `<Name>Value` wrapper record and a
+ * interface. When the union has a discriminator and every branch is a
+ * generated record, the records implement the interface and Jackson picks
+ * the branch from `@JsonTypeInfo`. Otherwise every branch gets a nested `<Name>Value` wrapper record and a
  * `@JsonCreator` that decodes through the runtime `OneOf`.
  */
 export function finalizeOneOfs(emitted: ReadonlyArray<JEmitted>): JEmitted[] {
@@ -39,7 +38,9 @@ export function finalizeOneOfs(emitted: ReadonlyArray<JEmitted>): JEmitted[] {
       const cls = className(v.type);
       return cls !== undefined && records.has(cls);
     });
-    if (!allRecords) return wrapped(name, oneOf);
+    if (!allRecords || oneOf.discriminator === undefined) {
+      return wrapped(name, oneOf);
+    }
     for (const v of oneOf.variants) {
       const cls = className(v.type)!;
       parents.set(cls, [...(parents.get(cls) ?? []), name]);
@@ -49,7 +50,7 @@ export function finalizeOneOfs(emitted: ReadonlyArray<JEmitted>): JEmitted[] {
         name,
         methods: [],
         permits: oneOf.variants.map((v) => className(v.type)!),
-        annotations: typeInfo(oneOf),
+        annotations: typeInfo({ ...oneOf, discriminator: oneOf.discriminator }),
       }),
       oneOf: {
         ...oneOf,
@@ -73,22 +74,19 @@ export function finalizeOneOfs(emitted: ReadonlyArray<JEmitted>): JEmitted[] {
   });
 }
 
-function typeInfo(oneOf: JOneOf) {
+function typeInfo(oneOf: JOneOf & { discriminator: string }) {
   const subtypes = oneOf.variants.map((v) => {
     const cls = `${className(v.type)}.class`;
     return v.tag === undefined
       ? `@JsonSubTypes.Type(${cls})`
       : `@JsonSubTypes.Type(value = ${cls}, name = ${JSON.stringify(v.tag)})`;
   });
-  const info =
-    oneOf.discriminator === undefined
-      ? ["use = JsonTypeInfo.Id.DEDUCTION"]
-      : [
-          "use = JsonTypeInfo.Id.NAME",
-          "include = JsonTypeInfo.As.EXISTING_PROPERTY",
-          `property = ${JSON.stringify(oneOf.discriminator)}`,
-          "visible = true",
-        ];
+  const info = [
+    "use = JsonTypeInfo.Id.NAME",
+    "include = JsonTypeInfo.As.EXISTING_PROPERTY",
+    `property = ${JSON.stringify(oneOf.discriminator)}`,
+    "visible = true",
+  ];
   // Laid out the way google-java-format wraps a top-level annotation.
   const fits = (args: string) => `@JsonSubTypes(${args})`.length <= 100;
   const infoArgs = info.join(", ");
