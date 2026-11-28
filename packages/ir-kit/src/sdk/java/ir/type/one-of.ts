@@ -82,16 +82,26 @@ function typeInfo(oneOf: JOneOf) {
   });
   const info =
     oneOf.discriminator === undefined
-      ? [jIdent("use = JsonTypeInfo.Id.DEDUCTION")]
+      ? ["use = JsonTypeInfo.Id.DEDUCTION"]
       : [
-          jIdent("use = JsonTypeInfo.Id.NAME"),
-          jIdent("include = JsonTypeInfo.As.EXISTING_PROPERTY"),
-          jIdent(`property = ${JSON.stringify(oneOf.discriminator)}`),
-          jIdent("visible = true"),
+          "use = JsonTypeInfo.Id.NAME",
+          "include = JsonTypeInfo.As.EXISTING_PROPERTY",
+          `property = ${JSON.stringify(oneOf.discriminator)}`,
+          "visible = true",
         ];
+  // Laid out the way google-java-format wraps a top-level annotation.
+  const fits = (args: string) => `@JsonSubTypes(${args})`.length <= 100;
+  const infoArgs = info.join(", ");
+  const subtypeList = `{${subtypes.join(", ")}}`;
   return [
-    jAnnotation("JsonTypeInfo", info),
-    jAnnotation("JsonSubTypes", [jIdent(`{${subtypes.join(", ")}}`)]),
+    jAnnotation("JsonTypeInfo", [
+      jIdent(fits(infoArgs) ? infoArgs : `\n    ${info.join(",\n    ")}`),
+    ]),
+    jAnnotation("JsonSubTypes", [
+      jIdent(
+        fits(subtypeList) ? subtypeList : `{\n  ${subtypes.join(",\n  ")}\n}`,
+      ),
+    ]),
   ];
 }
 
