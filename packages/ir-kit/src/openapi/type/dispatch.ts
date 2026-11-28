@@ -149,8 +149,9 @@ function emitUnionDecl<T, D>(
   const branches = unionBranches(schema);
   const tags = new Map<string, string>();
   const mapping = schema.discriminator?.mapping ?? {};
+  // Mapping values may be refs or bare schema names; key both by schema name.
   for (const [tag, ref] of Object.entries(mapping)) {
-    if (!tags.has(ref)) tags.set(ref, tag);
+    if (!tags.has(refName(ref))) tags.set(refName(ref), tag);
   }
   // A schema name is only its implicit tag when no mapping claims that value.
   const implicitTag = (ref: string) => {
@@ -165,7 +166,7 @@ function emitUnionDecl<T, D>(
     taken.add(variantName);
     const tag =
       schema.discriminator && branch.$ref
-        ? (tags.get(branch.$ref) ?? implicitTag(branch.$ref))
+        ? (tags.get(refName(branch.$ref)) ?? implicitTag(branch.$ref))
         : undefined;
     const type = dispatch(branch, {
       ...ctx,
