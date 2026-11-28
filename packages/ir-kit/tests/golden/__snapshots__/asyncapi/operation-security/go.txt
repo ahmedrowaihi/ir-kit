@@ -44,6 +44,7 @@ const (
 # request_options.go
 type RequestOptions struct {
 func (opts RequestOptions) applyTimeout(ctx context.Context) (context.Context, context.CancelFunc) {
+func optionsOf(options []RequestOptions) RequestOptions {
 # url_encoding.go
 var URLEncoding = urlEncoding{}
 type urlEncoding struct{}

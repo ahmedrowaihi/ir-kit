@@ -16,7 +16,7 @@ Generated output is committed, so a generator change shows up as a diff in the P
 | `go/` | `sdk/` (with `go.mod`) | `example/`: a Go module that depends on `../sdk` through `replace` |
 | `kotlin/` | `sdk/` | `example/` plus the Gradle files: `gradle :example:run` |
 | `swift/` | `sdk/` (with `Package.swift`) | `example/`: a SwiftPM app, `swift run PetstoreApp` |
-| `java/` | `sdk/` | none |
+| `java/` | `sdk/` | `example/` plus `build.gradle.kts`: `gradle run` |
 | `typescript/` | `sdk/` | `example/src/main.ts` |
 | `k6/` | `gen/` (typed client, faker data, spec snapshot) | `loadtest.ts`, `run.mjs` |
 | `events/` | `generated/` (types, topology, event map, dispatch, AMQP bindings) | `producer.ts`, `consumer.ts`, `docker-compose.yml` |

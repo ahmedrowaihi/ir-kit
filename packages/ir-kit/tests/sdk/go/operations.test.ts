@@ -47,7 +47,7 @@ describe("operationsToDecls", () => {
     assert.match(out, /type +UsersAPI +interface +\{/);
     assert.match(
       out,
-      /GetUser\(ctx +context\.Context, +id +string, +opts +RequestOptions\) +\(\*GetUserResponse, +error\)/,
+      /GetUser\(ctx +context\.Context, +id +string, +options +\.\.\.RequestOptions\) +\(\*GetUserResponse, +error\)/,
     );
     assert.match(
       out,
@@ -86,12 +86,12 @@ describe("operationsToDecls", () => {
     );
   });
 
-  it("ctx is the first param, opts the last", () => {
+  it("ctx is the first param, options the last", () => {
     const m = ir(getUserSpec);
     const { decls } = operationsToDecls(m.paths);
     const iface = decls.find((d) => d.kind === "interface")!;
     const out = printDecl(iface);
-    assert.match(out, /GetUser\(ctx +context\.Context.+opts +RequestOptions\)/);
+    assert.match(out, /GetUser\(ctx +context\.Context.+options +\.\.\.RequestOptions\)/);
   });
 
   it("path templating: addPathSegment-equivalent via path.Join", () => {
@@ -125,11 +125,11 @@ describe("operationsToDecls", () => {
     // No return type means just `error` / `(*http.Response, error)`.
     assert.match(
       out,
-      /Ping\(ctx +context\.Context, +opts +RequestOptions\) +error/,
+      /Ping\(ctx +context\.Context, +options +\.\.\.RequestOptions\) +error/,
     );
     assert.match(
       out,
-      /PingWithResponse\(ctx +context\.Context, +opts +RequestOptions\) +\(\*http\.Response, +error\)/,
+      /PingWithResponse\(ctx +context\.Context, +options +\.\.\.RequestOptions\) +\(\*http\.Response, +error\)/,
     );
   });
 

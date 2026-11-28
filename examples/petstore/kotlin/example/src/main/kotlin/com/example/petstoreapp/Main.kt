@@ -50,7 +50,7 @@ suspend fun update(pet: Pet): Pet =
     Api.pets.updatePet(body = pet)
 
 suspend fun delete(id: Long) {
-    Api.pets.deletePet(petId = id, apiKey = null)
+    Api.pets.deletePet(petId = id)
 }
 
 suspend fun listAvailable(): List<Pet> =
@@ -69,12 +69,7 @@ fun configureApiKey(key: String) {
 }
 
 suspend fun uploadDocument(petId: Long, file: ByteArray): ApiResponse =
-    Api.pets.uploadPetDocument(
-        petId = petId,
-        file = file,
-        title = null,
-        description = null,
-    )
+    Api.pets.uploadPetDocument(petId = petId, file = file)
 
 suspend fun readWithErrorHandling(id: Long) {
     try {

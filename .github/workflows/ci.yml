@@ -182,8 +182,8 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Lint generated example SDK
-        run: bash scripts/lint-java.sh examples/petstore/java/sdk
+      - name: Lint generated example SDK and app
+        run: bash scripts/lint-java.sh examples/petstore/java
 
       - name: Lint SDK runtime
         run: bash scripts/lint-java.sh packages/ir-kit/runtime/java

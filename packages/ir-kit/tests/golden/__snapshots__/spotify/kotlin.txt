@@ -140,14 +140,14 @@ public suspend fun PlayerApi.getTheUsersCurrentlyPlayingTrack(
 public suspend fun PlayerApi.getTheUsersCurrentlyPlayingTrackWithResponse(
 public suspend fun PlayerApi.getAUsersAvailableDevices(): GetAUsersAvailableDevicesResponse =
 public suspend fun PlayerApi.getAUsersAvailableDevicesWithResponse(): Pair<GetAUsersAvailableDevicesResponse, Response> =
-public suspend fun PlayerApi.skipUsersPlaybackToNextTrack(deviceId: String?) {
-public suspend fun PlayerApi.skipUsersPlaybackToNextTrackWithResponse(deviceId: String?): Response =
-public suspend fun PlayerApi.pauseAUsersPlayback(deviceId: String?) {
-public suspend fun PlayerApi.pauseAUsersPlaybackWithResponse(deviceId: String?): Response =
+public suspend fun PlayerApi.skipUsersPlaybackToNextTrack(deviceId: String? = null) {
+public suspend fun PlayerApi.skipUsersPlaybackToNextTrackWithResponse(deviceId: String? = null): Response =
+public suspend fun PlayerApi.pauseAUsersPlayback(deviceId: String? = null) {
+public suspend fun PlayerApi.pauseAUsersPlaybackWithResponse(deviceId: String? = null): Response =
 public suspend fun PlayerApi.startAUsersPlayback(
 public suspend fun PlayerApi.startAUsersPlaybackWithResponse(
-public suspend fun PlayerApi.skipUsersPlaybackToPreviousTrack(deviceId: String?) {
-public suspend fun PlayerApi.skipUsersPlaybackToPreviousTrackWithResponse(deviceId: String?): Response =
+public suspend fun PlayerApi.skipUsersPlaybackToPreviousTrack(deviceId: String? = null) {
+public suspend fun PlayerApi.skipUsersPlaybackToPreviousTrackWithResponse(deviceId: String? = null): Response =
 public suspend fun PlayerApi.getQueue(): QueueObject = this.getQueue(options = RequestOptions())
 public suspend fun PlayerApi.getQueueWithResponse(): Pair<QueueObject, Response> = this.getQueueWithResponse(options = RequestOptions())
 public suspend fun PlayerApi.addToQueue(
