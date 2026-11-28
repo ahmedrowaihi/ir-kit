@@ -90,6 +90,7 @@ func (a *NetHTTPUserAPI) CreateUser(ctx context.Context, body *User, opts Reques
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return Execute[*User](client, req, opts)
 }
 
@@ -129,6 +130,7 @@ func (a *NetHTTPUserAPI) CreateUserWithResponse(ctx context.Context, body *User,
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return ExecuteWithResponse[*User](client, req, opts)
 }
 
@@ -168,6 +170,7 @@ func (a *NetHTTPUserAPI) CreateUsersWithListInput(ctx context.Context, body *[]U
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return Execute[*User](client, req, opts)
 }
 
@@ -207,6 +210,7 @@ func (a *NetHTTPUserAPI) CreateUsersWithListInputWithResponse(ctx context.Contex
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return ExecuteWithResponse[*User](client, req, opts)
 }
 
@@ -242,6 +246,7 @@ func (a *NetHTTPUserAPI) LoginUser(ctx context.Context, username *string, passwo
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return Execute[string](client, req, opts)
 }
 
@@ -277,6 +282,7 @@ func (a *NetHTTPUserAPI) LoginUserWithResponse(ctx context.Context, username *st
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return ExecuteWithResponse[string](client, req, opts)
 }
 
@@ -308,6 +314,7 @@ func (a *NetHTTPUserAPI) LogoutUser(ctx context.Context, opts RequestOptions) (e
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return ExecuteUnit(client, req, opts)
 }
 
@@ -339,6 +346,7 @@ func (a *NetHTTPUserAPI) LogoutUserWithResponse(ctx context.Context, opts Reques
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return ExecuteUnitWithResponse(client, req, opts)
 }
 
@@ -370,6 +378,7 @@ func (a *NetHTTPUserAPI) GetUserByName(ctx context.Context, username string, opt
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return Execute[*User](client, req, opts)
 }
 
@@ -401,6 +410,7 @@ func (a *NetHTTPUserAPI) GetUserByNameWithResponse(ctx context.Context, username
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return ExecuteWithResponse[*User](client, req, opts)
 }
 
@@ -440,6 +450,7 @@ func (a *NetHTTPUserAPI) UpdateUser(ctx context.Context, username string, body *
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return ExecuteUnit(client, req, opts)
 }
 
@@ -479,6 +490,7 @@ func (a *NetHTTPUserAPI) UpdateUserWithResponse(ctx context.Context, username st
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return ExecuteUnitWithResponse(client, req, opts)
 }
 
@@ -510,6 +522,7 @@ func (a *NetHTTPUserAPI) DeleteUser(ctx context.Context, username string, opts R
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return ExecuteUnit(client, req, opts)
 }
 
@@ -541,6 +554,7 @@ func (a *NetHTTPUserAPI) DeleteUserWithResponse(ctx context.Context, username st
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return ExecuteUnitWithResponse(client, req, opts)
 }
 

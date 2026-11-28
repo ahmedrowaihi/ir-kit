@@ -82,6 +82,7 @@ func (a *NetHTTPStoreAPI) GetInventory(ctx context.Context, opts RequestOptions)
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return Execute[map[string]int32](client, req, opts)
 }
 
@@ -120,6 +121,7 @@ func (a *NetHTTPStoreAPI) GetInventoryWithResponse(ctx context.Context, opts Req
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return ExecuteWithResponse[map[string]int32](client, req, opts)
 }
 
@@ -159,6 +161,7 @@ func (a *NetHTTPStoreAPI) PlaceOrder(ctx context.Context, body *Order, opts Requ
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return Execute[*Order](client, req, opts)
 }
 
@@ -198,6 +201,7 @@ func (a *NetHTTPStoreAPI) PlaceOrderWithResponse(ctx context.Context, body *Orde
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return ExecuteWithResponse[*Order](client, req, opts)
 }
 
@@ -229,6 +233,7 @@ func (a *NetHTTPStoreAPI) GetOrderById(ctx context.Context, orderId int64, opts 
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return Execute[*Order](client, req, opts)
 }
 
@@ -260,6 +265,7 @@ func (a *NetHTTPStoreAPI) GetOrderByIdWithResponse(ctx context.Context, orderId 
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return ExecuteWithResponse[*Order](client, req, opts)
 }
 
@@ -291,6 +297,7 @@ func (a *NetHTTPStoreAPI) DeleteOrder(ctx context.Context, orderId int64, opts R
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return ExecuteUnit(client, req, opts)
 }
 
@@ -322,6 +329,7 @@ func (a *NetHTTPStoreAPI) DeleteOrderWithResponse(ctx context.Context, orderId i
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return ExecuteUnitWithResponse(client, req, opts)
 }
 

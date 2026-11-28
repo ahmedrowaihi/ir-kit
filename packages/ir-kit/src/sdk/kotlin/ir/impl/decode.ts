@@ -11,6 +11,7 @@ import {
   ktIntLit,
   ktMember,
   ktReturn,
+  ktStr,
   ktThrow,
   ktVal,
   ktWhen,
@@ -40,16 +41,33 @@ export function buildSendAndDecodeStmts(
 ): ReadonlyArray<KtStmt> {
   if (sig.responseCases.length > 0)
     return buildMultiResponseStmts(aliases, sig);
-  return buildSingleResponseStmts(sig.returnType, aliases);
+  return buildSingleResponseStmts(sig, aliases);
+}
+
+/** `errorTypes = mapOf(Pair("404", Error.serializer()), …)`, when any. */
+function errorTypesArg(
+  sig: OperationSignature,
+  aliases: SerializerAliases,
+): KtCallArg[] {
+  if (sig.errorTypes.length === 0) return [];
+  const pairs = sig.errorTypes.map(({ status, type }) =>
+    ktArg(
+      ktCall(ktIdent("Pair"), [
+        ktArg(ktStr(status)),
+        ktArg(serializerFor(type, aliases)),
+      ]),
+    ),
+  );
+  return [ktArg(ktCall(ktIdent("mapOf"), pairs), "errorTypes")];
 }
 
 // MARK: single-2xx
 
 function buildSingleResponseStmts(
-  returnType: KtType,
+  sig: OperationSignature,
   aliases: SerializerAliases,
 ): ReadonlyArray<KtStmt> {
-  const dispatch = classifyReturn(returnType);
+  const dispatch = classifyReturn(sig.returnType);
   const callee = ktMember(ktIdent("client"), dispatch.method);
   const args: KtCallArg[] = [
     ktArg(ktCall(ktMember(ktIdent("builder"), "build"), [])),
@@ -76,6 +94,7 @@ function buildSingleResponseStmts(
       ),
     );
   }
+  args.push(...errorTypesArg(sig, aliases));
   const call = ktCall(callee, args);
   return dispatch.discardResult ? [ktExprStmt(call)] : [ktReturn(call)];
 }
@@ -145,6 +164,7 @@ function buildMultiResponseStmts(
       ktMember(ktIdent("options"), "responseTransformer"),
       "responseTransformer",
     ),
+    ...errorTypesArg(sig, aliases),
   ];
   return [
     ktVal("raw", ktCall(ktMember(ktIdent("client"), "executeRaw"), args)),

@@ -2,6 +2,7 @@ package dev.irkit.runtime
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.DeserializationStrategy
 import kotlinx.serialization.json.Json
 import okhttp3.HttpUrl
 import okhttp3.OkHttpClient
@@ -39,13 +40,14 @@ public class APIClient(
 ) {
     public suspend fun <T> execute(
         request: Request,
-        deserializer: kotlinx.serialization.DeserializationStrategy<T>,
+        deserializer: DeserializationStrategy<T>,
         timeout: Long? = null,
         extraInterceptors: List<suspend (Request) -> Request> = emptyList(),
         responseValidator: (suspend (ByteArray, Response) -> Unit)? = null,
         responseTransformer: (suspend (ByteArray) -> ByteArray)? = null,
+        errorTypes: Map<String, DeserializationStrategy<*>> = emptyMap(),
     ): T {
-        val (data, response) = sendAndDispatch(request, timeout, extraInterceptors)
+        val (data, response) = sendAndDispatch(request, timeout, extraInterceptors, errorTypes)
         responseValidator?.invoke(data, response)
         val body = responseTransformer?.invoke(data) ?: data
         return try {
@@ -60,20 +62,22 @@ public class APIClient(
         timeout: Long? = null,
         extraInterceptors: List<suspend (Request) -> Request> = emptyList(),
         responseValidator: (suspend (ByteArray, Response) -> Unit)? = null,
+        errorTypes: Map<String, DeserializationStrategy<*>> = emptyMap(),
     ) {
-        val (data, response) = sendAndDispatch(request, timeout, extraInterceptors)
+        val (data, response) = sendAndDispatch(request, timeout, extraInterceptors, errorTypes)
         responseValidator?.invoke(data, response)
     }
 
     public suspend fun <T> executeWithResponse(
         request: Request,
-        deserializer: kotlinx.serialization.DeserializationStrategy<T>,
+        deserializer: DeserializationStrategy<T>,
         timeout: Long? = null,
         extraInterceptors: List<suspend (Request) -> Request> = emptyList(),
         responseValidator: (suspend (ByteArray, Response) -> Unit)? = null,
         responseTransformer: (suspend (ByteArray) -> ByteArray)? = null,
+        errorTypes: Map<String, DeserializationStrategy<*>> = emptyMap(),
     ): Pair<T, Response> {
-        val (data, response) = sendAndDispatch(request, timeout, extraInterceptors)
+        val (data, response) = sendAndDispatch(request, timeout, extraInterceptors, errorTypes)
         responseValidator?.invoke(data, response)
         val body = responseTransformer?.invoke(data) ?: data
         return try {
@@ -88,8 +92,9 @@ public class APIClient(
         timeout: Long? = null,
         extraInterceptors: List<suspend (Request) -> Request> = emptyList(),
         responseValidator: (suspend (ByteArray, Response) -> Unit)? = null,
+        errorTypes: Map<String, DeserializationStrategy<*>> = emptyMap(),
     ): Response {
-        val (data, response) = sendAndDispatch(request, timeout, extraInterceptors)
+        val (data, response) = sendAndDispatch(request, timeout, extraInterceptors, errorTypes)
         responseValidator?.invoke(data, response)
         return response
     }
@@ -100,8 +105,9 @@ public class APIClient(
         extraInterceptors: List<suspend (Request) -> Request> = emptyList(),
         responseValidator: (suspend (ByteArray, Response) -> Unit)? = null,
         responseTransformer: (suspend (ByteArray) -> ByteArray)? = null,
+        errorTypes: Map<String, DeserializationStrategy<*>> = emptyMap(),
     ): Pair<ByteArray, Response> {
-        val (data, response) = sendAndDispatch(request, timeout, extraInterceptors)
+        val (data, response) = sendAndDispatch(request, timeout, extraInterceptors, errorTypes)
         responseValidator?.invoke(data, response)
         val body = responseTransformer?.invoke(data) ?: data
         return body to response
@@ -111,6 +117,7 @@ public class APIClient(
         request: Request,
         timeout: Long?,
         extraInterceptors: List<suspend (Request) -> Request>,
+        errorTypes: Map<String, DeserializationStrategy<*>>,
     ): Pair<ByteArray, Response> {
         var req = request
         for (interceptor in interceptors.request) req = interceptor(req)
@@ -132,9 +139,25 @@ public class APIClient(
         val body = response.body?.bytes() ?: ByteArray(0)
         return when (val code = response.code) {
             in 200..299 -> body to response
-            in 400..499 -> throw APIError.ClientError(code, body)
-            in 500..599 -> throw APIError.ServerError(code, body)
-            else -> throw APIError.UnexpectedStatus(code, body)
+            in 400..499 -> throw APIError.ClientError(code, body, errorPayload(errorTypes, code, body))
+            in 500..599 -> throw APIError.ServerError(code, body, errorPayload(errorTypes, code, body))
+            else -> throw APIError.UnexpectedStatus(code, body, errorPayload(errorTypes, code, body))
+        }
+    }
+
+    /** [body] decoded as the type declared for [code], its range (`4XX`), or `default`. */
+    private fun errorPayload(
+        errorTypes: Map<String, DeserializationStrategy<*>>,
+        code: Int,
+        body: ByteArray,
+    ): Any? {
+        val type =
+            errorTypes["$code"] ?: errorTypes["${code / 100}XX"] ?: errorTypes["default"]
+                ?: return null
+        return try {
+            json.decodeFromString(type, body.decodeToString())
+        } catch (_: IllegalArgumentException) {
+            null
         }
     }
 }

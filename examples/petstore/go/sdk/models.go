@@ -2,6 +2,11 @@ package petstore
 
 import "time"
 
+type Error struct {
+	Code    int32  `json:"code"`
+	Message string `json:"message"`
+}
+
 type CircleKind string
 
 const CircleKindCircle CircleKind = "circle"

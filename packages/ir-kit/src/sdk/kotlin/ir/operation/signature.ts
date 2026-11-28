@@ -4,6 +4,7 @@ import type { IR } from "../../../../ir/index.js";
 import type { HttpMethod } from "../../../../openapi/index.js";
 import {
   deriveBaseName,
+  errorResponses,
   type LocatedParam,
   operationDocLine,
 } from "../../../../openapi/index.js";
@@ -13,7 +14,7 @@ import {
   ktFunParam,
   ktRef,
 } from "../../ast/index.js";
-import type { TypeCtx } from "../type/index.js";
+import { schemaToType, type TypeCtx } from "../type/index.js";
 import { buildBodyParams } from "./body.js";
 import { buildNonBodyParams } from "./params.js";
 import { returnTypeFor } from "./response.js";
@@ -31,6 +32,8 @@ export interface OperationSignature {
   securitySchemeNames: ReadonlyArray<string>;
   responseCases: ReadonlyArray<ResponseCase>;
   sealedName?: string;
+  /** Payload type per error status (`"404"`, `"4XX"`, `"default"`). */
+  errorTypes: ReadonlyArray<{ status: string; type: KtType }>;
 }
 
 /**
@@ -86,6 +89,10 @@ export function operationSignature(
     pathStr,
     securitySchemeNames: op.securitySchemes,
     responseCases,
+    errorTypes: errorResponses(op).map(({ status, schema }) => ({
+      status,
+      type: schemaToType(schema, { ...ctx, propPath: ["error", status] }),
+    })),
   };
 }
 

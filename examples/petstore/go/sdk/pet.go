@@ -106,6 +106,7 @@ func (a *NetHTTPPetAPI) AddPet(ctx context.Context, body *Pet, opts RequestOptio
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return Execute[*Pet](client, req, opts)
 }
 
@@ -152,6 +153,7 @@ func (a *NetHTTPPetAPI) AddPetWithResponse(ctx context.Context, body *Pet, opts 
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return ExecuteWithResponse[*Pet](client, req, opts)
 }
 
@@ -198,6 +200,7 @@ func (a *NetHTTPPetAPI) UpdatePet(ctx context.Context, body *Pet, opts RequestOp
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return Execute[*Pet](client, req, opts)
 }
 
@@ -244,6 +247,7 @@ func (a *NetHTTPPetAPI) UpdatePetWithResponse(ctx context.Context, body *Pet, op
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return ExecuteWithResponse[*Pet](client, req, opts)
 }
 
@@ -285,6 +289,7 @@ func (a *NetHTTPPetAPI) FindPetsByStatus(ctx context.Context, status FindPetsByS
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return Execute[[]Pet](client, req, opts)
 }
 
@@ -326,6 +331,7 @@ func (a *NetHTTPPetAPI) FindPetsByStatusWithResponse(ctx context.Context, status
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return ExecuteWithResponse[[]Pet](client, req, opts)
 }
 
@@ -367,6 +373,7 @@ func (a *NetHTTPPetAPI) FindPetsByTags(ctx context.Context, tags []string, opts 
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return Execute[[]Pet](client, req, opts)
 }
 
@@ -408,6 +415,7 @@ func (a *NetHTTPPetAPI) FindPetsByTagsWithResponse(ctx context.Context, tags []s
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return ExecuteWithResponse[[]Pet](client, req, opts)
 }
 
@@ -446,6 +454,7 @@ func (a *NetHTTPPetAPI) GetPetById(ctx context.Context, petId int64, opts Reques
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return Execute[*Pet](client, req, opts)
 }
 
@@ -484,6 +493,7 @@ func (a *NetHTTPPetAPI) GetPetByIdWithResponse(ctx context.Context, petId int64,
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return ExecuteWithResponse[*Pet](client, req, opts)
 }
 
@@ -526,6 +536,7 @@ func (a *NetHTTPPetAPI) UpdatePetWithForm(ctx context.Context, petId int64, name
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return Execute[*Pet](client, req, opts)
 }
 
@@ -568,6 +579,7 @@ func (a *NetHTTPPetAPI) UpdatePetWithFormWithResponse(ctx context.Context, petId
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return ExecuteWithResponse[*Pet](client, req, opts)
 }
 
@@ -609,6 +621,7 @@ func (a *NetHTTPPetAPI) DeletePet(ctx context.Context, petId int64, apiKey *stri
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return ExecuteUnit(client, req, opts)
 }
 
@@ -650,6 +663,7 @@ func (a *NetHTTPPetAPI) DeletePetWithResponse(ctx context.Context, petId int64, 
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return ExecuteUnitWithResponse(client, req, opts)
 }
 
@@ -694,6 +708,7 @@ func (a *NetHTTPPetAPI) UploadFile(ctx context.Context, petId int64, additionalM
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return Execute[*ApiResponse](client, req, opts)
 }
 
@@ -738,6 +753,7 @@ func (a *NetHTTPPetAPI) UploadFileWithResponse(ctx context.Context, petId int64,
 	for k, v := range opts.Headers {
 		req.Header.Set(k, v)
 	}
+	opts.errorTypes = errorDecoders{"default": decodeAs[*Error]}
 	return ExecuteWithResponse[*ApiResponse](client, req, opts)
 }
 
