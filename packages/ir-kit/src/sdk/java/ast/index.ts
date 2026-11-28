@@ -16,6 +16,8 @@ export interface JDecl {
   runtime?: boolean;
   /** Set on oneOf types until `finalizeOneOfs` builds their node. */
   oneOf?: JOneOf;
+  /** JSON keys a record's schema requires; `OneOf` matches branches by them. */
+  requiredKeys?: ReadonlyArray<string>;
   node: JStmt;
 }
 

@@ -44,11 +44,11 @@ export const javaOps: SchemaToTypeOps<JType, JEmitted> = {
     }),
   primitiveType: typeForPrimitive,
   synthName: (owner, path) => pascal(synthName(owner, path)),
-  buildStructDecl: (name, properties, ctx, dispatch) =>
-    jRecord({
+  buildStructDecl: (name, properties, ctx, dispatch) => ({
+    ...jRecord({
       name,
       components: properties.map(
-        ({ jsonKey, required, schema: propSchema, propPathSegment }) => {
+        ({ jsonKey, schema: propSchema, propPathSegment }) => {
           const naming = propertyName(jsonKey);
           const type = dispatch(propSchema as Schema, {
             emit: ctx.emit,
@@ -56,27 +56,18 @@ export const javaOps: SchemaToTypeOps<JType, JEmitted> = {
             ownerName: name,
             propPath: [propPathSegment],
           });
-          if (!naming.renamed && !required) {
-            return jParam(naming.javaName, type);
-          }
-          // Jackson fails on a missing `required` creator property.
-          const args = !required
-            ? [jLit(jsonKey)]
-            : naming.renamed
-              ? [
-                  jIdent(`value = ${JSON.stringify(jsonKey)}`),
-                  jIdent("required = true"),
-                ]
-              : [jIdent("required = true")];
+          if (!naming.renamed) return jParam(naming.javaName, type);
           return java.factory.createMethodParameter(
             naming.javaName,
             type,
             undefined,
-            [jAnnotation("JsonProperty", args)],
+            [jAnnotation("JsonProperty", [jLit(jsonKey)])],
           );
         },
       ),
     }),
+    requiredKeys: properties.filter((p) => p.required).map((p) => p.jsonKey),
+  }),
   emitStringEnum: (name, rawValues, emit) => {
     emit(
       jValueEnum(

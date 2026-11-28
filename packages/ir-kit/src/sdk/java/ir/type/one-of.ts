@@ -30,6 +30,11 @@ export function finalizeOneOfs(emitted: ReadonlyArray<JEmitted>): JEmitted[] {
       .filter((d) => d.kind === "record" && !d.runtime && !d.api)
       .map((d) => d.name),
   );
+  const requiredKeys = new Map(
+    emitted.flatMap((d) =>
+      d.kind === "record" && d.requiredKeys ? [[d.name, d.requiredKeys]] : [],
+    ),
+  );
   const parents = new Map<string, string[]>();
   const built = emitted.map((decl): JEmitted => {
     if (decl.kind === "alias" || !decl.oneOf) return decl;
@@ -39,7 +44,7 @@ export function finalizeOneOfs(emitted: ReadonlyArray<JEmitted>): JEmitted[] {
       return cls !== undefined && records.has(cls);
     });
     if (!allRecords || oneOf.discriminator === undefined) {
-      return wrapped(name, oneOf);
+      return wrapped(name, oneOf, requiredKeys);
     }
     for (const v of oneOf.variants) {
       const cls = className(v.type)!;
@@ -103,7 +108,11 @@ function typeInfo(discriminator: string, oneOf: JOneOf) {
   ];
 }
 
-function wrapped(name: string, oneOf: JOneOf): JDecl {
+function wrapped(
+  name: string,
+  oneOf: JOneOf,
+  requiredKeys: ReadonlyMap<string, ReadonlyArray<string>>,
+): JDecl {
   const wrappers = oneOf.variants.map((v) => ({
     ...v,
     wrapper: `${v.name}Value`,
@@ -111,6 +120,10 @@ function wrapped(name: string, oneOf: JOneOf): JDecl {
   const variants = wrappers.map((v) =>
     jCall(jMember(jIdent("OneOf"), "variant"), [
       jLit(v.tag ?? null),
+      jCall(
+        jMember(jIdent("List"), "of"),
+        (requiredKeys.get(className(v.type) ?? "") ?? []).map((k) => jLit(k)),
+      ),
       jNewAnon(jRef("TypeReference", [v.type])),
       jIdent(`${v.wrapper}::new`),
     ]),
