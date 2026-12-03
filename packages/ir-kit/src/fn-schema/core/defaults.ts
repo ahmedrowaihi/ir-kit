@@ -14,6 +14,7 @@ export function resolveSignatureOptions(
     generics: o?.generics ?? "skip",
     overloads: o?.overloads ?? "all",
     skipParameter: o?.skipParameter ?? null,
+    contextTypes: o?.contextTypes ?? ["AbortSignal"],
   };
 }
 

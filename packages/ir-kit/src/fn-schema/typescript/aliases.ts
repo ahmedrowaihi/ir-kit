@@ -76,7 +76,9 @@ export function resolveTypeExpression(
 
   if (typeNode) {
     collectFromTypeNode(typeNode, acc, notes, sources);
-    const { text, brand, primitive } = stripBrand(typeNode.getText());
+    const { text, brand, primitive } = stripBrand(
+      rewriteImportTypes(typeNode, acc),
+    );
     if (brand) {
       notes.push({
         kind: "well-known",
@@ -188,6 +190,58 @@ function collectFromTypeNode(
     n.forEachChild(visit);
   };
   visit(node);
+}
+
+/**
+ * `import("./x").Foo<Bar>` can't be resolved from the virtual file and the
+ * schema generator rejects the node kind, so rewrite it to `Foo<Bar>` plus a
+ * regular import of `Foo`.
+ */
+function rewriteImportTypes(
+  typeNode: TypeNode,
+  acc: ImportAccumulator,
+): string {
+  const base = typeNode.getStart();
+  const text = typeNode.getText();
+  const edits: { start: number; end: number; text: string }[] = [];
+  const visit = (n: Node): void => {
+    if (Node.isImportTypeNode(n) && !n.compilerNode.isTypeOf) {
+      const qualifier = n.getQualifier();
+      const argument = n.getArgument();
+      if (qualifier && Node.isLiteralTypeNode(argument)) {
+        const literal = argument.getLiteral();
+        const ident = leftmostIdentifier(qualifier);
+        if (Node.isStringLiteral(literal) && ident) {
+          acc.addExternal(
+            retargetSpecifier(
+              literal.getLiteralValue(),
+              n.getSourceFile(),
+              acc,
+            ),
+            ident.getText(),
+          );
+          let replacement = qualifier.getText();
+          const typeArgs = n.getTypeArguments();
+          if (typeArgs.length > 0) {
+            replacement += `<${typeArgs.map((t) => t.getText()).join(", ")}>`;
+          }
+          edits.push({
+            start: n.getStart() - base,
+            end: n.getEnd() - base,
+            text: replacement,
+          });
+          return;
+        }
+      }
+    }
+    n.forEachChild(visit);
+  };
+  visit(typeNode);
+  let out = text;
+  edits.sort((a, b) => b.start - a.start);
+  for (const e of edits)
+    out = out.slice(0, e.start) + e.text + out.slice(e.end);
+  return out;
 }
 
 function leftmostIdentifier(node: Node): Node | null {

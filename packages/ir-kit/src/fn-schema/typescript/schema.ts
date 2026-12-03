@@ -23,10 +23,11 @@ import {
   renderImports,
   type SourceLocation,
 } from "./aliases.js";
-import type {
-  DiscoveredFunction,
-  OverloadSignature,
-  ResolvedParameter,
+import {
+  type DiscoveredFunction,
+  type OverloadSignature,
+  type ResolvedParameter,
+  stripAlias,
 } from "./discover.js";
 import {
   detectSentinel,
@@ -73,8 +74,16 @@ export function buildSchemas(
 
   const overloads = pickOverloads(fn.overloads, ctx.signature.overloads);
   const skip = ctx.signature.skipParameter;
+  const contextTypes = new Set(ctx.signature.contextTypes);
+  const isContext = (p: ResolvedParameter): boolean =>
+    p.typeName !== undefined && contextTypes.has(p.typeName);
+  const keep = (p: ResolvedParameter): boolean => {
+    if (isContext(p)) return false;
+    if (skip && skip(p)) return false;
+    return true;
+  };
   const filteredOverloads: OverloadSignature[] = overloads.map((o) => ({
-    parameters: skip ? o.parameters.filter((p) => !skip(p)) : o.parameters,
+    parameters: o.parameters.filter(keep),
     returnAlias: o.returnAlias,
   }));
 
@@ -139,28 +148,26 @@ export function buildSchemas(
     sources: allSources,
   };
 
+  const primary = filteredOverloads[filteredOverloads.length - 1]!;
+  const paramDocs = fn.jsDoc?.params ?? {};
+
   for (let i = 0; i < inputSchemas.length; i++) {
-    inputSchemas[i] = applyTypeMappers(
-      inputSchemas[i]!,
-      mappers,
-      annotations,
+    const mapped = pruneNever(
+      applyTypeMappers(inputSchemas[i]!, mappers, annotations),
     ) as JSONSchema;
+    const param = primary.parameters[i];
+    if (param) inputSchemas[i] = annotateParameter(mapped, param, paramDocs);
+    else inputSchemas[i] = mapped;
   }
-  const mappedOutput = applyTypeMappers(
-    output,
-    mappers,
-    annotations,
+  const mappedOutput = pruneNever(
+    applyTypeMappers(output, mappers, annotations),
   ) as JSONSchema;
   for (const k of Object.keys(definitions)) {
-    const mapped = applyTypeMappers(
-      definitions[k]!,
-      mappers,
-      annotations,
+    const mapped = pruneNever(
+      applyTypeMappers(definitions[k]!, mappers, annotations),
     ) as JSONSchema;
     definitions[k] = annotateNamedDefinition(mapped, k, annotations);
   }
-
-  const primary = filteredOverloads[filteredOverloads.length - 1]!;
 
   const input: JSONSchema | JSONSchema[] = (() => {
     switch (ctx.signature.parameters) {
@@ -174,12 +181,85 @@ export function buildSchemas(
     }
   })();
 
+  const declared = overloads[overloads.length - 1]!.parameters;
   return {
     input,
     output: mappedOutput,
+    parameters: primary.parameters.map(stripAlias),
+    context: declared.filter(isContext).map(stripAlias),
     definitions,
     coverage: buildCoverageReport(filteredOverloads),
   };
+}
+
+/**
+ * Adds what the signature knows but the type doesn't: the `@param` text,
+ * the parameter's default, and defaults from a destructuring pattern.
+ */
+function annotateParameter(
+  schema: JSONSchema,
+  param: ResolvedParameter,
+  docs: Record<string, string>,
+): JSONSchema {
+  const out = Object.assign({}, schema) as Record<string, unknown>;
+  const description = docs[param.name];
+  if (description && out.description === undefined) {
+    out.description = description;
+  }
+  if (param.default !== undefined) out.default = param.default;
+
+  const props = out.properties as Record<string, JSONSchema> | undefined;
+  if (!props) return out as JSONSchema;
+  const nextProps: Record<string, JSONSchema> = {};
+  for (const [key, prop] of Object.entries(props)) {
+    const annotated = Object.assign({}, prop) as Record<string, unknown>;
+    const fieldDoc = docs[`${param.name}.${key}`];
+    if (fieldDoc && annotated.description === undefined) {
+      annotated.description = fieldDoc;
+    }
+    const fieldDefault = param.fieldDefaults?.[key];
+    if (fieldDefault !== undefined) annotated.default = fieldDefault;
+    nextProps[key] = annotated as JSONSchema;
+  }
+  out.properties = nextProps;
+  return out as JSONSchema;
+}
+
+function isNever(schema: unknown): boolean {
+  if (!schema || typeof schema !== "object") return false;
+  const keys = Object.keys(schema);
+  if (keys.length !== 1 || keys[0] !== "not") return false;
+  const not = (schema as { not: unknown }).not;
+  return !!not && typeof not === "object" && Object.keys(not).length === 0;
+}
+
+/** Drops `{ not: {} }` (the generator's rendering of `undefined`) from unions; it can never match. */
+function pruneNever(schema: unknown): unknown {
+  if (Array.isArray(schema)) return schema.map(pruneNever);
+  if (!schema || typeof schema !== "object") return schema;
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(schema as Record<string, unknown>)) {
+    out[k] = pruneNever(v);
+  }
+  for (const key of ["anyOf", "oneOf"]) {
+    const branches = out[key];
+    if (!Array.isArray(branches)) continue;
+    const kept = branches.filter((b) => !isNever(b));
+    if (kept.length === branches.length) continue;
+    if (kept.length !== 1) {
+      out[key] = kept;
+      continue;
+    }
+    delete out[key];
+    const only = kept[0] as Record<string, unknown>;
+    const clashes = Object.keys(only).some((k) => k in out);
+    if (clashes) {
+      out[key] = kept;
+      continue;
+    }
+    Object.assign(out, only);
+  }
+  return out;
 }
 
 interface CoverageBuckets {
@@ -401,9 +481,7 @@ function paramExpr(
   _signature: ResolvedSignatureOptions,
 ): string {
   if (!p) return "undefined";
-  const base = p.alias.text;
-  if (p.optional) return `(${base}) | undefined`;
-  return `(${base})`;
+  return `(${p.alias.text})`;
 }
 
 function union(parts: string[]): string {

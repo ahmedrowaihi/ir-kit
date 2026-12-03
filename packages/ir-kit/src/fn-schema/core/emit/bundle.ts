@@ -30,6 +30,7 @@ export function toBundle(
         {
           name: s.name,
           file: s.file,
+          description: s.jsDoc?.description,
           input: s.input,
           output: s.output,
         },

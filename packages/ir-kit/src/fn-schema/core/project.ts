@@ -133,6 +133,8 @@ async function runExtract(
         jsDoc: fn.jsDoc,
         input: finalised.input,
         output: finalised.output,
+        parameters: finalised.parameters ?? fn.parameters,
+        context: finalised.context ?? [],
         async: fn.async,
         generic: fn.generic,
         coverage: finalised.coverage,

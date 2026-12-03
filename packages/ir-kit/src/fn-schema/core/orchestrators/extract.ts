@@ -36,6 +36,8 @@ export interface RunExtractOptions {
   bundlePath?: string;
   bundleTypes?: boolean;
   openapiPath?: string;
+  /** Write MCP tool definitions (`{ tools: [...] }`) at this path. */
+  mcpPath?: string;
   pretty?: boolean;
   /** Extra extractors to register (e.g. typescript()). */
   extractors?: ReadonlyArray<
@@ -113,12 +115,20 @@ function configOutputs(
   opts: RunExtractOptions,
   config: Awaited<ReturnType<typeof loadFnSchemaConfig>>,
 ): Partial<RunExtractOptions> {
-  if (opts.outDir || opts.bundlePath || opts.openapiPath || !config.out) {
+  if (
+    opts.outDir ||
+    opts.bundlePath ||
+    opts.openapiPath ||
+    opts.mcpPath ||
+    !config.out
+  ) {
     return {};
   }
   switch (config.format ?? (config.out.endsWith(".json") ? "bundle" : "json")) {
     case "openapi":
       return { openapiPath: config.out };
+    case "mcp":
+      return { mcpPath: config.out };
     case "bundle":
       return { bundlePath: config.out };
     case "json-pretty":
@@ -178,6 +188,13 @@ async function emitOutputs(
     const abs = path.resolve(cwd, opts.openapiPath);
     await mkdir(path.dirname(abs), { recursive: true });
     const doc = emit.toOpenAPI(result, { title: "fn-schema" });
+    await writeFile(abs, JSON.stringify(doc, null, opts.pretty ? 2 : 0));
+    written.push(abs);
+  }
+  if (opts.mcpPath) {
+    const abs = path.resolve(cwd, opts.mcpPath);
+    await mkdir(path.dirname(abs), { recursive: true });
+    const doc = { tools: emit.toMCPTools(result) };
     await writeFile(abs, JSON.stringify(doc, null, opts.pretty ? 2 : 0));
     written.push(abs);
   }

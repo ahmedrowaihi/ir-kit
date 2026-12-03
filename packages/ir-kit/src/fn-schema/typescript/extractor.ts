@@ -115,6 +115,7 @@ function pickSignature(
     generics: opts.generics,
     overloads: opts.overloads,
     skipParameter: opts.skipParameter,
+    contextTypes: opts.contextTypes,
   };
 }
 

@@ -51,12 +51,14 @@ emit.toFiles(result, { dir: "generated", format: "json-pretty" })
 emit.toBundle(result, { pretty: true })
 emit.toBundleTypesModule(result, { jsonImport: "./schemas.json" })
 emit.toOpenAPI(result, { title: "my-api" })
+emit.toMCPTools(result)
 ```
 
 - `toFiles` — one JSON per signature
 - `toBundle` — single JSON with all signatures + shared definitions
 - `toBundleTypesModule` — TS wrapper exporting the bundle under literal-typed signature ids and definition names (pair with [`loader`](../loader/README.md))
 - `toOpenAPI` — components-only OpenAPI 3.1 doc; tuples use `prefixItems`
+- `toMCPTools` — MCP `Tool[]` with self-contained `inputSchema`/`outputSchema`, JSDoc description, `@title`, and `@readonly`/`@destructive`/`@idempotent`/`@openWorld` annotations. `emit.toCallArguments(tool, args)` maps a `tools/call` arguments object back to the function's positional arguments
 
 ## Schema knobs
 

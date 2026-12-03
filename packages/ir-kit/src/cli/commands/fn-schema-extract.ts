@@ -18,6 +18,7 @@ interface Input {
   bundleTypes?: boolean;
   watch?: boolean;
   openapi?: string;
+  mcp?: string;
   tsconfig?: string;
   includeTag?: string;
   excludeName?: string;
@@ -61,6 +62,10 @@ const args: Schema = {
     openapi: {
       type: "string",
       description: "Write OpenAPI 3.1 components-only document at this path",
+    },
+    mcp: {
+      type: "string",
+      description: "Write MCP tool definitions ({ tools: [...] }) at this path",
     },
     tsconfig: { type: "string", description: "Path to tsconfig.json" },
     includeTag: {
@@ -214,6 +219,7 @@ function mapInput(
     bundlePath: input.bundle,
     bundleTypes: input.bundleTypes,
     openapiPath: input.openapi,
+    mcpPath: input.mcp,
     pretty: input.pretty,
     extractors: [typescript()],
   };
