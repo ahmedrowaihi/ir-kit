@@ -183,6 +183,9 @@ function collectFromTypeNode(
       const nameNode = n.getTypeName();
       const ident = leftmostIdentifier(nameNode);
       if (ident) registerIdentifier(ident, acc, notes, sources);
+    } else if (Node.isTypeQuery(n)) {
+      const ident = leftmostIdentifier(n.getExprName());
+      if (ident) registerIdentifier(ident, acc, notes, sources);
     } else if (Node.isExpressionWithTypeArguments(n)) {
       const expr = n.getExpression();
       if (Node.isIdentifier(expr))

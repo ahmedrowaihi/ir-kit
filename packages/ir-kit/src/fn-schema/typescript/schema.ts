@@ -1,6 +1,7 @@
 import path from "node:path";
 import type { JSONSchema7Definition, JSONSchema7Type } from "json-schema";
 import {
+  ChainNodeParser,
   type CompletedConfig,
   createFormatter,
   createParser,
@@ -30,6 +31,7 @@ import {
   type ResolvedParameter,
   stripAlias,
 } from "./discover.js";
+import { ParametersNodeParser, ValueTypeofNodeParser } from "./node-parsers.js";
 import {
   detectSentinel,
   renderSentinelDeclaration,
@@ -123,7 +125,20 @@ export function buildSchemas(
   const config = buildGeneratorConfig(virtualPath, ctx.schema);
   /** ts-morph bundles its own `typescript`; runtime shape matches but module identities differ. */
   const program = ctx.project.getProgram().compilerObject as unknown as Program;
-  const parser = createParser(program, config);
+  const checker = program.getTypeChecker();
+  const parser = createParser(program, config, (chain) => {
+    /** The augmentor is handed the chain itself, typed only as mutable. */
+    if (!(chain instanceof ChainNodeParser)) return;
+    chain
+      .addNodeParser(
+        new ValueTypeofNodeParser(
+          checker,
+          chain,
+          program.getCurrentDirectory(),
+        ),
+      )
+      .addNodeParser(new ParametersNodeParser(program, chain));
+  });
   const formatter = createFormatter(config);
   const generator = new SchemaGenerator(program, parser, formatter, config);
 
