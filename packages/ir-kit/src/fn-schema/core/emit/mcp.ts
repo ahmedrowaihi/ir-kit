@@ -1,3 +1,4 @@
+import type { JSONSchema7Definition } from "json-schema";
 import type {
   ExtractResult,
   JSONSchema,
@@ -100,7 +101,8 @@ export function toCallArguments(
   const meta = tool._meta[MCP_META_KEY];
   const slots: unknown[] = [];
   for (const c of meta.context) {
-    slots[c.index] = context[c.name] ?? (c.type && context[c.type]);
+    if (c.name in context) slots[c.index] = context[c.name];
+    else if (c.type !== undefined) slots[c.index] = context[c.type];
   }
   let rest: unknown[] = [];
   for (const p of meta.parameters) {
@@ -218,7 +220,10 @@ function selfContained(
   definitions: Record<string, JSONSchema>,
 ): JSONSchema {
   const root = inlineRootRef(schema, definitions);
-  const reached: Record<string, Record<string, JSONSchema>> = {};
+  const reached: Record<string, Record<string, JSONSchema7Definition>> = {};
+  if (root.definitions)
+    reached.definitions = Object.assign({}, root.definitions);
+  if (root.$defs) reached.$defs = Object.assign({}, root.$defs);
   const pending = [root];
   for (let node = pending.pop(); node; node = pending.pop()) {
     for (const [, bucket = "definitions", encoded = ""] of JSON.stringify(
