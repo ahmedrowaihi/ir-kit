@@ -5,7 +5,7 @@ export interface FnSchemaConfig
   extends Omit<ExtractOptions, "files" | "source" | "targets"> {
   files?: string | ReadonlyArray<string>;
   out?: string;
-  format?: "json" | "json-pretty" | "bundle" | "openapi";
+  format?: "json" | "json-pretty" | "bundle" | "openapi" | "mcp";
   typescript?: Record<string, unknown>;
 }
 

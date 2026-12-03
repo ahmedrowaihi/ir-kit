@@ -1,4 +1,4 @@
-import type { JSONSchema7 } from "json-schema";
+import type { JSONSchema7, JSONSchema7Type } from "json-schema";
 
 export type JSONSchema = JSONSchema7;
 
@@ -21,11 +21,17 @@ export interface ParameterInfo {
   rest: boolean;
   /** Raw type text as written in source (best-effort, language-specific). */
   typeText?: string;
+  /** Name of the parameter's declared type (alias or symbol), e.g. `AbortSignal`. */
+  typeName?: string;
+  /** Default value when the initializer is a JSON literal. */
+  default?: JSONSchema7Type;
 }
 
 export interface JSDocInfo {
   description?: string;
   tags: Record<string, string | true>;
+  /** `@param name text` entries, keyed by parameter name (dotted for nested fields). */
+  params?: Record<string, string>;
 }
 
 /**
@@ -58,6 +64,10 @@ export interface ExtractorInitOptions {
 
 export interface SignaturePair {
   input: JSONSchema | JSONSchema[];
+  /** Parameters that made it into `input`, in order. */
+  parameters?: ParameterInfo[];
+  /** Parameters removed from `input` because their type is a context type. */
+  context?: ParameterInfo[];
   output: JSONSchema;
   definitions?: Record<string, JSONSchema>;
   coverage?: CoverageReport;
@@ -159,6 +169,12 @@ export interface SignatureOptions {
   generics?: GenericsStrategy;
   overloads?: OverloadStrategy;
   skipParameter?: (p: ParameterInfo) => boolean;
+  /**
+   * Type names of parameters the caller supplies at run time (an abort
+   * signal, a request context, credentials). They are dropped from `input`
+   * and listed under `context` instead. Default: `["AbortSignal"]`.
+   */
+  contextTypes?: string[];
 }
 
 export interface ResolvedSignatureOptions {
@@ -167,6 +183,7 @@ export interface ResolvedSignatureOptions {
   generics: GenericsStrategy;
   overloads: OverloadStrategy;
   skipParameter: ((p: ParameterInfo) => boolean) | null;
+  contextTypes: string[];
 }
 
 export type SchemaDialect = "draft-07" | "draft-2020-12" | "openapi-3.1";
@@ -275,6 +292,8 @@ export interface SignatureEntry {
   jsDoc?: JSDocInfo;
   input: JSONSchema | JSONSchema[];
   output: JSONSchema;
+  parameters: ParameterInfo[];
+  context: ParameterInfo[];
   async: boolean;
   generic: boolean;
   coverage?: CoverageReport;

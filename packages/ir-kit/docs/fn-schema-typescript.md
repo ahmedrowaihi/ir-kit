@@ -41,6 +41,9 @@ for (const sig of result.signatures) {
 
 - Multi-parameter functions — `signature.parameters` controls layout (`array` / `first-only` / `object`)
 - Async returns — `Promise<T>` auto-unwrapped (toggle via `signature.unwrapPromise`)
+- Context parameters — parameters typed as one of `signature.contextTypes` (default `["AbortSignal"]`) are left out of `input` and listed in `entry.context`
+- `@param name text` / `@param name.field text` → `description`; JSON-literal parameter and destructuring defaults → `default`
+- Destructured parameters are named `arg0`, `arg1`, …
 - Generic functions — skipped by default (set `signature.generics: "erase"` to coerce to `unknown`)
 - Branded types (`type X = string & { __brand: "X" }`) — phantom stripped, identity preserved when the keyword is on
 - Well-known types canonicalized: `Date`, `URL`, `RegExp`, `File`, `Blob`, `Buffer`, `Uint8Array`, `ArrayBuffer`, `bigint`

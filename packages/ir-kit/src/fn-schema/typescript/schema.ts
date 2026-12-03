@@ -1,4 +1,5 @@
 import path from "node:path";
+import type { JSONSchema7Definition, JSONSchema7Type } from "json-schema";
 import {
   type CompletedConfig,
   createFormatter,
@@ -23,10 +24,11 @@ import {
   renderImports,
   type SourceLocation,
 } from "./aliases.js";
-import type {
-  DiscoveredFunction,
-  OverloadSignature,
-  ResolvedParameter,
+import {
+  type DiscoveredFunction,
+  type OverloadSignature,
+  type ResolvedParameter,
+  stripAlias,
 } from "./discover.js";
 import {
   detectSentinel,
@@ -73,8 +75,12 @@ export function buildSchemas(
 
   const overloads = pickOverloads(fn.overloads, ctx.signature.overloads);
   const skip = ctx.signature.skipParameter;
+  const contextTypes = new Set(ctx.signature.contextTypes);
+  const isContext = (p: ResolvedParameter): boolean =>
+    p.typeName !== undefined && contextTypes.has(p.typeName);
+  const keep = (p: ResolvedParameter): boolean => !isContext(p) && !skip?.(p);
   const filteredOverloads: OverloadSignature[] = overloads.map((o) => ({
-    parameters: skip ? o.parameters.filter((p) => !skip(p)) : o.parameters,
+    parameters: o.parameters.filter(keep),
     returnAlias: o.returnAlias,
   }));
 
@@ -139,12 +145,20 @@ export function buildSchemas(
     sources: allSources,
   };
 
+  const primary = filteredOverloads[filteredOverloads.length - 1]!;
+  const paramDocs = fn.jsDoc?.params ?? {};
+
   for (let i = 0; i < inputSchemas.length; i++) {
-    inputSchemas[i] = applyTypeMappers(
+    const mapped = applyTypeMappers(
       inputSchemas[i]!,
       mappers,
       annotations,
     ) as JSONSchema;
+    inputSchemas[i] = annotateParameter(
+      mapped,
+      primary.parameters[i],
+      paramDocs,
+    );
   }
   const mappedOutput = applyTypeMappers(
     output,
@@ -160,8 +174,6 @@ export function buildSchemas(
     definitions[k] = annotateNamedDefinition(mapped, k, annotations);
   }
 
-  const primary = filteredOverloads[filteredOverloads.length - 1]!;
-
   const input: JSONSchema | JSONSchema[] = (() => {
     switch (ctx.signature.parameters) {
       case "first-only":
@@ -174,12 +186,54 @@ export function buildSchemas(
     }
   })();
 
+  const declared = overloads[overloads.length - 1]!.parameters;
   return {
     input,
     output: mappedOutput,
+    parameters: primary.parameters.map(stripAlias),
+    context: declared.filter(isContext).map(stripAlias),
     definitions,
     coverage: buildCoverageReport(filteredOverloads),
   };
+}
+
+function annotateParameter(
+  schema: JSONSchema,
+  param: ResolvedParameter | undefined,
+  docs: Record<string, string>,
+): JSONSchema {
+  if (!param) return schema;
+  const out = Object.assign({}, schema);
+  const description = docs[param.name];
+  if (description && out.description === undefined) {
+    out.description = description;
+  }
+  if (param.default !== undefined) out.default = param.default;
+  if (!out.properties) return out;
+
+  const properties: Record<string, JSONSchema7Definition> = {};
+  for (const [key, prop] of Object.entries(out.properties)) {
+    properties[key] = annotateField(
+      prop,
+      docs[`${param.name}.${key}`],
+      param.fieldDefaults?.[key],
+    );
+  }
+  out.properties = properties;
+  return out;
+}
+
+function annotateField(
+  prop: JSONSchema7Definition,
+  description: string | undefined,
+  fallback: JSONSchema7Type | undefined,
+): JSONSchema7Definition {
+  if (prop === true || prop === false) return prop;
+  const out = Object.assign({}, prop);
+  if (description && out.description === undefined)
+    out.description = description;
+  if (fallback !== undefined) out.default = fallback;
+  return out;
 }
 
 interface CoverageBuckets {
@@ -401,9 +455,7 @@ function paramExpr(
   _signature: ResolvedSignatureOptions,
 ): string {
   if (!p) return "undefined";
-  const base = p.alias.text;
-  if (p.optional) return `(${base}) | undefined`;
-  return `(${base})`;
+  return `(${p.alias.text})`;
 }
 
 function union(parts: string[]): string {

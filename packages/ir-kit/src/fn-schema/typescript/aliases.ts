@@ -1,6 +1,7 @@
 import path from "node:path";
 import {
   type ImportDeclaration,
+  type ImportTypeNode,
   Node,
   type SourceFile,
   SyntaxKind,
@@ -76,7 +77,9 @@ export function resolveTypeExpression(
 
   if (typeNode) {
     collectFromTypeNode(typeNode, acc, notes, sources);
-    const { text, brand, primitive } = stripBrand(typeNode.getText());
+    const { text, brand, primitive } = stripBrand(
+      rewriteImportTypes(typeNode, acc),
+    );
     if (brand) {
       notes.push({
         kind: "well-known",
@@ -188,6 +191,52 @@ function collectFromTypeNode(
     n.forEachChild(visit);
   };
   visit(node);
+}
+
+/**
+ * `import("./x").Foo<Bar>` can't be resolved from the virtual file and the
+ * schema generator rejects the node kind, so rewrite it to `Foo<Bar>` plus a
+ * regular import of `Foo`.
+ */
+function rewriteImportTypes(
+  typeNode: TypeNode,
+  acc: ImportAccumulator,
+): string {
+  const base = typeNode.getStart();
+  let out = typeNode.getText();
+  const imports = typeNode.getDescendantsOfKind(SyntaxKind.ImportType);
+  if (Node.isImportTypeNode(typeNode)) imports.unshift(typeNode);
+  const outermost = imports.filter((n) => isOutermostImport(n, typeNode));
+  for (const n of outermost.reverse()) {
+    if (n.compilerNode.isTypeOf) continue;
+    const qualifier = n.getQualifier();
+    const argument = n.getArgument();
+    if (!qualifier || !Node.isLiteralTypeNode(argument)) continue;
+    const literal = argument.getLiteral();
+    const ident = leftmostIdentifier(qualifier);
+    if (!Node.isStringLiteral(literal) || !ident) continue;
+    acc.addExternal(
+      retargetSpecifier(literal.getLiteralValue(), n.getSourceFile(), acc),
+      ident.getText(),
+    );
+    const typeArgs = n
+      .getTypeArguments()
+      .map((t) => rewriteImportTypes(t, acc));
+    const args = typeArgs.length > 0 ? `<${typeArgs.join(", ")}>` : "";
+    const start = n.getStart() - base;
+    const end = n.getEnd() - base;
+    out = out.slice(0, start) + qualifier.getText() + args + out.slice(end);
+  }
+  return out;
+}
+
+function isOutermostImport(n: ImportTypeNode, root: TypeNode): boolean {
+  const stop = root.getParent();
+  for (const p of n.getAncestors()) {
+    if (p === stop) return true;
+    if (Node.isImportTypeNode(p)) return false;
+  }
+  return true;
 }
 
 function leftmostIdentifier(node: Node): Node | null {
