@@ -120,6 +120,8 @@ export interface ExtractorInstance {
     fn: FunctionInfo,
     opts: ResolvedSignatureOptions & ResolvedSchemaOptions,
   ): Promise<SignaturePair>;
+  /** Called once before the `toSchemas` calls of each extraction run. */
+  startExtract?(): void;
   refresh(files: readonly string[]): void;
   dispose(): void;
 }

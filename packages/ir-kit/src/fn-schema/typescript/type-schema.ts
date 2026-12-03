@@ -134,8 +134,10 @@ export class TypeSchemaBuilder {
     }
     if (flags & ts.TypeFlags.BigIntLike)
       return this.mappedSchema("bigint", notes);
-    if (flags & (ts.TypeFlags.String | ts.TypeFlags.StringMapping))
-      return { type: "string" };
+    if (flags & ts.TypeFlags.String) return { type: "string" };
+    if (flags & ts.TypeFlags.StringMapping) {
+      return { type: "string", pattern: `^${holePattern(type)}$` };
+    }
     if (flags & ts.TypeFlags.TemplateLiteral)
       return this.template(type as ts.TemplateLiteralType);
     if (flags & ts.TypeFlags.Number) return { type: "number" };
@@ -193,23 +195,25 @@ export class TypeSchemaBuilder {
     const properties: Record<string, JSONSchema7Definition> = {};
     const required: string[] = [];
     for (const prop of this.checker.getPropertiesOfType(type)) {
-      if (!isPublic(prop)) continue;
+      if (isPrivateName(prop)) continue;
       const propType = this.checker.getTypeOfSymbol(prop);
       if (isCallable(this.checker.getNonNullableType(propType))) continue;
       const schema = this.visit(propType, notes, false);
       properties[prop.name] = this.withDocs(schema, prop);
-      if (!(prop.flags & ts.SymbolFlags.Optional)) required.push(prop.name);
+      // Private and protected fields are still own properties that serialization carries.
+      if (!(prop.flags & ts.SymbolFlags.Optional) && isPublic(prop)) {
+        required.push(prop.name);
+      }
     }
     const out: JSONSchema = { type: "object", properties };
     if (required.length > 0) out.required = required;
     const patterns: Record<string, JSONSchema7Definition> = {};
     let rest: JSONSchema | undefined;
     for (const info of this.checker.getIndexInfosOfType(type)) {
-      const key = info.keyType;
-      if (key.flags & ts.TypeFlags.TemplateLiteral) {
-        const pattern = `^${templatePattern(key as ts.TemplateLiteralType)}$`;
-        patterns[pattern] = this.visit(info.type, notes, false);
-      } else if (key.flags & (ts.TypeFlags.String | ts.TypeFlags.Number)) {
+      const pattern = keyPattern(info.keyType);
+      if (pattern) {
+        patterns[`^${pattern}$`] = this.visit(info.type, notes, false);
+      } else if (info.keyType.flags & ts.TypeFlags.String) {
         rest = this.visit(info.type, notes, false);
       }
     }
@@ -503,9 +507,15 @@ function isPublic(symbol: ts.Symbol): boolean {
   return !(symbol.declarations ?? []).some(
     (d) =>
       ts.getCombinedModifierFlags(d) &
-        (ts.ModifierFlags.Private | ts.ModifierFlags.Protected) ||
-      ((ts.isPropertyDeclaration(d) || ts.isMethodDeclaration(d)) &&
-        ts.isPrivateIdentifier(d.name)),
+      (ts.ModifierFlags.Private | ts.ModifierFlags.Protected),
+  );
+}
+
+function isPrivateName(symbol: ts.Symbol): boolean {
+  return (symbol.declarations ?? []).some(
+    (d) =>
+      (ts.isPropertyDeclaration(d) || ts.isMethodDeclaration(d)) &&
+      ts.isPrivateIdentifier(d.name),
   );
 }
 
@@ -537,14 +547,41 @@ function escapeRegExp(text: string): string {
   return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-function templatePattern(type: ts.TemplateLiteralType): string {
-  const holes = type.types.map((t) => {
-    if (t.flags & ts.TypeFlags.Number) {
-      return "[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?";
+const ANY_STRING = "[\\s\\S]*";
+const RADIX_INTEGER = "0[xX][\\da-fA-F]+|0[bB][01]+|0[oO][0-7]+";
+const NUMBER_PATTERN = `(?:[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?|${RADIX_INTEGER})`;
+const BIGINT_PATTERN = `-?(?:\\d+|${RADIX_INTEGER})`;
+const CASE_PATTERNS: Record<string, string> = {
+  Uppercase: "\\P{Ll}*",
+  Lowercase: "\\P{Lu}*",
+  Capitalize: "(?:\\P{Ll}[\\s\\S]*)?",
+  Uncapitalize: "(?:\\P{Lu}[\\s\\S]*)?",
+};
+
+function holePattern(type: ts.Type): string {
+  if (type.flags & ts.TypeFlags.Number) return NUMBER_PATTERN;
+  if (type.flags & ts.TypeFlags.BigInt) return BIGINT_PATTERN;
+  if (type.flags & ts.TypeFlags.StringMapping) {
+    const mapping = type as ts.StringMappingType;
+    if (mapping.type.flags & ts.TypeFlags.String) {
+      return CASE_PATTERNS[mapping.symbol.name] ?? ANY_STRING;
     }
-    if (t.flags & ts.TypeFlags.BigInt) return "-?\\d+";
-    return "[\\s\\S]*";
-  });
+  }
+  return ANY_STRING;
+}
+
+function keyPattern(type: ts.Type): string | undefined {
+  if (type.flags & ts.TypeFlags.TemplateLiteral) {
+    return templatePattern(type as ts.TemplateLiteralType);
+  }
+  if (type.flags & (ts.TypeFlags.Number | ts.TypeFlags.StringMapping)) {
+    return holePattern(type);
+  }
+  return undefined;
+}
+
+function templatePattern(type: ts.TemplateLiteralType): string {
+  const holes = type.types.map(holePattern);
   return type.texts
     .map(escapeRegExp)
     .reduce((acc, text, i) => acc + (holes[i - 1] ?? "") + text);

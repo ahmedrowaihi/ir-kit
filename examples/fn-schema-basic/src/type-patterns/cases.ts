@@ -66,3 +66,12 @@ export const numericTemplate = (x: `v${number}`) => x;
 export const classInstance = (x: Account) => x;
 export const billingRequest = (x: Billing.Request) => x;
 export const searchRequest = (x: Search.Request) => x;
+export const numberIndex = (x: {
+  [i: number]: number;
+  [k: string]: string | number;
+}) => x;
+export const caseKeys = (
+  x: Record<`x-${Uppercase<string>}`, number> &
+    Record<`x-${Lowercase<string>}`, string>,
+) => x;
+export const bigintTemplate = (x: `id-${bigint}`) => x;

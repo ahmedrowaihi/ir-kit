@@ -71,12 +71,14 @@ export function typescript(
             throw err;
           }
         },
+        startExtract(): void {
+          names = new DefinitionNames();
+        },
         refresh(files: readonly string[]): void {
           for (const f of files) {
             const sf = project.getSourceFile(f);
             if (sf) sf.refreshFromFileSystemSync();
           }
-          names = new DefinitionNames();
         },
         dispose(): void {
           // ts-morph holds no external handles.

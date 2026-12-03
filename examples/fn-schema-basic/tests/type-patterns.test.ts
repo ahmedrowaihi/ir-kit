@@ -1,6 +1,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { extract } from "@ir-kit/kit/fn-schema/typescript";
+import { createProject } from "@ir-kit/kit/fn-schema";
+import { extract, typescript } from "@ir-kit/kit/fn-schema/typescript";
 import { beforeAll, describe, expect, it } from "vitest";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -25,6 +26,8 @@ const variants = {
   ],
 };
 const enumOf = (...values: string[]) => ({ type: "string", enum: values });
+const radixInteger = "0[xX][\\da-fA-F]+|0[bB][01]+|0[oO][0-7]+";
+const numeral = `(?:[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?|${radixInteger})`;
 
 const cases: [string, unknown][] = [
   ["pick", object({ id: string, name: string }, ["id", "name"])],
@@ -122,7 +125,27 @@ const cases: [string, unknown][] = [
     "numericTemplate",
     {
       type: "string",
-      pattern: "^v[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?$",
+      pattern: `^v${numeral}$`,
+    },
+  ],
+  [
+    "bigintTemplate",
+    { type: "string", pattern: `^id--?(?:\\d+|${radixInteger})$` },
+  ],
+  [
+    "numberIndex",
+    {
+      type: "object",
+      patternProperties: { [`^${numeral}$`]: number },
+      additionalProperties: { anyOf: [string, number] },
+    },
+  ],
+  [
+    "caseKeys",
+    {
+      type: "object",
+      patternProperties: { "^x-\\P{Ll}*$": number, "^x-\\P{Lu}*$": string },
+      additionalProperties: false,
     },
   ],
   ["classInstance", { $ref: "#/definitions/Account" }],
@@ -161,7 +184,9 @@ describe("fn-schema-typescript: types as the checker resolves them", () => {
       ]),
     );
     expect(result.definitions.Color).toEqual(enumOf("red", "blue"));
-    expect(result.definitions.Account).toEqual(object({ id: string }, ["id"]));
+    expect(result.definitions.Account).toEqual(
+      object({ id: string, secret: string }, ["id"]),
+    );
   });
 
   it("names same-named types from different namespaces apart", () => {
@@ -171,5 +196,20 @@ describe("fn-schema-typescript: types as the checker resolves them", () => {
     expect(result.definitions.Request_2).toEqual(
       object({ query: string }, ["query"]),
     );
+  });
+
+  it("names definitions the same on a reused project", async () => {
+    const project = createProject({
+      extractors: [typescript()],
+      tsConfigPath: path.resolve(here, "../tsconfig.json"),
+    });
+    const files = [path.resolve(here, "../src/type-patterns/cases.ts")];
+    await project.extract({ files });
+    const warm = await project.extract({
+      files,
+      include: { name: "searchRequest" },
+    });
+    project.dispose();
+    expect(Object.keys(warm.definitions)).toEqual(["Request"]);
   });
 });
