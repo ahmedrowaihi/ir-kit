@@ -15,6 +15,7 @@ import {
   SyntaxKind,
   type Project as TsMorphProject,
   type TypeNode,
+  ts,
   type VariableDeclaration,
 } from "ts-morph";
 import type {
@@ -22,18 +23,17 @@ import type {
   FunctionKind,
   ParameterInfo,
 } from "../core/index.js";
-import { type ResolvedAlias, resolveTypeExpression } from "./aliases.js";
 import { parseJsDoc } from "./jsdoc.js";
 
 export interface ResolvedParameter extends ParameterInfo {
-  alias: ResolvedAlias;
+  resolveType: () => ts.Type;
   /** Defaults declared in an object destructuring pattern, keyed by property. */
   fieldDefaults?: Record<string, JSONSchema7Type>;
 }
 
 export interface OverloadSignature {
   parameters: ResolvedParameter[];
-  returnAlias: ResolvedAlias;
+  resolveReturnType: () => ts.Type;
 }
 
 /**
@@ -45,64 +45,52 @@ export interface DiscoveredFunction extends FunctionInfo {
   sourceFilePath: string;
   importable: boolean;
   resolvedParameters: ResolvedParameter[];
-  returnAlias: ResolvedAlias;
+  resolveReturnType: () => ts.Type;
   overloads: OverloadSignature[];
 }
 
 export function discoverFunctions(
   project: TsMorphProject,
   files: readonly string[],
-  virtualDirFor: (sourceFile: string) => string,
 ): DiscoveredFunction[] {
   const acc: DiscoveredFunction[] = [];
   for (const filePath of files) {
     const sf = project.getSourceFile(filePath);
     if (!sf) continue;
-    acc.push(...discoverInFile(sf, virtualDirFor));
+    acc.push(...discoverInFile(sf));
   }
   return acc;
 }
 
-function discoverInFile(
-  sf: SourceFile,
-  virtualDirFor: (sourceFile: string) => string,
-): DiscoveredFunction[] {
+function discoverInFile(sf: SourceFile): DiscoveredFunction[] {
   const out: DiscoveredFunction[] = [];
   const filePath = sf.getFilePath();
-  const virtualDir = virtualDirFor(filePath);
 
   for (const fd of sf.getFunctions()) {
-    const info = describeFunctionDeclaration(fd, filePath, sf, virtualDir);
+    const info = describeFunctionDeclaration(fd, filePath, sf);
     if (info) out.push(info);
   }
 
   for (const vd of sf.getVariableDeclarations()) {
-    const info = describeVariableDeclaration(vd, filePath, sf, virtualDir);
+    const info = describeVariableDeclaration(vd, filePath, sf);
     if (info) {
       out.push(info);
       continue;
     }
-    out.push(...describeObjectLiteralMembers(vd, filePath, sf, virtualDir));
+    out.push(...describeObjectLiteralMembers(vd, filePath, sf));
   }
 
   for (const cls of sf.getClasses()) {
     const className = cls.getName() ?? "";
     const exported = cls.isExported() || cls.isDefaultExport();
     for (const m of cls.getMethods()) {
-      const info = describeMethod(
-        m,
-        filePath,
-        className,
-        exported,
-        sf,
-        virtualDir,
-      );
+      const info = describeMethod(m, filePath, className, exported, sf);
       if (info) out.push(info);
     }
   }
 
   for (const ea of sf.getExportAssignments()) {
-    const info = describeExportAssignment(ea, filePath, sf, virtualDir);
+    const info = describeExportAssignment(ea, filePath, sf);
     if (info) out.push(info);
   }
 
@@ -113,15 +101,12 @@ function describeFunctionDeclaration(
   fd: FunctionDeclaration,
   filePath: string,
   sf: SourceFile,
-  virtualDir: string,
 ): DiscoveredFunction | null {
   const name = fd.getName();
   if (!name) return null;
   const exported = fd.isExported() || fd.isDefaultExport();
   const overloadDecls = collectFunctionOverloads(fd);
-  const overloads = overloadDecls.map((decl) =>
-    describeSignature(decl, sf, virtualDir),
-  );
+  const overloads = overloadDecls.map((decl) => describeSignature(decl));
   const impl = overloads[overloads.length - 1];
   if (!impl) return null;
   return {
@@ -138,7 +123,7 @@ function describeFunctionDeclaration(
     sourceFilePath: filePath,
     importable: exported,
     resolvedParameters: impl.parameters,
-    returnAlias: impl.returnAlias,
+    resolveReturnType: impl.resolveReturnType,
     overloads,
   };
 }
@@ -147,7 +132,6 @@ function describeVariableDeclaration(
   vd: VariableDeclaration,
   filePath: string,
   sf: SourceFile,
-  virtualDir: string,
 ): DiscoveredFunction | null {
   const init = vd.getInitializer();
   if (!init) return null;
@@ -161,7 +145,7 @@ function describeVariableDeclaration(
   const kind: FunctionKind = Node.isArrowFunction(init)
     ? "arrow"
     : "expression";
-  const sig = describeSignature(fn, sf, virtualDir);
+  const sig = describeSignature(fn);
   return {
     name,
     file: filePath,
@@ -176,7 +160,7 @@ function describeVariableDeclaration(
     sourceFilePath: filePath,
     importable: exported,
     resolvedParameters: sig.parameters,
-    returnAlias: sig.returnAlias,
+    resolveReturnType: sig.resolveReturnType,
     overloads: [sig],
   };
 }
@@ -185,7 +169,6 @@ function describeObjectLiteralMembers(
   vd: VariableDeclaration,
   filePath: string,
   sf: SourceFile,
-  virtualDir: string,
 ): DiscoveredFunction[] {
   const init = vd.getInitializer();
   if (!init || !Node.isObjectLiteralExpression(init)) return [];
@@ -198,7 +181,7 @@ function describeObjectLiteralMembers(
   for (const prop of obj.getProperties()) {
     if (Node.isMethodDeclaration(prop)) {
       const memberName = prop.getName();
-      const sig = describeSignature(prop, sf, virtualDir);
+      const sig = describeSignature(prop);
       out.push({
         name: memberName,
         file: filePath,
@@ -214,7 +197,7 @@ function describeObjectLiteralMembers(
         sourceFilePath: filePath,
         importable: exported,
         resolvedParameters: sig.parameters,
-        returnAlias: sig.returnAlias,
+        resolveReturnType: sig.resolveReturnType,
         overloads: [sig],
       });
       continue;
@@ -228,7 +211,7 @@ function describeObjectLiteralMembers(
       )
         continue;
       const fn = memberInit as ArrowFunction | FunctionExpression;
-      const sig = describeSignature(fn, sf, virtualDir);
+      const sig = describeSignature(fn);
       const memberName = prop.getName();
       out.push({
         name: memberName,
@@ -245,7 +228,7 @@ function describeObjectLiteralMembers(
         sourceFilePath: filePath,
         importable: exported,
         resolvedParameters: sig.parameters,
-        returnAlias: sig.returnAlias,
+        resolveReturnType: sig.resolveReturnType,
         overloads: [sig],
       });
     }
@@ -259,15 +242,12 @@ function describeMethod(
   className: string,
   classExported: boolean,
   sf: SourceFile,
-  virtualDir: string,
 ): DiscoveredFunction | null {
   const name = m.getName();
   if (!name) return null;
   if (m.isAbstract()) return null;
   const overloadDecls = collectMethodOverloads(m);
-  const overloads = overloadDecls.map((decl) =>
-    describeSignature(decl, sf, virtualDir),
-  );
+  const overloads = overloadDecls.map((decl) => describeSignature(decl));
   const impl = overloads[overloads.length - 1];
   if (!impl) return null;
   return {
@@ -286,7 +266,7 @@ function describeMethod(
     sourceFilePath: filePath,
     importable: classExported,
     resolvedParameters: impl.parameters,
-    returnAlias: impl.returnAlias,
+    resolveReturnType: impl.resolveReturnType,
     overloads,
   };
 }
@@ -295,14 +275,13 @@ function describeExportAssignment(
   ea: ExportAssignment,
   filePath: string,
   sf: SourceFile,
-  virtualDir: string,
 ): DiscoveredFunction | null {
   if (ea.isExportEquals()) return null;
   const expr = ea.getExpression();
   if (!Node.isArrowFunction(expr) && !Node.isFunctionExpression(expr))
     return null;
   const fn = expr as ArrowFunction | FunctionExpression;
-  const sig = describeSignature(fn, sf, virtualDir);
+  const sig = describeSignature(fn);
   const kind: FunctionKind = Node.isArrowFunction(expr)
     ? "arrow"
     : "expression";
@@ -320,7 +299,7 @@ function describeExportAssignment(
     sourceFilePath: filePath,
     importable: true,
     resolvedParameters: sig.parameters,
-    returnAlias: sig.returnAlias,
+    resolveReturnType: sig.resolveReturnType,
     overloads: [sig],
   };
 }
@@ -333,43 +312,26 @@ type SignatureNode =
   | MethodSignature
   | SignaturedDeclaration;
 
-function describeSignature(
-  node: SignatureNode,
-  hostFile: SourceFile,
-  virtualDir: string,
-): OverloadSignature {
+function describeSignature(node: SignatureNode): OverloadSignature {
   const params = node.getParameters();
   const resolved: ResolvedParameter[] = [];
   for (let i = 0; i < params.length; i++) {
     const p = params[i]!;
     // `this` is a TS-only narrowing parameter, not a real arg.
     if (i === 0 && p.getName() === "this") continue;
-    resolved.push(resolveParameter(p, resolved.length, hostFile, virtualDir));
+    resolved.push(resolveParameter(p, resolved.length));
   }
-  const returnAlias = resolveTypeExpression(
-    node as Node,
-    node.getReturnType(),
-    hostFile,
-    virtualDir,
-    node.getReturnTypeNode(),
-  );
-  return { parameters: resolved, returnAlias };
+  return {
+    parameters: resolved,
+    resolveReturnType: () => node.getReturnType().compilerType,
+  };
 }
 
 function resolveParameter(
   p: ParameterDeclaration,
   index: number,
-  hostFile: SourceFile,
-  virtualDir: string,
 ): ResolvedParameter {
   const typeNode = p.getTypeNode();
-  const alias = resolveTypeExpression(
-    p,
-    p.getType(),
-    hostFile,
-    virtualDir,
-    typeNode,
-  );
   const nameNode = p.getNameNode();
   const destructured =
     Node.isObjectBindingPattern(nameNode) ||
@@ -385,7 +347,7 @@ function resolveParameter(
     fieldDefaults: Node.isObjectBindingPattern(nameNode)
       ? bindingDefaults(nameNode)
       : undefined,
-    alias,
+    resolveType: () => p.getType().compilerType,
   };
 }
 
@@ -474,7 +436,11 @@ function propertyKey(key: Node): string {
 }
 
 export function stripAlias(p: ResolvedParameter): ParameterInfo {
-  const { alias: _alias, fieldDefaults: _fieldDefaults, ...rest } = p;
+  const {
+    resolveType: _resolveType,
+    fieldDefaults: _fieldDefaults,
+    ...rest
+  } = p;
   return rest;
 }
 
@@ -490,8 +456,8 @@ function hasUnresolvedGenerics(
   if (declaredTypeParamCount > 0) return true;
   return overloads.some(
     (o) =>
-      o.returnAlias.hasUnresolvedGenerics ||
-      o.parameters.some((p) => p.alias.hasUnresolvedGenerics),
+      hasTypeParameter(o.resolveReturnType()) ||
+      o.parameters.some((p) => hasTypeParameter(p.resolveType())),
   );
 }
 
@@ -512,4 +478,16 @@ function positionOf(node: Node): { line: number; column: number } {
   const pos = node.getStart();
   const { line, column } = sf.getLineAndColumnAtPos(pos);
   return { line, column };
+}
+
+function hasTypeParameter(type: ts.Type, seen = new Set<ts.Type>()): boolean {
+  if (seen.has(type)) return false;
+  seen.add(type);
+  if (type.flags & ts.TypeFlags.TypeParameter) return true;
+  if (type.isUnionOrIntersection()) {
+    return type.types.some((t) => hasTypeParameter(t, seen));
+  }
+  const args =
+    (type as ts.TypeReference).typeArguments ?? type.aliasTypeArguments;
+  return args?.some((t) => hasTypeParameter(t, seen)) ?? false;
 }

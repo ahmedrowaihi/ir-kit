@@ -67,21 +67,9 @@ extract({
 
 ## How the type resolution works
 
-For each function we synthesize a virtual TS file alongside it:
+Each parameter and return type is read from the TypeScript checker after it has resolved it, so aliases, utility types, mapped and conditional types, `keyof`, indexed access and `typeof` arrive already evaluated. The schema builder then handles one kind of resolved type at a time: mapped and branded types, named definitions, unions, literals, templates, primitives, tuples, arrays, `Map`/`Set`/`Promise`, and objects.
 
-```ts
-// src/__fn_schema_virtual__/handlers_createUser.virtual.ts
-import type { CreateUserInput, User } from "../handlers"
-
-type __FnSchemaMap_Date = { readonly __fn_schema_marker: "Date" }
-
-export type __In_0 = CreateUserInput
-export type __Out__ = Awaited<Promise<User>>
-```
-
-ts-json-schema-generator processes this like any other source file. Sentinel object types (`__FnSchemaMap_Date`, etc.) survive union flattening because they're structurally distinct from primitives. After generation, a post-process pass swaps each sentinel for its canonical schema and (optionally) attaches identity/transport/source-location keywords.
-
-This indirection is what lets fn-schema reuse ts-json-schema-generator without forking it — we work around its inability to resolve `Parameters<typeof X>` and `import("path").Y` by emitting bare type identifiers and resolving cross-file imports ourselves.
+Named types declared in your sources (interfaces, classes, enums, type aliases) become shared `definitions` referenced by `$ref`; generic instances are named as TypeScript prints them (`Page<Chunk>`). Type mappers and the built-in well-known types (`Date`, `URL`, `Buffer`, …) replace a type by name before its structure is read. One program serves every function in a run.
 
 ## Diagnostics
 

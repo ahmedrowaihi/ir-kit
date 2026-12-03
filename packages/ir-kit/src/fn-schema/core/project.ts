@@ -110,9 +110,13 @@ async function runExtract(
   const definitions: Record<string, JSONSchema> = {};
   const seenIds = new Set<string>();
 
+  const runs = new Map(
+    entries.map((e) => [e.instance, e.instance.startExtract?.() ?? e.instance]),
+  );
   for (const { entry, fn } of allDiscovered) {
     try {
-      const pair = await entry.instance.toSchemas(fn, {
+      const run = runs.get(entry.instance) ?? entry.instance;
+      const pair = await run.toSchemas(fn, {
         ...sigOpts,
         ...schemaOpts,
       });

@@ -10,7 +10,8 @@ import type {
   SignaturePair,
 } from "../core/index.js";
 import { type DiscoveredFunction, discoverFunctions } from "./discover.js";
-import { buildSchemas, SignatureSkipped, virtualDirFor } from "./schema.js";
+import { buildSchemas, SignatureSkipped } from "./schema.js";
+import { DefinitionNames } from "./type-schema.js";
 
 const TS_EXTENSIONS = [".ts", ".tsx", ".mts", ".cts"] as const;
 
@@ -29,24 +30,14 @@ export function typescript(
     language: "typescript",
     async init(initOpts: ExtractorInitOptions): Promise<ExtractorInstance> {
       const project = createTsMorphProject(options, initOpts);
-
-      return {
-        async discover(
-          files: readonly string[],
-          _filter: ResolvedFilter,
-        ): Promise<FunctionInfo[]> {
-          ensureFilesLoaded(project, files);
-          return discoverFunctions(project, files, virtualDirFor);
-        },
-        async toSchemas(
-          fn: FunctionInfo,
-          opts: ResolvedSignatureOptions & ResolvedSchemaOptions,
-        ): Promise<SignaturePair> {
+      const toSchemas =
+        (names: DefinitionNames): ExtractorInstance["toSchemas"] =>
+        async (fn, opts) => {
           const discovered = fn as DiscoveredFunction;
           if (
             !discovered.sourceFilePath ||
             !discovered.resolvedParameters ||
-            !discovered.returnAlias
+            !discovered.resolveReturnType
           ) {
             throw new Error(
               "fn-schema-typescript: received a FunctionInfo not produced by this extractor",
@@ -58,6 +49,7 @@ export function typescript(
               signature: pickSignature(opts),
               schema: pickSchema(opts),
               typeMappers: opts.typeMappers,
+              names,
             });
           } catch (err) {
             if (err instanceof SignatureSkipped) {
@@ -67,7 +59,18 @@ export function typescript(
             }
             throw err;
           }
+        };
+
+      return {
+        async discover(
+          files: readonly string[],
+          _filter: ResolvedFilter,
+        ): Promise<FunctionInfo[]> {
+          ensureFilesLoaded(project, files);
+          return discoverFunctions(project, files);
         },
+        toSchemas: toSchemas(new DefinitionNames()),
+        startExtract: () => ({ toSchemas: toSchemas(new DefinitionNames()) }),
         refresh(files: readonly string[]): void {
           for (const f of files) {
             const sf = project.getSourceFile(f);
@@ -91,7 +94,11 @@ function createTsMorphProject(
     tsConfigFilePath,
     skipAddingFilesFromTsConfig: tsConfigFilePath ? false : true,
     skipFileDependencyResolution: false,
-    compilerOptions: opts.compilerOptions as never,
+    // Without strict null checks the checker erases `null` and `undefined` from unions.
+    compilerOptions: {
+      ...opts.compilerOptions,
+      strictNullChecks: true,
+    } as never,
   });
 }
 

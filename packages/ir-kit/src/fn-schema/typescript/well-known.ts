@@ -1,7 +1,5 @@
 import type { JSONSchema } from "../core/index.js";
 
-export const SENTINEL_KEY = "__fn_schema_marker";
-
 export const WELL_KNOWN_SCHEMAS: Record<string, JSONSchema> = {
   Date: { type: "string", format: "date-time" },
   URL: { type: "string", format: "uri" },
@@ -44,21 +42,3 @@ export const WELL_KNOWN_TRANSPORT: Record<string, TransportHint> = {
   Uint8Array: "base64",
   ArrayBuffer: "base64",
 };
-
-export function sentinelTypeAlias(name: string): string {
-  return `__FnSchemaMap_${name.replace(/[^A-Za-z0-9_]/g, "_")}`;
-}
-
-export function renderSentinelDeclaration(name: string): string {
-  return `type ${sentinelTypeAlias(name)} = { readonly ${SENTINEL_KEY}: "${name}" };`;
-}
-
-export function detectSentinel(schema: unknown): string | null {
-  if (!schema || typeof schema !== "object") return null;
-  const props = (schema as { properties?: Record<string, unknown> }).properties;
-  if (!props || typeof props !== "object") return null;
-  const marker = (props as Record<string, unknown>)[SENTINEL_KEY];
-  if (!marker || typeof marker !== "object") return null;
-  const constVal = (marker as { const?: unknown }).const;
-  return typeof constVal === "string" ? constVal : null;
-}
