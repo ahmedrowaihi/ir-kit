@@ -202,45 +202,27 @@ function rewriteImportTypes(
   acc: ImportAccumulator,
 ): string {
   const base = typeNode.getStart();
-  const text = typeNode.getText();
-  const edits: { start: number; end: number; text: string }[] = [];
-  const visit = (n: Node): void => {
-    if (Node.isImportTypeNode(n) && !n.compilerNode.isTypeOf) {
-      const qualifier = n.getQualifier();
-      const argument = n.getArgument();
-      if (qualifier && Node.isLiteralTypeNode(argument)) {
-        const literal = argument.getLiteral();
-        const ident = leftmostIdentifier(qualifier);
-        if (Node.isStringLiteral(literal) && ident) {
-          acc.addExternal(
-            retargetSpecifier(
-              literal.getLiteralValue(),
-              n.getSourceFile(),
-              acc,
-            ),
-            ident.getText(),
-          );
-          let replacement = qualifier.getText();
-          const typeArgs = n.getTypeArguments();
-          if (typeArgs.length > 0) {
-            replacement += `<${typeArgs.map((t) => t.getText()).join(", ")}>`;
-          }
-          edits.push({
-            start: n.getStart() - base,
-            end: n.getEnd() - base,
-            text: replacement,
-          });
-          return;
-        }
-      }
-    }
-    n.forEachChild(visit);
-  };
-  visit(typeNode);
-  let out = text;
-  edits.sort((a, b) => b.start - a.start);
-  for (const e of edits)
-    out = out.slice(0, e.start) + e.text + out.slice(e.end);
+  let out = typeNode.getText();
+  const imports = typeNode.getDescendantsOfKind(SyntaxKind.ImportType);
+  if (Node.isImportTypeNode(typeNode)) imports.unshift(typeNode);
+  for (const n of imports.reverse()) {
+    if (n.compilerNode.isTypeOf) continue;
+    const qualifier = n.getQualifier();
+    const argument = n.getArgument();
+    if (!qualifier || !Node.isLiteralTypeNode(argument)) continue;
+    const literal = argument.getLiteral();
+    const ident = leftmostIdentifier(qualifier);
+    if (!Node.isStringLiteral(literal) || !ident) continue;
+    acc.addExternal(
+      retargetSpecifier(literal.getLiteralValue(), n.getSourceFile(), acc),
+      ident.getText(),
+    );
+    const typeArgs = n.getTypeArguments().map((t) => t.getText());
+    const args = typeArgs.length > 0 ? `<${typeArgs.join(", ")}>` : "";
+    const start = n.getStart() - base;
+    const end = n.getEnd() - base;
+    out = out.slice(0, start) + qualifier.getText() + args + out.slice(end);
+  }
   return out;
 }
 

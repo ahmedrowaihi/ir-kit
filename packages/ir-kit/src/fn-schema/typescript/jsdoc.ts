@@ -13,23 +13,17 @@ export function parseJsDoc(docs: JSDoc[]): JSDocInfo | undefined {
     for (const tag of doc.getTags()) {
       const name = tag.getTagName();
       const value = tag.getCommentText()?.trim();
-      if (Node.isJSDocParameterTag(tag)) {
-        if (value) params[tag.getName()] = stripLeadingDash(value);
+      if (Node.isJSDocParameterTag(tag) && value) {
+        params[tag.getName()] = value.replace(/^-\s*/, "");
       }
-      if (value && value.length > 0) tags[name] = value;
-      else tags[name] = true;
+      tags[name] = value && value.length > 0 ? value : true;
     }
   }
 
   const description = descriptionParts.join("\n").trim();
-  const info: JSDocInfo = {
+  return {
     description: description.length > 0 ? description : undefined,
     tags,
+    params: Object.keys(params).length > 0 ? params : undefined,
   };
-  if (Object.keys(params).length > 0) info.params = params;
-  return info;
-}
-
-function stripLeadingDash(text: string): string {
-  return text.replace(/^-\s*/, "");
 }

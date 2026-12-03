@@ -1,3 +1,4 @@
+import type { JSONSchema7Type } from "json-schema";
 import {
   type ArrowFunction,
   type ExportAssignment,
@@ -27,7 +28,7 @@ import { parseJsDoc } from "./jsdoc.js";
 export interface ResolvedParameter extends ParameterInfo {
   alias: ResolvedAlias;
   /** Defaults declared in an object destructuring pattern, keyed by property. */
-  fieldDefaults?: Record<string, unknown>;
+  fieldDefaults?: Record<string, JSONSchema7Type>;
 }
 
 export interface OverloadSignature {
@@ -370,25 +371,22 @@ function resolveParameter(
     typeNode,
   );
   const nameNode = p.getNameNode();
-  const resolved: ResolvedParameter = {
-    name: p.getName(),
+  const destructured =
+    Node.isObjectBindingPattern(nameNode) ||
+    Node.isArrayBindingPattern(nameNode);
+  return {
+    name: destructured ? `arg${index}` : p.getName(),
     index,
     optional: p.isOptional() || p.hasInitializer(),
     rest: p.isRestParameter(),
     typeText: typeNode?.getText(),
     typeName: declaredTypeName(p, typeNode),
+    default: literalValue(p.getInitializer()),
+    fieldDefaults: Node.isObjectBindingPattern(nameNode)
+      ? bindingDefaults(nameNode)
+      : undefined,
     alias,
   };
-  if (Node.isObjectBindingPattern(nameNode)) {
-    resolved.name = `arg${index}`;
-    const fieldDefaults = bindingDefaults(nameNode);
-    if (fieldDefaults) resolved.fieldDefaults = fieldDefaults;
-  } else if (Node.isArrayBindingPattern(nameNode)) {
-    resolved.name = `arg${index}`;
-  }
-  const initial = literalValue(p.getInitializer());
-  if (initial) resolved.default = initial.value;
-  return resolved;
 }
 
 function declaredTypeName(
@@ -408,23 +406,19 @@ function declaredTypeName(
 
 function bindingDefaults(
   pattern: ObjectBindingPattern,
-): Record<string, unknown> | undefined {
-  const out: Record<string, unknown> = {};
-  let found = false;
+): Record<string, JSONSchema7Type> | undefined {
+  const out: Record<string, JSONSchema7Type> = {};
   for (const element of pattern.getElements()) {
-    if (element.getDotDotDotToken()) continue;
     const value = literalValue(element.getInitializer());
-    if (!value) continue;
+    if (value === undefined) continue;
     const key = element.getPropertyNameNode()?.getText() ?? element.getName();
-    out[key] = value.value;
-    found = true;
+    out[key] = value;
   }
-  if (!found) return undefined;
-  return out;
+  return Object.keys(out).length > 0 ? out : undefined;
 }
 
-/** Evaluates initializers that are plain JSON literals; anything else yields `undefined`. */
-function literalValue(node: Node | undefined): { value: unknown } | undefined {
+/** The initializer's value when it is a JSON literal. */
+function literalValue(node: Node | undefined): JSONSchema7Type | undefined {
   if (!node) return undefined;
   if (
     Node.isAsExpression(node) ||
@@ -434,61 +428,54 @@ function literalValue(node: Node | undefined): { value: unknown } | undefined {
     return literalValue(node.getExpression());
   }
   if (Node.isStringLiteral(node) || Node.isNoSubstitutionTemplateLiteral(node))
-    return { value: node.getLiteralValue() };
-  if (Node.isNumericLiteral(node)) return { value: node.getLiteralValue() };
-  if (Node.isTrueLiteral(node)) return { value: true };
-  if (Node.isFalseLiteral(node)) return { value: false };
-  if (Node.isNullLiteral(node)) return { value: null };
-  if (Node.isPrefixUnaryExpression(node)) {
+    return node.getLiteralValue();
+  if (Node.isNumericLiteral(node)) return node.getLiteralValue();
+  if (Node.isTrueLiteral(node)) return true;
+  if (Node.isFalseLiteral(node)) return false;
+  if (Node.isNullLiteral(node)) return null;
+  if (
+    Node.isPrefixUnaryExpression(node) &&
+    node.getOperatorToken() === SyntaxKind.MinusToken
+  ) {
     const operand = node.getOperand();
-    if (
-      node.getOperatorToken() === SyntaxKind.MinusToken &&
-      Node.isNumericLiteral(operand)
-    ) {
-      return { value: -operand.getLiteralValue() };
-    }
+    if (Node.isNumericLiteral(operand)) return -operand.getLiteralValue();
     return undefined;
   }
   if (Node.isArrayLiteralExpression(node)) {
-    const items: unknown[] = [];
+    const items: JSONSchema7Type[] = [];
     for (const element of node.getElements()) {
       const item = literalValue(element);
-      if (!item) return undefined;
-      items.push(item.value);
+      if (item === undefined) return undefined;
+      items.push(item);
     }
-    return { value: items };
+    return items;
   }
   if (Node.isObjectLiteralExpression(node)) {
-    const obj: Record<string, unknown> = {};
+    const obj: Record<string, JSONSchema7Type> = {};
     for (const prop of node.getProperties()) {
       if (!Node.isPropertyAssignment(prop)) return undefined;
       const value = literalValue(prop.getInitializer());
-      if (!value) return undefined;
       const key = prop.getNameNode();
-      if (Node.isStringLiteral(key) || Node.isNumericLiteral(key)) {
-        obj[String(key.getLiteralValue())] = value.value;
-      } else if (Node.isIdentifier(key)) {
-        obj[key.getText()] = value.value;
-      } else {
+      if (value === undefined || Node.isComputedPropertyName(key)) {
         return undefined;
       }
+      obj[propertyKey(key)] = value;
     }
-    return { value: obj };
+    return obj;
   }
   return undefined;
 }
 
+function propertyKey(key: Node): string {
+  if (Node.isStringLiteral(key) || Node.isNumericLiteral(key)) {
+    return String(key.getLiteralValue());
+  }
+  return key.getText();
+}
+
 export function stripAlias(p: ResolvedParameter): ParameterInfo {
-  const info: ParameterInfo = {
-    name: p.name,
-    index: p.index,
-    optional: p.optional,
-    rest: p.rest,
-  };
-  if (p.typeText !== undefined) info.typeText = p.typeText;
-  if (p.typeName !== undefined) info.typeName = p.typeName;
-  if (p.default !== undefined) info.default = p.default;
-  return info;
+  const { alias: _alias, fieldDefaults: _fieldDefaults, ...rest } = p;
+  return rest;
 }
 
 /**

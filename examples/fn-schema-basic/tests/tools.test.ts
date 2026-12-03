@@ -3,7 +3,6 @@ import { fileURLToPath } from "node:url";
 import { emit } from "@ir-kit/kit/fn-schema";
 import { extract } from "@ir-kit/kit/fn-schema/typescript";
 import { beforeAll, describe, expect, it } from "vitest";
-import * as tools from "../src/tools.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const toolsFile = path.resolve(here, "../src/tools.ts");
@@ -29,6 +28,11 @@ describe("fn-schema: agent tools", () => {
     if (!s) throw new Error(`missing ${id}`);
     return s;
   };
+  const tool = (name: string) => {
+    const t = emit.toMCPTools(result).find((x) => x.name === name);
+    if (!t) throw new Error(`missing tool ${name}`);
+    return t;
+  };
 
   it("extracts every signature without errors", () => {
     expect(result.diagnostics.filter((d) => d.severity === "error")).toEqual(
@@ -47,27 +51,24 @@ describe("fn-schema: agent tools", () => {
   });
 
   it("puts @param text and defaults on parameter schemas", () => {
-    const [text, options] = sig("chunk").input as Record<string, unknown>[];
-    expect(text).toMatchObject({
-      type: "string",
-      description: "The document body",
-    });
-    expect(options).toMatchObject({
-      description: "How to split",
-      default: { strategy: "fixed" },
-    });
+    expect(sig("chunk").input).toMatchObject([
+      { type: "string", description: "The document body" },
+      { description: "How to split", default: { strategy: "fixed" } },
+    ]);
   });
 
   it("names destructured parameters and keeps field defaults", () => {
     const s = sig("embed");
     expect(s.parameters.map((p) => p.name)).toEqual(["arg0"]);
-    const [input] = s.input as Record<string, unknown>[];
-    const props = (input as { properties: Record<string, unknown> }).properties;
-    expect(Object.keys(props)).toEqual(["chunks", "model"]);
-    expect(props.model).toEqual({
-      type: "string",
-      default: "text-embedding-3-small",
-    });
+    expect(s.input).toMatchObject([
+      {
+        required: ["chunks"],
+        properties: {
+          chunks: { type: "array" },
+          model: { type: "string", default: "text-embedding-3-small" },
+        },
+      },
+    ]);
   });
 
   it("moves context parameters out of the input", () => {
@@ -92,15 +93,14 @@ describe("fn-schema: agent tools", () => {
   });
 
   it("spreads rest parameters and keeps positions after omitted ones", () => {
-    const tagTool = emit.toMCPTools(result).find((t) => t.name === "tag")!;
-    const call = (args: Record<string, unknown>) =>
-      tools.tag(
-        ...(emit.toCallArguments(tagTool, args) as Parameters<
-          typeof tools.tag
-        >),
-      );
-    expect(call({ id: "a", labels: ["x", "y"] })).toBe(":a:x:y");
-    expect(call({ id: "a", prefix: "p" })).toBe("p:a");
+    const tagTool = tool("tag");
+    expect(
+      emit.toCallArguments(tagTool, { id: "a", labels: ["x", "y"] }),
+    ).toEqual(["a", undefined, "x", "y"]);
+    expect(emit.toCallArguments(tagTool, { id: "a", prefix: "p" })).toEqual([
+      "a",
+      "p",
+    ]);
     expect(emit.toCallArguments(tagTool, { id: "a" })).toEqual(["a"]);
   });
 
@@ -118,40 +118,28 @@ describe("fn-schema: agent tools", () => {
   });
 
   it("keeps a lone defaulted object parameter omittable", () => {
-    const tool = emit.toMCPTools(result).find((t) => t.name === "configure")!;
-    expect(tool.inputSchema).toMatchObject({
+    const configureTool = tool("configure");
+    expect(configureTool.inputSchema).toMatchObject({
       required: [],
       properties: { options: { default: { strategy: "markdown" } } },
     });
-    const args = emit.toCallArguments(tool, {});
-    expect(
-      tools.configure(...(args as Parameters<typeof tools.configure>)),
-    ).toBe("markdown");
+    expect(emit.toCallArguments(configureTool, {})).toEqual([]);
   });
 
   it("fills context parameters at their declared position", () => {
-    const lookupTool = emit
-      .toMCPTools(result)
-      .find((t) => t.name === "lookup")!;
+    const lookupTool = tool("lookup");
     expect(lookupTool.inputSchema.required).toEqual(["id"]);
     expect(lookupTool._meta["ir-kit/fn-schema"].context).toEqual([
       { name: "ctx", index: 0, type: "RunContext" },
     ]);
-    const args = emit.toCallArguments(
-      lookupTool,
-      { id: "doc" },
-      { RunContext: { secrets: { token: "t" } } },
-    );
-    expect(tools.lookup(...(args as Parameters<typeof tools.lookup>))).toBe(
-      "doc:t",
-    );
+    const ctx = { secrets: { token: "t" } };
+    expect(
+      emit.toCallArguments(lookupTool, { id: "doc" }, { RunContext: ctx }),
+    ).toEqual([ctx, "doc"]);
   });
 
-  it("emits self-contained MCP tools that round-trip to calls", async () => {
-    const list = emit.toMCPTools(result);
-    const byName = Object.fromEntries(list.map((t) => [t.name, t]));
-
-    const chunkTool = byName.chunk!;
+  it("emits self-contained MCP tools that map back to calls", () => {
+    const chunkTool = tool("chunk");
     expect(chunkTool.description).toBe("Split a document into chunks.");
     expect(chunkTool.annotations).toEqual({ readOnlyHint: true });
     expect(chunkTool.inputSchema).toMatchObject({
@@ -164,15 +152,14 @@ describe("fn-schema: agent tools", () => {
       definitions: { ChunkOptions: { type: "object" } },
     });
     expect(chunkTool.outputSchema).toBeUndefined();
-    const chunkArgs = emit.toCallArguments(chunkTool, {
-      text: "doc",
-      options: { strategy: "markdown" },
-    });
     expect(
-      tools.chunk(...(chunkArgs as Parameters<typeof tools.chunk>)),
-    ).toEqual([{ text: "doc:markdown", index: 0 }]);
+      emit.toCallArguments(chunkTool, {
+        text: "doc",
+        options: { strategy: "markdown" },
+      }),
+    ).toEqual(["doc", { strategy: "markdown" }]);
 
-    const embedTool = byName.embed!;
+    const embedTool = tool("embed");
     expect(embedTool.inputSchema).toMatchObject({
       type: "object",
       required: ["chunks"],
@@ -182,23 +169,16 @@ describe("fn-schema: agent tools", () => {
       type: "object",
       required: ["model", "vectors"],
     });
-    const embedArgs = emit.toCallArguments(embedTool, {
-      chunks: [{ text: "a", index: 0 }],
-    });
-    expect(
-      await tools.embed(...(embedArgs as Parameters<typeof tools.embed>)),
-    ).toEqual({
-      model: "text-embedding-3-small",
-      vectors: [[0]],
-    });
+    const chunks = [{ text: "a", index: 0 }];
+    expect(emit.toCallArguments(embedTool, { chunks })).toEqual([{ chunks }]);
 
-    expect(byName.search!.inputSchema).toEqual({
+    expect(tool("search").inputSchema).toEqual({
       type: "object",
       properties: { query: { type: "string" } },
       required: ["query"],
       additionalProperties: false,
     });
-    const countTool = byName.nodes_count!;
+    const countTool = tool("nodes_count");
     expect(countTool.inputSchema).toMatchObject({
       type: "object",
       required: ["text", "index"],

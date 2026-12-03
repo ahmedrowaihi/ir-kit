@@ -1,4 +1,4 @@
-import type { JSONSchema7 } from "json-schema";
+import type { JSONSchema7, JSONSchema7Type } from "json-schema";
 
 export type JSONSchema = JSONSchema7;
 
@@ -24,7 +24,7 @@ export interface ParameterInfo {
   /** Name of the parameter's declared type (alias or symbol), e.g. `AbortSignal`. */
   typeName?: string;
   /** Default value when the initializer is a JSON literal. */
-  default?: unknown;
+  default?: JSONSchema7Type;
 }
 
 export interface JSDocInfo {
