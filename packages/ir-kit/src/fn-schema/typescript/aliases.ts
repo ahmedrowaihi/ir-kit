@@ -1,6 +1,7 @@
 import path from "node:path";
 import {
   type ImportDeclaration,
+  type ImportTypeNode,
   Node,
   type SourceFile,
   SyntaxKind,
@@ -205,7 +206,8 @@ function rewriteImportTypes(
   let out = typeNode.getText();
   const imports = typeNode.getDescendantsOfKind(SyntaxKind.ImportType);
   if (Node.isImportTypeNode(typeNode)) imports.unshift(typeNode);
-  for (const n of imports.reverse()) {
+  const outermost = imports.filter((n) => isOutermostImport(n, typeNode));
+  for (const n of outermost.reverse()) {
     if (n.compilerNode.isTypeOf) continue;
     const qualifier = n.getQualifier();
     const argument = n.getArgument();
@@ -217,13 +219,24 @@ function rewriteImportTypes(
       retargetSpecifier(literal.getLiteralValue(), n.getSourceFile(), acc),
       ident.getText(),
     );
-    const typeArgs = n.getTypeArguments().map((t) => t.getText());
+    const typeArgs = n
+      .getTypeArguments()
+      .map((t) => rewriteImportTypes(t, acc));
     const args = typeArgs.length > 0 ? `<${typeArgs.join(", ")}>` : "";
     const start = n.getStart() - base;
     const end = n.getEnd() - base;
     out = out.slice(0, start) + qualifier.getText() + args + out.slice(end);
   }
   return out;
+}
+
+function isOutermostImport(n: ImportTypeNode, root: TypeNode): boolean {
+  const stop = root.getParent();
+  for (const p of n.getAncestors()) {
+    if (p === stop) return true;
+    if (Node.isImportTypeNode(p)) return false;
+  }
+  return true;
 }
 
 function leftmostIdentifier(node: Node): Node | null {
