@@ -54,7 +54,21 @@ export async function search(
 export const nodes = {
   /** Count characters in a chunk. */
   count: (chunk: import("./tools.js").Chunk): number => chunk.text.length,
+  /** Wrap chunks in a page. */
+  page: (
+    items: import("./tools.js").Page<import("./tools.js").Chunk>,
+  ): number => items.items.length,
 };
+
+export interface Page<T> {
+  items: T[];
+  cursor: string;
+}
+
+/** Find one chunk. */
+export async function find(id: string): Promise<Chunk | undefined> {
+  return id ? { text: id, index: 0 } : undefined;
+}
 
 /** Tag a document. */
 export function tag(id: string, prefix?: string, ...labels: string[]): string {

@@ -42,8 +42,10 @@ describe("fn-schema: agent tools", () => {
       "chunk",
       "configure",
       "embed",
+      "find",
       "lookup",
       "nodes.count",
+      "nodes.page",
       "rename",
       "search",
       "tag",
@@ -92,6 +94,23 @@ describe("fn-schema: agent tools", () => {
     expect(s.input).toEqual([{ $ref: "#/definitions/Chunk" }]);
   });
 
+  it("rewrites import() types nested in type arguments", () => {
+    expect(tool("nodes_page").inputSchema).toMatchObject({
+      required: ["items", "cursor"],
+      properties: {
+        items: { type: "array", items: { $ref: "#/definitions/Chunk" } },
+        cursor: { type: "string" },
+      },
+    });
+  });
+
+  it("advertises the output of an optional object return", () => {
+    expect(tool("find").outputSchema).toMatchObject({
+      type: "object",
+      required: ["text", "index"],
+    });
+  });
+
   it("spreads rest parameters and keeps positions after omitted ones", () => {
     const tagTool = tool("tag");
     expect(
@@ -136,6 +155,13 @@ describe("fn-schema: agent tools", () => {
     expect(
       emit.toCallArguments(lookupTool, { id: "doc" }, { RunContext: ctx }),
     ).toEqual([ctx, "doc"]);
+    expect(
+      emit.toCallArguments(
+        lookupTool,
+        { id: "doc" },
+        { ctx: null, RunContext: ctx },
+      ),
+    ).toEqual([null, "doc"]);
   });
 
   it("emits self-contained MCP tools that map back to calls", () => {
