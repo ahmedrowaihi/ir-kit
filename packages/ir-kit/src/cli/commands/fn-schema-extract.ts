@@ -176,6 +176,9 @@ export const fnSchemaExtractCommand: CommandSpec<Input, void> = {
       pending = (async () => {
         try {
           return await once();
+        } catch (err) {
+          log.error(err instanceof Error ? err.message : String(err));
+          return 1;
         } finally {
           pending = null;
           if (queued) {
