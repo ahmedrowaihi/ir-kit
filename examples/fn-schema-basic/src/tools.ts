@@ -65,3 +65,10 @@ export function tag(id: string, prefix?: string, ...labels: string[]): string {
 export function lookup(ctx: RunContext, id: string): string {
   return `${id}:${ctx.secrets.token}`;
 }
+
+/** Describe chunking settings. */
+export function configure(
+  options: ChunkOptions = { strategy: "markdown" },
+): string {
+  return options.strategy;
+}

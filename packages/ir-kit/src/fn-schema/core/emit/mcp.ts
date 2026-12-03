@@ -179,7 +179,7 @@ function toolInput(
   const schemas = parameterSchemas(sig);
   if (schemas.length === 1 && params.length === 1) {
     const only = selfContained(schemas[0]!, definitions);
-    if (only.type === "object" && !params[0]?.rest) {
+    if (only.type === "object" && !params[0]?.rest && !params[0]?.optional) {
       return { schema: only, call: "whole" };
     }
   }

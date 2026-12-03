@@ -36,6 +36,7 @@ describe("fn-schema: agent tools", () => {
     );
     expect(result.signatures.map((s) => s.id).sort()).toEqual([
       "chunk",
+      "configure",
       "embed",
       "lookup",
       "nodes.count",
@@ -100,6 +101,18 @@ describe("fn-schema: agent tools", () => {
     expect(call({ id: "a", labels: ["x", "y"] })).toBe(":a:x:y");
     expect(call({ id: "a", prefix: "p" })).toBe("p:a");
     expect(emit.toCallArguments(tagTool, { id: "a" })).toEqual(["a"]);
+  });
+
+  it("keeps a lone defaulted object parameter omittable", () => {
+    const tool = emit.toMCPTools(result).find((t) => t.name === "configure")!;
+    expect(tool.inputSchema).toMatchObject({
+      required: [],
+      properties: { options: { default: { strategy: "markdown" } } },
+    });
+    const args = emit.toCallArguments(tool, {});
+    expect(
+      tools.configure(...(args as Parameters<typeof tools.configure>)),
+    ).toBe("markdown");
   });
 
   it("fills context parameters at their declared position", () => {
