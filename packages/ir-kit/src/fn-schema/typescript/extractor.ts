@@ -30,20 +30,9 @@ export function typescript(
     language: "typescript",
     async init(initOpts: ExtractorInitOptions): Promise<ExtractorInstance> {
       const project = createTsMorphProject(options, initOpts);
-      let names = new DefinitionNames();
-
-      return {
-        async discover(
-          files: readonly string[],
-          _filter: ResolvedFilter,
-        ): Promise<FunctionInfo[]> {
-          ensureFilesLoaded(project, files);
-          return discoverFunctions(project, files);
-        },
-        async toSchemas(
-          fn: FunctionInfo,
-          opts: ResolvedSignatureOptions & ResolvedSchemaOptions,
-        ): Promise<SignaturePair> {
+      const toSchemas =
+        (names: DefinitionNames): ExtractorInstance["toSchemas"] =>
+        async (fn, opts) => {
           const discovered = fn as DiscoveredFunction;
           if (
             !discovered.sourceFilePath ||
@@ -70,10 +59,18 @@ export function typescript(
             }
             throw err;
           }
+        };
+
+      return {
+        async discover(
+          files: readonly string[],
+          _filter: ResolvedFilter,
+        ): Promise<FunctionInfo[]> {
+          ensureFilesLoaded(project, files);
+          return discoverFunctions(project, files);
         },
-        startExtract(): void {
-          names = new DefinitionNames();
-        },
+        toSchemas: toSchemas(new DefinitionNames()),
+        startExtract: () => ({ toSchemas: toSchemas(new DefinitionNames()) }),
         refresh(files: readonly string[]): void {
           for (const f of files) {
             const sf = project.getSourceFile(f);

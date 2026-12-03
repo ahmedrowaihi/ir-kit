@@ -212,4 +212,21 @@ describe("fn-schema-typescript: types as the checker resolves them", () => {
     project.dispose();
     expect(Object.keys(warm.definitions)).toEqual(["Request"]);
   });
+
+  it("keeps parallel extractions on one project apart", async () => {
+    const project = createProject({
+      extractors: [typescript()],
+      tsConfigPath: path.resolve(here, "../tsconfig.json"),
+    });
+    const files = [path.resolve(here, "../src/type-patterns/cases.ts")];
+    const [a, b] = await Promise.all([
+      project.extract({ files }),
+      project.extract({ files }),
+    ]);
+    project.dispose();
+    expect(b.definitions).toEqual(a.definitions);
+    expect(a.definitions.Request_2).toEqual(
+      object({ query: string }, ["query"]),
+    );
+  });
 });
