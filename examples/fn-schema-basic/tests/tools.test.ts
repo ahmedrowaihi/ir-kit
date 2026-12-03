@@ -37,8 +37,10 @@ describe("fn-schema: agent tools", () => {
     expect(result.signatures.map((s) => s.id).sort()).toEqual([
       "chunk",
       "embed",
+      "lookup",
       "nodes.count",
       "search",
+      "tag",
     ]);
   });
 
@@ -85,6 +87,37 @@ describe("fn-schema: agent tools", () => {
     const s = sig("nodes.count");
     expect(s.jsDoc?.description).toBe("Count characters in a chunk.");
     expect(s.input).toEqual([{ $ref: "#/definitions/Chunk" }]);
+  });
+
+  it("spreads rest parameters and keeps positions after omitted ones", () => {
+    const tagTool = emit.toMCPTools(result).find((t) => t.name === "tag")!;
+    const call = (args: Record<string, unknown>) =>
+      tools.tag(
+        ...(emit.toCallArguments(tagTool, args) as Parameters<
+          typeof tools.tag
+        >),
+      );
+    expect(call({ id: "a", labels: ["x", "y"] })).toBe(":a:x:y");
+    expect(call({ id: "a", prefix: "p" })).toBe("p:a");
+    expect(emit.toCallArguments(tagTool, { id: "a" })).toEqual(["a"]);
+  });
+
+  it("fills context parameters at their declared position", () => {
+    const lookupTool = emit
+      .toMCPTools(result)
+      .find((t) => t.name === "lookup")!;
+    expect(lookupTool.inputSchema.required).toEqual(["id"]);
+    expect(lookupTool._meta["ir-kit/fn-schema"].context).toEqual([
+      { name: "ctx", index: 0, type: "RunContext" },
+    ]);
+    const args = emit.toCallArguments(
+      lookupTool,
+      { id: "doc" },
+      { RunContext: { secrets: { token: "t" } } },
+    );
+    expect(tools.lookup(...(args as Parameters<typeof tools.lookup>))).toBe(
+      "doc:t",
+    );
   });
 
   it("emits self-contained MCP tools that round-trip to calls", async () => {

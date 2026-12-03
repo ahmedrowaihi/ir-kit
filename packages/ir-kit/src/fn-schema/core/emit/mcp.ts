@@ -1,4 +1,9 @@
-import type { ExtractResult, JSONSchema, SignatureEntry } from "../types.js";
+import type {
+  ExtractResult,
+  JSONSchema,
+  ParameterInfo,
+  SignatureEntry,
+} from "../types.js";
 
 export const MCP_META_KEY = "ir-kit/fn-schema";
 
@@ -10,16 +15,32 @@ export interface MCPToolAnnotations {
   openWorldHint?: boolean;
 }
 
+export interface MCPToolParameter {
+  name: string;
+  /** Position in the function's declared parameter list. */
+  index: number;
+  rest?: true;
+}
+
+export interface MCPToolContext {
+  name: string;
+  index: number;
+  /** Declared type name, e.g. `AbortSignal`. */
+  type?: string;
+}
+
 export interface MCPToolCall {
   /** Signature id the tool was built from. */
   signature: string;
   /**
    * How the tool's `arguments` object maps onto the function:
-   * `whole` passes it as the only argument, `named` spreads its properties
-   * into positional parameters in `parameters` order.
+   * `whole` passes it as the single exposed parameter, `named` reads one
+   * property per parameter.
    */
   call: "whole" | "named";
-  parameters: string[];
+  parameters: MCPToolParameter[];
+  /** Parameters the host fills at call time; see `toCallArguments`. */
+  context: MCPToolContext[];
 }
 
 /** An MCP `Tool` as listed by `tools/list`. */
@@ -73,22 +94,63 @@ export function toMCPTools(
       [MCP_META_KEY]: {
         signature: sig.id,
         call,
-        parameters: sig.parameters.map((p) => p.name),
+        parameters: sig.parameters.map(toolParameter),
+        context: sig.context.map(toolContext),
       },
     };
     return tool;
   });
 }
 
-/** Map an MCP `tools/call` `arguments` object to the function's positional arguments. */
+/**
+ * Map an MCP `tools/call` `arguments` object to the function's positional
+ * arguments. Context parameters are taken from `context`, keyed by parameter
+ * name or by type name.
+ */
 export function toCallArguments(
   tool: Pick<MCPTool, "_meta">,
   args: Record<string, unknown> | undefined,
+  context: Record<string, unknown> = {},
 ): unknown[] {
   const meta = tool._meta[MCP_META_KEY];
   const input = args ?? {};
-  if (meta.call === "whole") return [input];
-  return meta.parameters.map((name) => input[name]);
+  const slots: unknown[] = [];
+  let rest: unknown[] = [];
+  let restIndex = -1;
+  for (const c of meta.context) {
+    let value = context[c.name];
+    if (value === undefined && c.type) value = context[c.type];
+    slots[c.index] = value;
+  }
+  for (const p of meta.parameters) {
+    let value: unknown = input;
+    if (meta.call === "named") value = input[p.name];
+    if (p.rest) {
+      if (Array.isArray(value)) rest = value;
+      restIndex = p.index;
+      continue;
+    }
+    slots[p.index] = value;
+  }
+  if (rest.length > 0) slots.length = restIndex;
+  while (rest.length === 0 && slots.length > 0 && slots.at(-1) === undefined) {
+    slots.pop();
+  }
+  const out = Array.from(slots);
+  for (const value of rest) out.push(value);
+  return out;
+}
+
+function toolParameter(p: ParameterInfo): MCPToolParameter {
+  const out: MCPToolParameter = { name: p.name, index: p.index };
+  if (p.rest) out.rest = true;
+  return out;
+}
+
+function toolContext(p: ParameterInfo): MCPToolContext {
+  const out: MCPToolContext = { name: p.name, index: p.index };
+  if (p.typeName) out.type = p.typeName;
+  return out;
 }
 
 function defaultToolName(sig: SignatureEntry): string {

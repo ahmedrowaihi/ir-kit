@@ -55,3 +55,13 @@ export const nodes = {
   /** Count characters in a chunk. */
   count: (chunk: import("./tools.js").Chunk): number => chunk.text.length,
 };
+
+/** Tag a document. */
+export function tag(id: string, prefix?: string, ...labels: string[]): string {
+  return [prefix ?? "", id, ...labels].join(":");
+}
+
+/** Look a document up with the caller's credentials. */
+export function lookup(ctx: RunContext, id: string): string {
+  return `${id}:${ctx.secrets.token}`;
+}
