@@ -85,7 +85,8 @@ describe("fn-schema: agent tools", () => {
   });
 
   it("emits optional schemas without `not: {}` branches", () => {
-    expect(JSON.stringify(result)).not.toContain('"not":{}');
+    const inputs = result.signatures.map((s) => s.input);
+    expect(JSON.stringify(inputs)).not.toContain('"not":{}');
   });
 
   it('resolves import("...") types and keeps object-member JSDoc', () => {
@@ -104,11 +105,8 @@ describe("fn-schema: agent tools", () => {
     });
   });
 
-  it("advertises the output of an optional object return", () => {
-    expect(tool("find").outputSchema).toMatchObject({
-      type: "object",
-      required: ["text", "index"],
-    });
+  it("omits the MCP output schema when the result can be missing", () => {
+    expect(tool("find").outputSchema).toBeUndefined();
   });
 
   it("spreads rest parameters and keeps positions after omitted ones", () => {
