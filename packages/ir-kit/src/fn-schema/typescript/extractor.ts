@@ -11,6 +11,7 @@ import type {
 } from "../core/index.js";
 import { type DiscoveredFunction, discoverFunctions } from "./discover.js";
 import { buildSchemas, SignatureSkipped } from "./schema.js";
+import { DefinitionNames } from "./type-schema.js";
 
 const TS_EXTENSIONS = [".ts", ".tsx", ".mts", ".cts"] as const;
 
@@ -29,6 +30,7 @@ export function typescript(
     language: "typescript",
     async init(initOpts: ExtractorInitOptions): Promise<ExtractorInstance> {
       const project = createTsMorphProject(options, initOpts);
+      let names = new DefinitionNames();
 
       return {
         async discover(
@@ -46,7 +48,7 @@ export function typescript(
           if (
             !discovered.sourceFilePath ||
             !discovered.resolvedParameters ||
-            !discovered.returnType
+            !discovered.resolveReturnType
           ) {
             throw new Error(
               "fn-schema-typescript: received a FunctionInfo not produced by this extractor",
@@ -58,6 +60,7 @@ export function typescript(
               signature: pickSignature(opts),
               schema: pickSchema(opts),
               typeMappers: opts.typeMappers,
+              names,
             });
           } catch (err) {
             if (err instanceof SignatureSkipped) {
@@ -73,6 +76,7 @@ export function typescript(
             const sf = project.getSourceFile(f);
             if (sf) sf.refreshFromFileSystemSync();
           }
+          names = new DefinitionNames();
         },
         dispose(): void {
           // ts-morph holds no external handles.
@@ -91,7 +95,11 @@ function createTsMorphProject(
     tsConfigFilePath,
     skipAddingFilesFromTsConfig: tsConfigFilePath ? false : true,
     skipFileDependencyResolution: false,
-    compilerOptions: opts.compilerOptions as never,
+    // Without strict null checks the checker erases `null` and `undefined` from unions.
+    compilerOptions: {
+      ...opts.compilerOptions,
+      strictNullChecks: true,
+    } as never,
   });
 }
 

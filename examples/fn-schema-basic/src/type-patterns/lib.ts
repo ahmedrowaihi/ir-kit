@@ -37,3 +37,25 @@ export function pad(value: string | number, width = 0): string {
 export function join(separator: string, ...parts: number[]): string {
   return parts.join(separator);
 }
+
+export namespace Billing {
+  export interface Request {
+    amount: number;
+  }
+}
+
+export namespace Search {
+  export interface Request {
+    query: string;
+  }
+}
+
+export class Account {
+  readonly id: string;
+  protected secret = "";
+  #token = "";
+
+  constructor(id: string) {
+    this.id = id;
+  }
+}

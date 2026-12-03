@@ -85,7 +85,7 @@ const cases: [string, unknown][] = [
   ["variantsOfNamespace", variants],
   ["variantsOfObject", variants],
   ["keysOfObject", enumOf("a", "b")],
-  ["template", { type: "string", pattern: "^user\\-.*$" }],
+  ["template", { type: "string", pattern: "^user-[\\s\\S]*$" }],
   ["templateUnion", enumOf("get-a", "get-b", "set-a", "set-b")],
   ["uppercase", enumOf("AB", "CD")],
   ["conditionalInfer", nameAndAge],
@@ -109,6 +109,25 @@ const cases: [string, unknown][] = [
   ],
   ["readonlyArray", tags],
   ["remappedKeys", object({ user_id: string, user_age: number }, ["user_id"])],
+  ["emptyParameters", { type: "array", maxItems: 0 }],
+  [
+    "templateRecord",
+    {
+      type: "object",
+      patternProperties: { "^user-[\\s\\S]*$": number },
+      additionalProperties: false,
+    },
+  ],
+  [
+    "numericTemplate",
+    {
+      type: "string",
+      pattern: "^v[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?$",
+    },
+  ],
+  ["classInstance", { $ref: "#/definitions/Account" }],
+  ["billingRequest", { $ref: "#/definitions/Request" }],
+  ["searchRequest", { $ref: "#/definitions/Request_2" }],
 ];
 
 describe("fn-schema-typescript: types as the checker resolves them", () => {
@@ -142,5 +161,15 @@ describe("fn-schema-typescript: types as the checker resolves them", () => {
       ]),
     );
     expect(result.definitions.Color).toEqual(enumOf("red", "blue"));
+    expect(result.definitions.Account).toEqual(object({ id: string }, ["id"]));
+  });
+
+  it("names same-named types from different namespaces apart", () => {
+    expect(result.definitions.Request).toEqual(
+      object({ amount: number }, ["amount"]),
+    );
+    expect(result.definitions.Request_2).toEqual(
+      object({ query: string }, ["query"]),
+    );
   });
 });

@@ -15,6 +15,7 @@ import {
   stripAlias,
 } from "./discover.js";
 import {
+  type DefinitionNames,
   type SourceLocation,
   type TypeNote,
   TypeSchemaBuilder,
@@ -30,6 +31,7 @@ interface BuildContext {
   signature: ResolvedSignatureOptions;
   schema: ResolvedSchemaOptions;
   typeMappers?: Record<string, JSONSchema>;
+  names: DefinitionNames;
 }
 
 export class SignatureSkipped extends Error {
@@ -60,7 +62,7 @@ export function buildSchemas(
   const keep = (p: ResolvedParameter): boolean => !isContext(p) && !skip?.(p);
   const filteredOverloads: OverloadSignature[] = overloads.map((o) => ({
     parameters: o.parameters.filter(keep),
-    returnType: o.returnType,
+    resolveReturnType: o.resolveReturnType,
   }));
 
   const mappers: Record<string, JSONSchema> = {
@@ -76,6 +78,7 @@ export function buildSchemas(
     sources,
   };
   const builder = new TypeSchemaBuilder(program.getTypeChecker(), {
+    names: ctx.names,
     expose: ctx.schema.expose,
     additionalProperties: ctx.schema.additionalProperties,
     encodeRefs: ctx.schema.encodeRefs,
@@ -95,13 +98,18 @@ export function buildSchemas(
   const checker = program.getTypeChecker();
   const built = filteredOverloads.map((o): BuiltOverload => {
     const output: TypeNote[] = [];
+    const declared = o.resolveReturnType();
     const returnType = ctx.signature.unwrapPromise
-      ? (checker.getAwaitedType(o.returnType) ?? o.returnType)
-      : o.returnType;
+      ? (checker.getAwaitedType(declared) ?? declared)
+      : declared;
     return {
       parameters: o.parameters.map((p) => {
         const notes: TypeNote[] = [];
-        return { name: p.name, schema: builder.schema(p.type, notes), notes };
+        return {
+          name: p.name,
+          schema: builder.schema(p.resolveType(), notes),
+          notes,
+        };
       }),
       output: { schema: builder.result(returnType, output), notes: output },
     };

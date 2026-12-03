@@ -26,14 +26,14 @@ import type {
 import { parseJsDoc } from "./jsdoc.js";
 
 export interface ResolvedParameter extends ParameterInfo {
-  type: ts.Type;
+  resolveType: () => ts.Type;
   /** Defaults declared in an object destructuring pattern, keyed by property. */
   fieldDefaults?: Record<string, JSONSchema7Type>;
 }
 
 export interface OverloadSignature {
   parameters: ResolvedParameter[];
-  returnType: ts.Type;
+  resolveReturnType: () => ts.Type;
 }
 
 /**
@@ -45,7 +45,7 @@ export interface DiscoveredFunction extends FunctionInfo {
   sourceFilePath: string;
   importable: boolean;
   resolvedParameters: ResolvedParameter[];
-  returnType: ts.Type;
+  resolveReturnType: () => ts.Type;
   overloads: OverloadSignature[];
 }
 
@@ -123,7 +123,7 @@ function describeFunctionDeclaration(
     sourceFilePath: filePath,
     importable: exported,
     resolvedParameters: impl.parameters,
-    returnType: impl.returnType,
+    resolveReturnType: impl.resolveReturnType,
     overloads,
   };
 }
@@ -160,7 +160,7 @@ function describeVariableDeclaration(
     sourceFilePath: filePath,
     importable: exported,
     resolvedParameters: sig.parameters,
-    returnType: sig.returnType,
+    resolveReturnType: sig.resolveReturnType,
     overloads: [sig],
   };
 }
@@ -197,7 +197,7 @@ function describeObjectLiteralMembers(
         sourceFilePath: filePath,
         importable: exported,
         resolvedParameters: sig.parameters,
-        returnType: sig.returnType,
+        resolveReturnType: sig.resolveReturnType,
         overloads: [sig],
       });
       continue;
@@ -228,7 +228,7 @@ function describeObjectLiteralMembers(
         sourceFilePath: filePath,
         importable: exported,
         resolvedParameters: sig.parameters,
-        returnType: sig.returnType,
+        resolveReturnType: sig.resolveReturnType,
         overloads: [sig],
       });
     }
@@ -266,7 +266,7 @@ function describeMethod(
     sourceFilePath: filePath,
     importable: classExported,
     resolvedParameters: impl.parameters,
-    returnType: impl.returnType,
+    resolveReturnType: impl.resolveReturnType,
     overloads,
   };
 }
@@ -299,7 +299,7 @@ function describeExportAssignment(
     sourceFilePath: filePath,
     importable: true,
     resolvedParameters: sig.parameters,
-    returnType: sig.returnType,
+    resolveReturnType: sig.resolveReturnType,
     overloads: [sig],
   };
 }
@@ -323,7 +323,7 @@ function describeSignature(node: SignatureNode): OverloadSignature {
   }
   return {
     parameters: resolved,
-    returnType: node.getReturnType().compilerType,
+    resolveReturnType: () => node.getReturnType().compilerType,
   };
 }
 
@@ -347,7 +347,7 @@ function resolveParameter(
     fieldDefaults: Node.isObjectBindingPattern(nameNode)
       ? bindingDefaults(nameNode)
       : undefined,
-    type: p.getType().compilerType,
+    resolveType: () => p.getType().compilerType,
   };
 }
 
@@ -436,7 +436,11 @@ function propertyKey(key: Node): string {
 }
 
 export function stripAlias(p: ResolvedParameter): ParameterInfo {
-  const { type: _type, fieldDefaults: _fieldDefaults, ...rest } = p;
+  const {
+    resolveType: _resolveType,
+    fieldDefaults: _fieldDefaults,
+    ...rest
+  } = p;
   return rest;
 }
 
@@ -452,8 +456,8 @@ function hasUnresolvedGenerics(
   if (declaredTypeParamCount > 0) return true;
   return overloads.some(
     (o) =>
-      hasTypeParameter(o.returnType) ||
-      o.parameters.some((p) => hasTypeParameter(p.type)),
+      hasTypeParameter(o.resolveReturnType()) ||
+      o.parameters.some((p) => hasTypeParameter(p.resolveType())),
   );
 }
 

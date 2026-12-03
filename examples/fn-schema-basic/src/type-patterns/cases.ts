@@ -1,5 +1,7 @@
 import * as lib from "./lib.js";
 import {
+  type Account,
+  type Billing,
   type Color,
   config,
   fetchUser,
@@ -7,6 +9,7 @@ import {
   join,
   makeUser,
   pad,
+  type Search,
   toSlug,
   type User,
 } from "./lib.js";
@@ -57,3 +60,9 @@ export const readonlyArray = (x: readonly string[]) => x;
 export const remappedKeys = (
   x: { [K in keyof Pick<User, "id" | "age"> as `user_${K}`]: User[K] },
 ) => x;
+export const emptyParameters = (x: Parameters<() => void>) => x;
+export const templateRecord = (x: Record<`user-${string}`, number>) => x;
+export const numericTemplate = (x: `v${number}`) => x;
+export const classInstance = (x: Account) => x;
+export const billingRequest = (x: Billing.Request) => x;
+export const searchRequest = (x: Search.Request) => x;

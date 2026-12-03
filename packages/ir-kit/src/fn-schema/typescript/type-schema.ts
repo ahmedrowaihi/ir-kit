@@ -16,6 +16,8 @@ export interface SourceLocation {
 }
 
 export interface TypeSchemaOptions {
+  /** Shared across a run so one type keeps one name and distinct types never share one. */
+  names: DefinitionNames;
   expose: "all" | "export" | "none";
   additionalProperties: boolean;
   encodeRefs: boolean;
@@ -67,7 +69,7 @@ const KEYWORD_TAGS = new Set([
 export class TypeSchemaBuilder {
   readonly definitions: Record<string, JSONSchema> = {};
   readonly sources: Record<string, SourceLocation> = {};
-  private readonly names = new Map<ts.Type, string>();
+  private readonly emitted = new Set<ts.Type>();
   private readonly visiting = new Set<ts.Type>();
 
   constructor(
@@ -191,6 +193,7 @@ export class TypeSchemaBuilder {
     const properties: Record<string, JSONSchema7Definition> = {};
     const required: string[] = [];
     for (const prop of this.checker.getPropertiesOfType(type)) {
+      if (!isPublic(prop)) continue;
       const propType = this.checker.getTypeOfSymbol(prop);
       if (isCallable(this.checker.getNonNullableType(propType))) continue;
       const schema = this.visit(propType, notes, false);
@@ -199,15 +202,28 @@ export class TypeSchemaBuilder {
     }
     const out: JSONSchema = { type: "object", properties };
     if (required.length > 0) out.required = required;
-    const index = this.checker
-      .getIndexInfosOfType(type)
-      .find(
-        (i) => i.keyType.flags & (ts.TypeFlags.String | ts.TypeFlags.Number),
-      );
-    if (index) out.additionalProperties = this.visit(index.type, notes, false);
-    else if (!this.options.additionalProperties)
+    const patterns: Record<string, JSONSchema7Definition> = {};
+    let rest: JSONSchema | undefined;
+    for (const info of this.checker.getIndexInfosOfType(type)) {
+      const key = info.keyType;
+      if (key.flags & ts.TypeFlags.TemplateLiteral) {
+        const pattern = `^${templatePattern(key as ts.TemplateLiteralType)}$`;
+        patterns[pattern] = this.visit(info.type, notes, false);
+      } else if (key.flags & (ts.TypeFlags.String | ts.TypeFlags.Number)) {
+        rest = this.visit(info.type, notes, false);
+      }
+    }
+    if (Object.keys(patterns).length > 0) out.patternProperties = patterns;
+    if (rest) out.additionalProperties = rest;
+    else if (!this.options.additionalProperties) {
       out.additionalProperties = false;
-    if (Object.keys(properties).length === 0 && index) delete out.properties;
+    }
+    if (
+      Object.keys(properties).length === 0 &&
+      (rest || out.patternProperties)
+    ) {
+      delete out.properties;
+    }
     return out;
   }
 
@@ -235,6 +251,11 @@ export class TypeSchemaBuilder {
       items.push(label ? { ...schema, title: label } : schema);
       if (flag & ts.ElementFlags.Required) minItems = i + 1;
     });
+    if (items.length === 0) {
+      return additional
+        ? { type: "array", items: additional }
+        : { type: "array", maxItems: 0 };
+    }
     const out: JSONSchema = { type: "array", items, minItems };
     if (additional) out.additionalItems = additional;
     else out.maxItems = items.length;
@@ -242,13 +263,7 @@ export class TypeSchemaBuilder {
   }
 
   private template(type: ts.TemplateLiteralType): JSONSchema {
-    const holes = type.types.map((t) =>
-      t.flags & ts.TypeFlags.Number ? "-?\\d+(?:\\.\\d+)?" : ".*",
-    );
-    const pattern = type.texts
-      .map(escapeRegExp)
-      .reduce((acc, text, i) => acc + (holes[i - 1] ?? "") + text);
-    return { type: "string", pattern: `^${pattern}$` };
+    return { type: "string", pattern: `^${templatePattern(type)}$` };
   }
 
   private native(type: ts.Type, notes: TypeNote[]): JSONSchema | undefined {
@@ -285,8 +300,8 @@ export class TypeSchemaBuilder {
     const ref = {
       $ref: `#/definitions/${this.options.encodeRefs ? encodeURIComponent(name) : name}`,
     };
-    if (this.names.has(type)) return ref;
-    this.names.set(type, name);
+    if (this.emitted.has(type)) return ref;
+    this.emitted.add(type);
     const symbol = type.aliasSymbol ?? type.getSymbol();
     const body = this.isEnum(type)
       ? this.enumSchema(type)
@@ -307,7 +322,7 @@ export class TypeSchemaBuilder {
       return undefined;
     if (this.options.expose === "export" && !isExported(symbol))
       return undefined;
-    const known = this.names.get(type);
+    const known = this.options.names.get(type);
     if (known) return known;
     const args = alias
       ? (type.aliasTypeArguments ?? [])
@@ -319,15 +334,7 @@ export class TypeSchemaBuilder {
       args.length > 0
         ? `${symbol.name}<${args.map((a) => this.checker.typeToString(a)).join(", ")}>`
         : symbol.name;
-    let name = base;
-    for (
-      let n = 2;
-      name in this.definitions || [...this.names.values()].includes(name);
-      n++
-    ) {
-      name = `${base}_${n}`;
-    }
-    return name;
+    return this.options.names.claim(type, base);
   }
 
   private isEnum(type: ts.Type): boolean {
@@ -442,6 +449,24 @@ export class TypeSchemaBuilder {
   }
 }
 
+/** Definition names for resolved types, unique within one extraction run. */
+export class DefinitionNames {
+  private readonly byType = new Map<ts.Type, string>();
+  private readonly taken = new Set<string>();
+
+  get(type: ts.Type): string | undefined {
+    return this.byType.get(type);
+  }
+
+  claim(type: ts.Type, base: string): string {
+    let name = base;
+    for (let n = 2; this.taken.has(name); n++) name = `${base}_${n}`;
+    this.taken.add(name);
+    this.byType.set(type, name);
+    return name;
+  }
+}
+
 /** Collapses a union of `const` schemas into one `enum`. */
 function literalUnion(schemas: JSONSchema[]): JSONSchema | undefined {
   const literals = schemas.flatMap((s) =>
@@ -474,6 +499,16 @@ function isNamedObject(type: ts.Type): boolean {
   return (target & ts.ObjectFlags.ClassOrInterface) !== 0;
 }
 
+function isPublic(symbol: ts.Symbol): boolean {
+  return !(symbol.declarations ?? []).some(
+    (d) =>
+      ts.getCombinedModifierFlags(d) &
+        (ts.ModifierFlags.Private | ts.ModifierFlags.Protected) ||
+      ((ts.isPropertyDeclaration(d) || ts.isMethodDeclaration(d)) &&
+        ts.isPrivateIdentifier(d.name)),
+  );
+}
+
 function isCallable(type: ts.Type): boolean {
   return (
     type.getCallSignatures().length > 0 && type.getProperties().length === 0
@@ -499,5 +534,18 @@ function parseTagValue(text: string): unknown {
 }
 
 function escapeRegExp(text: string): string {
-  return text.replace(/[.*+?^${}()|[\]\\\-]/g, "\\$&");
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function templatePattern(type: ts.TemplateLiteralType): string {
+  const holes = type.types.map((t) => {
+    if (t.flags & ts.TypeFlags.Number) {
+      return "[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?";
+    }
+    if (t.flags & ts.TypeFlags.BigInt) return "-?\\d+";
+    return "[\\s\\S]*";
+  });
+  return type.texts
+    .map(escapeRegExp)
+    .reduce((acc, text, i) => acc + (holes[i - 1] ?? "") + text);
 }
