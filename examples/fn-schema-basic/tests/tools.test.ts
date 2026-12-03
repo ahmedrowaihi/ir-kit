@@ -40,6 +40,7 @@ describe("fn-schema: agent tools", () => {
       "embed",
       "lookup",
       "nodes.count",
+      "rename",
       "search",
       "tag",
     ]);
@@ -101,6 +102,19 @@ describe("fn-schema: agent tools", () => {
     expect(call({ id: "a", labels: ["x", "y"] })).toBe(":a:x:y");
     expect(call({ id: "a", prefix: "p" })).toBe("p:a");
     expect(emit.toCallArguments(tagTool, { id: "a" })).toEqual(["a"]);
+  });
+
+  it("refuses tools whose input drops required parameters", async () => {
+    const firstOnly = await extract({
+      files: [toolsFile],
+      tsConfigPath: tsConfig,
+      signature: {
+        parameters: "first-only",
+        unwrapPromise: true,
+        contextTypes: ["AbortSignal", "RunContext"],
+      },
+    });
+    expect(() => emit.toMCPTools(firstOnly)).toThrow(/"rename".*"name"/);
   });
 
   it("keeps a lone defaulted object parameter omittable", () => {

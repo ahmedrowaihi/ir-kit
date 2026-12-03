@@ -177,6 +177,14 @@ function toolInput(
 ): { schema: JSONSchema; call: MCPToolCall["call"] } {
   const params = sig.parameters;
   const schemas = parameterSchemas(sig);
+  const uncovered = params
+    .slice(schemas.length)
+    .filter((p) => !p.optional && !p.rest);
+  if (uncovered.length > 0) {
+    throw new Error(
+      `Cannot build an MCP tool for "${sig.id}": its input has no schema for ${uncovered.map((p) => `"${p.name}"`).join(", ")}. Extract with signature.parameters "array" or "object".`,
+    );
+  }
   if (schemas.length === 1 && params.length === 1) {
     const only = selfContained(schemas[0]!, definitions);
     if (only.type === "object" && !params[0]?.rest && !params[0]?.optional) {

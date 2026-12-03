@@ -72,3 +72,8 @@ export function configure(
 ): string {
   return options.strategy;
 }
+
+/** Rename a document. */
+export function rename(id: string, name: string): string {
+  return `${id}:${name}`;
+}
