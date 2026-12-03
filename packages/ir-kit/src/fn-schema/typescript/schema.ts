@@ -446,9 +446,7 @@ function renderVirtualSource(
       ? `Awaited<${o.returnAlias.text}>`
       : o.returnAlias.text,
   );
-  lines.push(
-    `export type ${OUTPUT_NAME} = Exclude<${union(outVariants)}, undefined>;`,
-  );
+  lines.push(`export type ${OUTPUT_NAME} = ${union(outVariants)};`);
   return `${lines.join("\n")}\n`;
 }
 
