@@ -310,7 +310,6 @@
     "@typespec/protobuf": ">=0.80.0",
     "amqplib": ">=0.10.0",
     "openapi-to-postmanv2": "^6.0.1",
-    "ts-json-schema-generator": "^2.9.0",
     "ts-morph": "^28.0.0",
     "tsdown": "^0.22.0",
     "typescript": ">=5.0.0",
@@ -375,9 +374,6 @@
     "openapi-to-postmanv2": {
       "optional": true
     },
-    "ts-json-schema-generator": {
-      "optional": true
-    },
     "ts-morph": {
       "optional": true
     },
@@ -428,7 +424,6 @@
     "openapi-to-postmanv2": "^6.0.1",
     "oxc-parser": "^0.158.0",
     "testcontainers": "^11.14.0",
-    "ts-json-schema-generator": "^2.9.0",
     "ts-morph": "^28.0.0",
     "tsdown": "catalog:",
     "typescript": "catalog:",

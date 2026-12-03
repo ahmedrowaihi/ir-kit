@@ -21,7 +21,7 @@ describe("fn-schema-typescript: variants from a namespace import", () => {
         description: "which model to embed with",
       },
     ]);
-    const variants = result.definitions["Variants<typeof-src/variants/models>"];
+    const variants = result.definitions.EmbeddingModel;
     expect(variants?.anyOf).toEqual([
       {
         type: "object",

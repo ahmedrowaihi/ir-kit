@@ -32,7 +32,7 @@ Only install what the features you use need:
 | TypeSpec input | `@typespec/compiler @typespec/openapi3` (plus `@typespec/json-schema` / `@typespec/protobuf` for those outputs) |
 | AsyncAPI input | `@asyncapi/parser` |
 | Postman conversion | `openapi-to-postmanv2` / `@readme/postman-to-openapi` |
-| fn-schema | `ts-morph ts-json-schema-generator` (and `unplugin` for the bundler plugins) |
+| fn-schema | `ts-morph` (and `unplugin` for the bundler plugins) |
 | Hey API plugins | the plugin's own peers, such as `@faker-js/faker`, `@orpc/*` or `typia` |
 
 The runtime that k6 scripts import stays in its own package, [`@ir-kit/k6`](../k6/framework).

@@ -1,16 +1,5 @@
-import path from "node:path";
 import type { JSONSchema7Definition, JSONSchema7Type } from "json-schema";
-import {
-  ChainNodeParser,
-  type CompletedConfig,
-  createFormatter,
-  createParser,
-  DEFAULT_CONFIG,
-  type Schema,
-  SchemaGenerator,
-} from "ts-json-schema-generator";
 import type { Project as TsMorphProject } from "ts-morph";
-import type { Program } from "typescript";
 import type {
   CoverageOccurrence,
   JSONSchema,
@@ -20,29 +9,21 @@ import type {
   SignaturePair,
 } from "../core/index.js";
 import {
-  type AliasImport,
-  type AliasNote,
-  renderImports,
-  type SourceLocation,
-} from "./aliases.js";
-import {
   type DiscoveredFunction,
   type OverloadSignature,
   type ResolvedParameter,
   stripAlias,
 } from "./discover.js";
-import { ParametersNodeParser, ValueTypeofNodeParser } from "./node-parsers.js";
 import {
-  detectSentinel,
-  renderSentinelDeclaration,
+  type SourceLocation,
+  type TypeNote,
+  TypeSchemaBuilder,
+} from "./type-schema.js";
+import {
   type TransportHint,
   WELL_KNOWN_SCHEMAS,
   WELL_KNOWN_TRANSPORT,
 } from "./well-known.js";
-
-export const VIRTUAL_DIR = "__fn_schema_virtual__";
-const INPUT_PREFIX = "__In_";
-const OUTPUT_NAME = "__Out__";
 
 interface BuildContext {
   project: TsMorphProject;
@@ -56,10 +37,6 @@ export class SignatureSkipped extends Error {
     super(message);
     this.name = "SignatureSkipped";
   }
-}
-
-export function virtualDirFor(sourceFile: string): string {
-  return path.join(path.dirname(sourceFile), VIRTUAL_DIR);
 }
 
 export function buildSchemas(
@@ -83,110 +60,74 @@ export function buildSchemas(
   const keep = (p: ResolvedParameter): boolean => !isContext(p) && !skip?.(p);
   const filteredOverloads: OverloadSignature[] = overloads.map((o) => ({
     parameters: o.parameters.filter(keep),
-    returnAlias: o.returnAlias,
+    returnType: o.returnType,
   }));
 
-  const allNotes: AliasNote[] = filteredOverloads.flatMap((o) => [
-    ...o.parameters.flatMap((p) => p.alias.notes),
-    ...o.returnAlias.notes,
-  ]);
-  const allSources: Record<string, SourceLocation> = {};
-  for (const o of filteredOverloads) {
-    for (const p of o.parameters) Object.assign(allSources, p.alias.sources);
-    Object.assign(allSources, o.returnAlias.sources);
-  }
-  const wellKnownNames = uniqueNames(allNotes, "well-known");
-  const inferredDefaults: Record<string, JSONSchema> = {};
-  for (const n of allNotes) {
-    if (n.kind === "well-known" && n.defaultSchema) {
-      inferredDefaults[n.name] = n.defaultSchema;
-    }
-  }
   const mappers: Record<string, JSONSchema> = {
-    ...inferredDefaults,
     ...WELL_KNOWN_SCHEMAS,
     ...(ctx.typeMappers ?? {}),
   };
+  const program = ctx.project.getProgram().compilerObject;
+  const sources: Record<string, SourceLocation> = {};
+  const annotations: AnnotationOptions = {
+    identity: ctx.schema.identity,
+    transport: ctx.schema.transport,
+    sourceLocations: ctx.schema.sourceLocations,
+    sources,
+  };
+  const builder = new TypeSchemaBuilder(program.getTypeChecker(), {
+    expose: ctx.schema.expose,
+    additionalProperties: ctx.schema.additionalProperties,
+    encodeRefs: ctx.schema.encodeRefs,
+    mapped: (name, fallback) => {
+      const base = mappers[name] ?? fallback;
+      return (
+        base && (decorateMappedNode(name, base, annotations) as JSONSchema)
+      );
+    },
+    rootDir: program.getCurrentDirectory(),
+  });
 
   const maxArity = filteredOverloads.reduce(
     (max, o) => Math.max(max, o.parameters.length),
     0,
   );
-
-  const virtualPath = virtualFileFor(fn);
-  const source = renderVirtualSource(
-    filteredOverloads,
-    maxArity,
-    ctx.signature,
-    wellKnownNames,
-  );
-  ctx.project.createSourceFile(virtualPath, source, { overwrite: true });
-
-  const config = buildGeneratorConfig(virtualPath, ctx.schema);
-  /** ts-morph bundles its own `typescript`; runtime shape matches but module identities differ. */
-  const program = ctx.project.getProgram().compilerObject as unknown as Program;
   const checker = program.getTypeChecker();
-  const parser = createParser(program, config, (chain) => {
-    /** The augmentor is handed the chain itself, typed only as mutable. */
-    if (!(chain instanceof ChainNodeParser)) return;
-    chain
-      .addNodeParser(
-        new ValueTypeofNodeParser(
-          checker,
-          chain,
-          program.getCurrentDirectory(),
-        ),
-      )
-      .addNodeParser(new ParametersNodeParser(program, chain));
+  const built = filteredOverloads.map((o): BuiltOverload => {
+    const output: TypeNote[] = [];
+    const returnType = ctx.signature.unwrapPromise
+      ? (checker.getAwaitedType(o.returnType) ?? o.returnType)
+      : o.returnType;
+    return {
+      parameters: o.parameters.map((p) => {
+        const notes: TypeNote[] = [];
+        return { name: p.name, schema: builder.schema(p.type, notes), notes };
+      }),
+      output: { schema: builder.result(returnType, output), notes: output },
+    };
   });
-  const formatter = createFormatter(config);
-  const generator = new SchemaGenerator(program, parser, formatter, config);
-
-  const definitions: Record<string, JSONSchema> = {};
   const inputSchemas: JSONSchema[] = [];
   for (let i = 0; i < maxArity; i++) {
-    const raw = generator.createSchema(`${INPUT_PREFIX}${i}`);
-    mergeDefinitions(definitions, raw.definitions);
-    inputSchemas.push(stripWrapper(raw));
+    inputSchemas.push(
+      union(built.map((o) => o.parameters[i]?.schema ?? { not: {} })),
+    );
   }
-  const rawOutput = generator.createSchema(OUTPUT_NAME);
-  mergeDefinitions(definitions, rawOutput.definitions);
-  const output = stripWrapper(rawOutput);
-
-  const annotations: AnnotationOptions = {
-    identity: ctx.schema.identity,
-    transport: ctx.schema.transport,
-    sourceLocations: ctx.schema.sourceLocations,
-    sources: allSources,
-  };
+  const output = union(built.map((o) => o.output.schema));
+  const definitions = builder.definitions;
+  Object.assign(sources, builder.sources);
 
   const primary = filteredOverloads[filteredOverloads.length - 1]!;
   const paramDocs = fn.jsDoc?.params ?? {};
 
   for (let i = 0; i < inputSchemas.length; i++) {
-    const mapped = applyTypeMappers(
-      inputSchemas[i]!,
-      mappers,
-      annotations,
-    ) as JSONSchema;
     inputSchemas[i] = annotateParameter(
-      mapped,
+      inputSchemas[i]!,
       primary.parameters[i],
       paramDocs,
     );
   }
-  const mappedOutput = applyTypeMappers(
-    output,
-    mappers,
-    annotations,
-  ) as JSONSchema;
   for (const k of Object.keys(definitions)) {
-    const mapped = applyTypeMappers(
-      definitions[k]!,
-      mappers,
-      annotations,
-    ) as JSONSchema;
-    definitions[k] = annotateNamedDefinition(mapped, k, annotations);
+    definitions[k] = annotateNamedDefinition(definitions[k]!, k, annotations);
   }
 
   const input: JSONSchema | JSONSchema[] = (() => {
@@ -204,11 +145,11 @@ export function buildSchemas(
   const declared = overloads[overloads.length - 1]!.parameters;
   return {
     input,
-    output: mappedOutput,
+    output,
     parameters: primary.parameters.map(stripAlias),
     context: declared.filter(isContext).map(stripAlias),
     definitions,
-    coverage: buildCoverageReport(filteredOverloads),
+    coverage: buildCoverageReport(built),
   };
 }
 
@@ -257,7 +198,17 @@ interface CoverageBuckets {
   notRepresentable: Map<string, CoverageOccurrence[]>;
 }
 
-function buildCoverageReport(overloads: OverloadSignature[]) {
+interface BuiltSlot {
+  schema: JSONSchema;
+  notes: TypeNote[];
+}
+
+interface BuiltOverload {
+  parameters: (BuiltSlot & { name: string })[];
+  output: BuiltSlot;
+}
+
+function buildCoverageReport(overloads: BuiltOverload[]) {
   const buckets: CoverageBuckets = {
     mapped: new Map(),
     lossy: new Map(),
@@ -284,27 +235,25 @@ function buildCoverageReport(overloads: OverloadSignature[]) {
     else buckets.notRepresentable.set(name, [occ]);
   };
 
-  const dispatch = (note: AliasNote, occ: CoverageOccurrence) => {
+  const dispatch = (note: TypeNote, occ: CoverageOccurrence) => {
     if (note.kind === "well-known") recordMapped(note.name, occ);
     else if (note.kind === "lossy") recordLossy(note.name, note.reason, occ);
     else recordNotRepresentable(note.name, occ);
   };
 
-  for (let oi = 0; oi < overloads.length; oi++) {
-    const o = overloads[oi]!;
-    for (let pi = 0; pi < o.parameters.length; pi++) {
-      const p = o.parameters[pi]!;
+  overloads.forEach((o, overloadIndex) => {
+    o.parameters.forEach((p, paramIndex) => {
       const occ: CoverageOccurrence = {
         side: "input",
-        overloadIndex: oi,
-        paramIndex: pi,
+        overloadIndex,
+        paramIndex,
         paramName: p.name,
       };
-      for (const n of p.alias.notes) dispatch(n, occ);
-    }
-    const occ: CoverageOccurrence = { side: "output", overloadIndex: oi };
-    for (const n of o.returnAlias.notes) dispatch(n, occ);
-  }
+      for (const n of p.notes) dispatch(n, occ);
+    });
+    const occ: CoverageOccurrence = { side: "output", overloadIndex };
+    for (const n of o.output.notes) dispatch(n, occ);
+  });
 
   return {
     mapped: [...buckets.mapped].map(([name, occurrences]) => ({
@@ -328,37 +277,11 @@ function buildCoverageReport(overloads: OverloadSignature[]) {
   };
 }
 
-function uniqueNames(notes: AliasNote[], kind: AliasNote["kind"]): string[] {
-  const seen = new Set<string>();
-  for (const n of notes) if (n.kind === kind) seen.add(n.name);
-  return [...seen];
-}
-
 interface AnnotationOptions {
   identity: false | string;
   transport: false | string;
   sourceLocations: false | string;
   sources: Record<string, SourceLocation>;
-}
-
-function applyTypeMappers(
-  schema: unknown,
-  mappers: Record<string, JSONSchema>,
-  ann: AnnotationOptions,
-): unknown {
-  if (Array.isArray(schema)) {
-    return schema.map((s) => applyTypeMappers(s, mappers, ann));
-  }
-  if (!schema || typeof schema !== "object") return schema;
-  const sentinel = detectSentinel(schema);
-  if (sentinel && mappers[sentinel]) {
-    return decorateMappedNode(sentinel, mappers[sentinel]!, ann);
-  }
-  const out: Record<string, unknown> = {};
-  for (const [k, v] of Object.entries(schema as Record<string, unknown>)) {
-    out[k] = applyTypeMappers(v, mappers, ann);
-  }
-  return out;
 }
 
 function decorateMappedNode(
@@ -418,107 +341,6 @@ function pickOverloads(
   }
 }
 
-function virtualFileFor(fn: DiscoveredFunction): string {
-  const dir = virtualDirFor(fn.sourceFilePath);
-  const baseName = path.basename(
-    fn.sourceFilePath,
-    path.extname(fn.sourceFilePath),
-  );
-  const member =
-    fn.kind === "method" && fn.className
-      ? `${fn.className}_${fn.name}`
-      : fn.name;
-  return path.join(dir, `${baseName}_${member}.virtual.ts`);
-}
-
-function renderVirtualSource(
-  overloads: OverloadSignature[],
-  maxArity: number,
-  signature: ResolvedSignatureOptions,
-  wellKnownNames: string[],
-): string {
-  const allImports: AliasImport[] = overloads.flatMap((o) => [
-    ...o.parameters.flatMap((p) => p.alias.imports),
-    ...o.returnAlias.imports,
-  ]);
-  const importBlock = renderImports(allImports);
-
-  const lines: string[] = [];
-  if (importBlock) lines.push(importBlock);
-  for (const name of wellKnownNames) {
-    lines.push(renderSentinelDeclaration(name));
-  }
-
-  for (let i = 0; i < maxArity; i++) {
-    const variants = overloads.map((o) =>
-      paramExpr(o.parameters[i], signature),
-    );
-    lines.push(`export type ${INPUT_PREFIX}${i} = ${union(variants)};`);
-  }
-
-  const outVariants = overloads.map((o) =>
-    signature.unwrapPromise
-      ? `Awaited<${o.returnAlias.text}>`
-      : o.returnAlias.text,
-  );
-  lines.push(`export type ${OUTPUT_NAME} = ${union(outVariants)};`);
-  return `${lines.join("\n")}\n`;
-}
-
-function paramExpr(
-  p: ResolvedParameter | undefined,
-  _signature: ResolvedSignatureOptions,
-): string {
-  if (!p) return "undefined";
-  return `(${p.alias.text})`;
-}
-
-function union(parts: string[]): string {
-  const unique = Array.from(new Set(parts));
-  if (unique.length === 1) return unique[0]!;
-  return unique.join(" | ");
-}
-
-function buildGeneratorConfig(
-  virtualPath: string,
-  schema: ResolvedSchemaOptions,
-): CompletedConfig {
-  return {
-    ...DEFAULT_CONFIG,
-    path: virtualPath,
-    type: "*",
-    expose: schema.expose,
-    topRef: schema.topRef,
-    additionalProperties: schema.additionalProperties,
-    encodeRefs: schema.encodeRefs,
-    schemaId: "",
-    jsDoc: "extended",
-    sortProps: true,
-    strictTuples: false,
-    skipTypeCheck: true,
-  } satisfies CompletedConfig;
-}
-
-function stripWrapper(schema: Schema): JSONSchema {
-  const { definitions: _d, $schema: _s, ...rest } = schema;
-  return rest as JSONSchema;
-}
-
-function mergeDefinitions(
-  target: Record<string, JSONSchema>,
-  source: Schema["definitions"],
-): void {
-  if (!source) return;
-  for (const [k, v] of Object.entries(source)) {
-    // JSON Schema allows `true`/`false` as a definition shorthand.
-    if (typeof v === "boolean") {
-      target[k] = v ? {} : ({ not: {} } as JSONSchema);
-    } else {
-      target[k] = v as JSONSchema;
-    }
-  }
-}
-
 function objectFromParams(
   params: ResolvedParameter[],
   schemas: JSONSchema[],
@@ -539,4 +361,11 @@ function objectFromParams(
     required,
     additionalProperties: false,
   };
+}
+
+function union(schemas: JSONSchema[]): JSONSchema {
+  const unique = new Map(schemas.map((s) => [JSON.stringify(s), s]));
+  const [only, ...rest] = unique.values();
+  if (!only) return { not: {} };
+  return rest.length === 0 ? only : { anyOf: [only, ...rest] };
 }

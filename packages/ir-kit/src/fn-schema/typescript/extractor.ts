@@ -10,7 +10,7 @@ import type {
   SignaturePair,
 } from "../core/index.js";
 import { type DiscoveredFunction, discoverFunctions } from "./discover.js";
-import { buildSchemas, SignatureSkipped, virtualDirFor } from "./schema.js";
+import { buildSchemas, SignatureSkipped } from "./schema.js";
 
 const TS_EXTENSIONS = [".ts", ".tsx", ".mts", ".cts"] as const;
 
@@ -36,7 +36,7 @@ export function typescript(
           _filter: ResolvedFilter,
         ): Promise<FunctionInfo[]> {
           ensureFilesLoaded(project, files);
-          return discoverFunctions(project, files, virtualDirFor);
+          return discoverFunctions(project, files);
         },
         async toSchemas(
           fn: FunctionInfo,
@@ -46,7 +46,7 @@ export function typescript(
           if (
             !discovered.sourceFilePath ||
             !discovered.resolvedParameters ||
-            !discovered.returnAlias
+            !discovered.returnType
           ) {
             throw new Error(
               "fn-schema-typescript: received a FunctionInfo not produced by this extractor",
