@@ -25,7 +25,7 @@ catalog:
   '@typespec/protobuf': ^0.82.0
   '@typespec/rest': ^0.74.0
   tsdown: ^0.22.0
-  typescript: 7.0.2
+  typescript: 7.1.2
   vitest: ^4.0.0
 
 onlyBuiltDependencies:
